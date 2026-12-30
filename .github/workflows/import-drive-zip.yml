@@ -31,21 +31,14 @@ jobs:
           echo "Unzipping: $ZIP"
           rm -rf /tmp/un && mkdir -p /tmp/un
           python3 -m zipfile -e "$ZIP" /tmp/un
-          TOP=$(python3 - "$ZIP" <<'PY'
-import sys, zipfile
-z = zipfile.ZipFile(sys.argv[1])
-tops = sorted({n.split('/')[0] for n in z.namelist() if '/' in n})
-print(tops[0] if tops else '.')
-PY
-)
+          TOP=$(python3 -c "import zipfile,sys; z=zipfile.ZipFile(sys.argv[1]); tops=sorted({n.split('/')[0] for n in z.namelist() if '/' in n}); print(tops[0] if tops else '.')" "$ZIP")
           echo "Top dir: $TOP"
           if [ "$TOP" != "." ]; then
             cp -a "/tmp/un/$TOP/." "$GITHUB_WORKSPACE/"
           else
             cp -a /tmp/un/. "$GITHUB_WORKSPACE/"
           fi
-          rm -f "$ZIP" \
-            "$GITHUB_WORKSPACE/.github/workflows/import-drive-zip.yml"
+          rm -f "$ZIP" "$GITHUB_WORKSPACE/.github/workflows/import-drive-zip.yml"
 
       - name: Commit and push
         run: |

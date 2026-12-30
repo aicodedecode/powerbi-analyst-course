@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales Performance Dashboard | Power BI Analyst Course</title>
+<meta name="description" content="Build a retail sales dashboard for an Indian chain: revenue, growth, margin and performance against target by region, category and channel.">
+<link rel="canonical" href="https://aicodedecode.github.io/powerbi-analyst-course/projects/sales-performance.html">
+<meta name="theme-color" content="#1f2430">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Power BI Analyst Course">
+<meta property="og:title" content="Sales Performance Dashboard | Power BI Analyst Course">
+<meta property="og:description" content="Build a retail sales dashboard for an Indian chain: revenue, growth, margin and performance against target by region, category and channel.">
+<meta property="og:url" content="https://aicodedecode.github.io/powerbi-analyst-course/projects/sales-performance.html">
+<meta property="og:image" content="https://aicodedecode.github.io/powerbi-analyst-course/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem("pbi-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}d.setAttribute("data-theme",t);}catch(e){d.setAttribute("data-theme","light");}var r=false;try{var p=JSON.parse(localStorage.getItem("pbi-course-v1")||"{}"),l=JSON.parse(localStorage.getItem("pbi-learn-v1")||"{}");r=!!((p.done&&Object.keys(p.done).length)||(p.quiz&&Object.keys(p.quiz).length)||l.plan||(l.review&&Object.keys(l.review).length));}catch(e){}d.setAttribute("data-learner",r?"returning":"new");})();</script>
+</head>
+<body data-track data-path="projects/sales-performance.html" data-title="Sales Performance Dashboard">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="../"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="17" width="6" height="12" rx="1.2" fill="#f2f3f6"/><rect x="12" y="10" width="6" height="19" rx="1.2" fill="#f2f3f6"/><rect x="21" y="3" width="6" height="26" rx="1.2" fill="#f2c811"/></svg><span class="brand-name">Power BI Analyst<span>Beginner to job-ready</span></span></a>
+<nav class="main-nav" aria-label="Main"><ul><li><a href="../course/">Course</a></li><li><a href="../projects/" aria-current="true">Projects</a></li><li><a href="../exam/">Mock exam</a></li><li><a href="../course/11-job-readiness/">Career</a></li><li><a href="../reference/">Reference</a></li></ul></nav>
+<div class="header-tools">
+<form class="search-form" role="search" aria-label="Site search" action="../search.html" method="get">
+<label class="sr-only" for="site-search">Search the course</label>
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="site-search" type="search" name="q" placeholder="Search…" autocomplete="off" spellcheck="false">
+</form>
+<button type="button" class="icon-btn theme-toggle" aria-label="Dark theme" aria-pressed="false"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+<button type="button" class="icon-btn nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</div>
+</header>
+<nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>
+<form class="mobile-search" role="search" aria-label="Mobile site search" action="../search.html" method="get">
+<label class="sr-only" for="mobile-search-input">Search the course</label>
+<input id="mobile-search-input" type="search" name="q" placeholder="Search lessons…" autocomplete="off" spellcheck="false">
+<button class="btn btn-primary" type="submit">Search</button>
+</form>
+<ul><li><a href="../course/">Course</a></li><li><a href="../projects/">Projects</a></li><li><a href="../exam/">Mock exam</a></li><li><a href="../course/11-job-readiness/">Career</a></li><li><a href="../reference/">Reference</a></li><li><a href="../certificate/">Certificate</a></li><li><a href="../reference/study-plan.html">12-week study plan</a></li></ul>
+</nav>
+<main id="main" tabindex="-1" class="page-narrow" style="max-width:1040px">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../projects/">Projects</a></li><li><span aria-current="page">Sales Performance Dashboard</span></li></ol></nav>
+<div class="lesson-head" style="max-width:none">
+<span class="level level-beginner">Beginner</span>
+<h1 style="margin-top:10px">Sales Performance Dashboard</h1>
+<p class="lede">Build a retail sales dashboard for an Indian chain: revenue, growth, margin and performance against target by region, category and channel.</p>
+<div class="lesson-meta"><span>About 8–10 hours</span><span>Skills: Power Query, star schema, date table, core DAX, time intelligence</span></div>
+</div>
+<article class="prose" style="max-width:none">
+<h2 id="business-problem">Business problem</h2>
+<p><em>Bharat Retail</em> runs 16 stores in four regions plus an online store. The Head of Sales asks:</p>
+<ol>
+<li>How are sales and margin trending, and how does 2025 compare with 2024?</li>
+<li>Which regions, categories and channels are ahead of or behind target?</li>
+<li>Which products drive revenue, and how much do discounts cost us?</li>
+</ol>
+<p>She will use the dashboard in a monthly review with regional managers. <strong>Prerequisites:</strong> modules 2–5 (module 6 for the time intelligence extras).</p>
+<h2 id="the-data">The data</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Dataset files"><table><thead><tr><th scope="col">File (CSV, UTF-8)</th><th scope="col" class="num">Rows</th><th scope="col" class="num">Size</th><th scope="col">Columns</th></tr></thead><tbody><tr><td><a href="../data/sales_orders.csv" download>sales_orders.csv</a></td><td class="num">6,001</td><td class="num">425 KB</td><td>OrderID, OrderLine, OrderDate, ShipDate, CustomerKey, ProductKey, StoreKey, Channel, Quantity, UnitPrice, DiscountPct, SalesAmount, TotalCost</td></tr><tr><td><a href="../data/sales_products.csv" download>sales_products.csv</a></td><td class="num">65</td><td class="num">3 KB</td><td>ProductKey, ProductName, Category, Subcategory, UnitCost, UnitPrice</td></tr><tr><td><a href="../data/sales_customers.csv" download>sales_customers.csv</a></td><td class="num">900</td><td class="num">45 KB</td><td>CustomerKey, CustomerName, Segment, City, State, Region</td></tr><tr><td><a href="../data/sales_stores.csv" download>sales_stores.csv</a></td><td class="num">17</td><td class="num">1 KB</td><td>StoreKey, StoreName, City, State, Region, OpenDate</td></tr><tr><td><a href="../data/sales_targets.csv" download>sales_targets.csv</a></td><td class="num">180</td><td class="num">5 KB</td><td>MonthStart, Region, TargetAmount</td></tr></tbody></table></div>
+<h3 id="data-dictionary">Data dictionary</h3>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Table 1 (scrolls sideways on small screens)"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Column</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sales_orders</td>
+<td>OrderID, OrderLine</td>
+<td>Order number and line; together they identify a row</td>
+</tr>
+<tr>
+<td></td>
+<td>OrderDate, ShipDate</td>
+<td>Dates the order was placed and shipped (online orders ship 1–6 days later)</td>
+</tr>
+<tr>
+<td></td>
+<td>CustomerKey, ProductKey, StoreKey</td>
+<td>Keys to the dimensions</td>
+</tr>
+<tr>
+<td></td>
+<td>Channel</td>
+<td><code>Store</code> or <code>Online</code></td>
+</tr>
+<tr>
+<td></td>
+<td>Quantity, UnitPrice</td>
+<td>Units and list price per unit (₹)</td>
+</tr>
+<tr>
+<td></td>
+<td>DiscountPct</td>
+<td>Discount rate, 0 to 0.2</td>
+</tr>
+<tr>
+<td></td>
+<td>SalesAmount</td>
+<td>Net revenue = Quantity × UnitPrice × (1 − DiscountPct)</td>
+</tr>
+<tr>
+<td></td>
+<td>TotalCost</td>
+<td>Quantity × unit cost</td>
+</tr>
+<tr>
+<td>sales_products</td>
+<td>ProductKey, ProductName, Category, Subcategory, UnitCost, UnitPrice</td>
+<td>65 products in 4 categories</td>
+</tr>
+<tr>
+<td>sales_customers</td>
+<td>CustomerKey, CustomerName, Segment, City, State, Region</td>
+<td>900 customers</td>
+</tr>
+<tr>
+<td>sales_stores</td>
+<td>StoreKey, StoreName, City, State, Region, OpenDate</td>
+<td>16 stores plus <em>Online Store</em> (Region = Online)</td>
+</tr>
+<tr>
+<td>sales_targets</td>
+<td>MonthStart, Region, TargetAmount</td>
+<td>Monthly revenue target per region (₹)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="step-1-prepare-the-data-in-power-query">Step 1: Prepare the data in Power Query</h2>
+<ol>
+<li>Create a text parameter <code>DataFolder</code> pointing to your data folder (with a trailing backslash).</li>
+<li>Load each CSV with <strong>Get data &gt; Text/CSV</strong>, choose <strong>Transform Data</strong>, and rename the queries: <code>Sales</code>, <code>Product</code>, <code>Customer</code>, <code>Store</code>, <code>Targets</code>.</li>
+<li>Set types explicitly: dates as <strong>Date</strong>, keys and Quantity as <strong>Whole number</strong>, money as <strong>Fixed decimal number</strong>, DiscountPct as <strong>Decimal number</strong>.</li>
+<li>In <code>Sales</code>, add a <strong>Gross Margin</strong> custom column (<code>[SalesAmount] - [TotalCost]</code>, type Currency), or keep it as a measure (both are fine; the measure approach is shown below).</li>
+<li>Create a <code>Region</code> query: reference <code>Store</code>, keep only <code>Region</code>, <strong>Remove duplicates</strong>. You get North, South, East, West, Online.</li>
+<li>Check keys: in <code>Product</code>, <code>Customer</code> and <code>Store</code>, column distribution should show distinct = unique = row count. Merge Sales to each dimension with a <strong>left anti</strong> join to confirm there are no orphan keys, then delete those test queries.</li>
+<li>Create the <strong>Date</strong> table with the M script from the <a href="../course/03-power-query/m-language.html">M language lesson</a> (2023-01-01 to 2025-12-31), or with DAX after loading.</li>
+</ol>
+<p>The <code>Sales</code> query in full:</p>
+<div class="code-block"><span class="code-lang" aria-hidden="true">Power Query M</span><pre tabindex="0"><code class="language-m" translate="no"><span class="tok-kw">let</span>
+    Source = <span class="tok-fn">Csv.Document</span>(<span class="tok-fn">File.Contents</span>(DataFolder &amp; <span class="tok-str">&quot;sales_orders.csv&quot;</span>), <span class="tok-col">[Delimiter = &quot;,&quot;, Encoding = 65001, QuoteStyle = QuoteStyle.None]</span>),
+    Promoted = <span class="tok-fn">Table.PromoteHeaders</span>(Source, <span class="tok-col">[PromoteAllScalars = true]</span>),
+    Typed = <span class="tok-fn">Table.TransformColumnTypes</span>(Promoted, {
+        {<span class="tok-str">&quot;OrderID&quot;</span>, <span class="tok-kw">type</span> text}, {<span class="tok-str">&quot;OrderLine&quot;</span>, <span class="tok-fn">Int64.Type</span>},
+        {<span class="tok-str">&quot;OrderDate&quot;</span>, <span class="tok-kw">type</span> date}, {<span class="tok-str">&quot;ShipDate&quot;</span>, <span class="tok-kw">type</span> date},
+        {<span class="tok-str">&quot;CustomerKey&quot;</span>, <span class="tok-fn">Int64.Type</span>}, {<span class="tok-str">&quot;ProductKey&quot;</span>, <span class="tok-fn">Int64.Type</span>}, {<span class="tok-str">&quot;StoreKey&quot;</span>, <span class="tok-fn">Int64.Type</span>},
+        {<span class="tok-str">&quot;Channel&quot;</span>, <span class="tok-kw">type</span> text}, {<span class="tok-str">&quot;Quantity&quot;</span>, <span class="tok-fn">Int64.Type</span>},
+        {<span class="tok-str">&quot;UnitPrice&quot;</span>, <span class="tok-fn">Currency.Type</span>}, {<span class="tok-str">&quot;DiscountPct&quot;</span>, <span class="tok-kw">type</span> number},
+        {<span class="tok-str">&quot;SalesAmount&quot;</span>, <span class="tok-fn">Currency.Type</span>}, {<span class="tok-str">&quot;TotalCost&quot;</span>, <span class="tok-fn">Currency.Type</span>}
+    })
+<span class="tok-kw">in</span>
+    Typed</code></pre></div>
+<h2 id="step-2-build-the-model">Step 2: Build the model</h2>
+<figure class="diagram" tabindex="0">
+<svg viewBox="0 0 760 330" role="img" aria-labelledby="p1m-t p1m-d">
+<title id="p1m-t">Sales performance model</title>
+<desc id="p1m-d">Sales fact related to Date, Product, Customer and Store. Store relates to Region, and Region and Date also filter the Targets fact.</desc>
+<rect class="d-fact" x="290" y="120" width="170" height="80" rx="6"/><text x="375" y="155" text-anchor="middle" class="d-title">Sales</text><text x="375" y="176" text-anchor="middle" class="d-small">6,001 rows</text>
+<rect class="d-box" x="30" y="20" width="150" height="54" rx="6"/><text x="105" y="52" text-anchor="middle" class="d-title">Date</text>
+<rect class="d-box" x="300" y="12" width="150" height="54" rx="6"/><text x="375" y="44" text-anchor="middle" class="d-title">Product</text>
+<rect class="d-box" x="30" y="250" width="150" height="54" rx="6"/><text x="105" y="282" text-anchor="middle" class="d-title">Customer</text>
+<rect class="d-box" x="300" y="258" width="150" height="54" rx="6"/><text x="375" y="290" text-anchor="middle" class="d-title">Store</text>
+<rect class="d-box" x="575" y="258" width="150" height="54" rx="6"/><text x="650" y="290" text-anchor="middle" class="d-title">Region</text>
+<rect class="d-fact" x="575" y="120" width="150" height="80" rx="6"/><text x="650" y="155" text-anchor="middle" class="d-title">Targets</text><text x="650" y="176" text-anchor="middle" class="d-small">month × region</text>
+<line class="d-line" x1="180" y1="50" x2="290" y2="140"/><line class="d-line" x1="375" y1="66" x2="375" y2="120"/>
+<line class="d-line" x1="180" y1="276" x2="290" y2="185"/><line class="d-line" x1="375" y1="258" x2="375" y2="200"/>
+<line class="d-line" x1="450" y1="285" x2="575" y2="285"/><line class="d-line" x1="650" y1="258" x2="650" y2="200"/>
+<path class="d-line" d="M105 20 C 105 0, 650 0, 650 120"/>
+<text x="470" y="278" class="d-small">1 → *</text><text x="660" y="235" class="d-small">1 → *</text><text x="380" y="10" class="d-small" text-anchor="middle"> </text>
+</svg>
+<figcaption>Single-direction, one-to-many relationships. Sales[ShipDate] to Date is an inactive second relationship.</figcaption>
+</figure>
+
+<p>Relationships (all one-to-many, single direction):</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Table 2 (scrolls sideways on small screens)"><table>
+<thead>
+<tr>
+<th>From (one side)</th>
+<th>To (many side)</th>
+<th>Active</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Date[Date]</td>
+<td>Sales[OrderDate]</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Date[Date]</td>
+<td>Sales[ShipDate]</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Product[ProductKey]</td>
+<td>Sales[ProductKey]</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Customer[CustomerKey]</td>
+<td>Sales[CustomerKey]</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Store[StoreKey]</td>
+<td>Sales[StoreKey]</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Region[Region]</td>
+<td>Store[Region]</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Region[Region]</td>
+<td>Targets[Region]</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Date[Date]</td>
+<td>Targets[MonthStart]</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Then: mark <code>Date</code> as a date table, sort <code>Month</code> by <code>Month Number</code>, hide the key columns in Sales and Targets, and create a <code>_Measures</code> table.</p>
+<h2 id="step-3-dax-measures">Step 3: DAX measures</h2>
+<div class="code-block"><span class="code-lang" aria-hidden="true">DAX</span><pre tabindex="0"><code class="language-dax" translate="no"><span class="tok-com">// ---------- Base</span>
+Total Sales = <span class="tok-fn">SUM</span> ( <span class="tok-tbl">Sales</span><span class="tok-col">[SalesAmount]</span> )
+Total Cost = <span class="tok-fn">SUM</span> ( <span class="tok-tbl">Sales</span><span class="tok-col">[TotalCost]</span> )
+Gross Margin = <span class="tok-col">[Total Sales]</span> - <span class="tok-col">[Total Cost]</span>
+Gross Margin % = <span class="tok-fn">DIVIDE</span> ( <span class="tok-col">[Gross Margin]</span>, <span class="tok-col">[Total Sales]</span> )
+Total Quantity = <span class="tok-fn">SUM</span> ( <span class="tok-tbl">Sales</span><span class="tok-col">[Quantity]</span> )
+<span class="tok-kw">Order</span> Count = <span class="tok-fn">DISTINCTCOUNT</span> ( <span class="tok-tbl">Sales</span><span class="tok-col">[OrderID]</span> )
+Avg <span class="tok-kw">Order</span> Value = <span class="tok-fn">DIVIDE</span> ( <span class="tok-col">[Total Sales]</span>, <span class="tok-col">[Order Count]</span> )
+Customers = <span class="tok-fn">DISTINCTCOUNT</span> ( <span class="tok-tbl">Sales</span><span class="tok-col">[CustomerKey]</span> )
+
+<span class="tok-com">// ---------- Discounts</span>
+List Price Sales = <span class="tok-fn">SUMX</span> ( Sales, <span class="tok-tbl">Sales</span><span class="tok-col">[Quantity]</span> * <span class="tok-tbl">Sales</span><span class="tok-col">[UnitPrice]</span> )
+Discount Amount = <span class="tok-col">[List Price Sales]</span> - <span class="tok-col">[Total Sales]</span>
+Discount % = <span class="tok-fn">DIVIDE</span> ( <span class="tok-col">[Discount Amount]</span>, <span class="tok-col">[List Price Sales]</span> )
+
+<span class="tok-com">// ---------- Time intelligence</span>
+Sales YTD = <span class="tok-fn">TOTALYTD</span> ( <span class="tok-col">[Total Sales]</span>, <span class="tok-tbl">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> )
+Sales PY = <span class="tok-fn">CALCULATE</span> ( <span class="tok-col">[Total Sales]</span>, <span class="tok-fn">SAMEPERIODLASTYEAR</span> ( <span class="tok-tbl">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> ) )
+Sales YoY % = <span class="tok-fn">DIVIDE</span> ( <span class="tok-col">[Total Sales]</span> - <span class="tok-col">[Sales PY]</span>, <span class="tok-col">[Sales PY]</span> )
+Sales Rolling 3M =
+<span class="tok-fn">CALCULATE</span> ( <span class="tok-col">[Total Sales]</span>, <span class="tok-fn">DATESINPERIOD</span> ( <span class="tok-tbl">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span>, <span class="tok-fn">MAX</span> ( <span class="tok-tbl">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> ), -<span class="tok-num">3</span>, MONTH ) )
+
+<span class="tok-com">// ---------- Target</span>
+Target Amount = <span class="tok-fn">SUM</span> ( <span class="tok-tbl">Targets</span><span class="tok-col">[TargetAmount]</span> )
+Sales vs Target = <span class="tok-col">[Total Sales]</span> - <span class="tok-col">[Target Amount]</span>
+% of Target = <span class="tok-fn">DIVIDE</span> ( <span class="tok-col">[Total Sales]</span>, <span class="tok-col">[Target Amount]</span> )
+Target Colour =
+<span class="tok-fn">SWITCH</span> ( <span class="tok-fn">TRUE</span> (), <span class="tok-fn">ISBLANK</span> ( <span class="tok-col">[% of Target]</span> ), <span class="tok-fn">BLANK</span> (), <span class="tok-col">[% of Target]</span> &gt;= <span class="tok-num">1</span>, <span class="tok-str">&quot;#1D6F46&quot;</span>, <span class="tok-col">[% of Target]</span> &gt;= <span class="tok-num">0.95</span>, <span class="tok-str">&quot;#B98900&quot;</span>, <span class="tok-str">&quot;#A32018&quot;</span> )
+
+<span class="tok-com">// ---------- Mix and ranking</span>
+% of Total Sales = <span class="tok-fn">DIVIDE</span> ( <span class="tok-col">[Total Sales]</span>, <span class="tok-fn">CALCULATE</span> ( <span class="tok-col">[Total Sales]</span>, <span class="tok-fn">REMOVEFILTERS</span> ( Product ) ) )
+Product Rank =
+<span class="tok-fn">IF</span> ( <span class="tok-fn">ISINSCOPE</span> ( <span class="tok-tbl">Product</span><span class="tok-col">[ProductName]</span> ), <span class="tok-fn">RANKX</span> ( <span class="tok-fn">ALLSELECTED</span> ( <span class="tok-tbl">Product</span><span class="tok-col">[ProductName]</span> ), <span class="tok-col">[Total Sales]</span>, , <span class="tok-kw">DESC</span>, Dense ) )
+Online Share = <span class="tok-fn">DIVIDE</span> ( <span class="tok-fn">CALCULATE</span> ( <span class="tok-col">[Total Sales]</span>, <span class="tok-tbl">Sales</span><span class="tok-col">[Channel]</span> = <span class="tok-str">&quot;Online&quot;</span> ), <span class="tok-col">[Total Sales]</span> )</code></pre></div>
+<p><code>% of Target</code> works at month, quarter and year level, by region. At store or product level there is no target, so it returns blank, which is the honest answer.</p>
+<h2 id="step-4-build-the-report">Step 4: Build the report</h2>
+<p><strong>Page 1: Overview.</strong> Slicers for Year and Channel; KPI cards for Total Sales, Sales YoY %, Gross Margin % and % of Target; a line chart of monthly sales with Sales PY as a second line; bar chart by category; a matrix of Region × Year with <code>% of Target</code> coloured by <code>Target Colour</code>.</p>
+<p><strong>Page 2: Product details</strong> (drill-through on <code>Product[ProductName]</code>): sales trend, margin, discount %, top customers.</p>
+<p><strong>Tooltip page:</strong> monthly sales and margin for the hovered region or category.</p>
+<p>Your overview page should look like this when built from the same data:</p>
+<figure class="dash report" aria-label="Dashboard mock-up: Sales Performance Dashboard">
+<div class="report-bar"><span class="file">Sales Performance Dashboard</span><span>Overview page, built from the sample data</span></div>
+<div class="report-body">
+<div class="tile"><p class="tile-title">Sales 2025</p><div class="kpi-value">₹92.7 L</div></div><div class="tile"><p class="tile-title">YoY growth</p><div class="kpi-value">+13.9%</div></div><div class="tile"><p class="tile-title">Gross margin 2025</p><div class="kpi-value">35.0%</div></div><div class="tile"><p class="tile-title">Sales vs target</p><div class="kpi-value">+2.8%</div></div>
+<div class="tile tile-wide"><p class="tile-title">Monthly sales (₹)</p><div class="chart" data-chart="{&quot;title&quot;: &quot;Monthly sales (₹)&quot;, &quot;labels&quot;: [&quot;2023-01&quot;, &quot;2023-02&quot;, &quot;2023-03&quot;, &quot;2023-04&quot;, &quot;2023-05&quot;, &quot;2023-06&quot;, &quot;2023-07&quot;, &quot;2023-08&quot;, &quot;2023-09&quot;, &quot;2023-10&quot;, &quot;2023-11&quot;, &quot;2023-12&quot;, &quot;2024-01&quot;, &quot;2024-02&quot;, &quot;2024-03&quot;, &quot;2024-04&quot;, &quot;2024-05&quot;, &quot;2024-06&quot;, &quot;2024-07&quot;, &quot;2024-08&quot;, &quot;2024-09&quot;, &quot;2024-10&quot;, &quot;2024-11&quot;, &quot;2024-12&quot;, &quot;2025-01&quot;, &quot;2025-02&quot;, &quot;2025-03&quot;, &quot;2025-04&quot;, &quot;2025-05&quot;, &quot;2025-06&quot;, &quot;2025-07&quot;, &quot;2025-08&quot;, &quot;2025-09&quot;, &quot;2025-10&quot;, &quot;2025-11&quot;, &quot;2025-12&quot;], &quot;values&quot;: [616266, 571079, 424383, 553777, 483662, 530021, 529828, 376078, 532212, 708438, 711284, 650117, 546016, 678349, 854465, 703636, 474180, 587193, 427596, 778802, 650991, 851111, 944394, 638178, 984860, 805988, 639714, 631815, 801342, 663824, 724226, 724908, 773900, 1065583, 839135, 610148], &quot;type&quot;: &quot;line&quot;, &quot;fmt&quot;: &quot;inr&quot;}"></div></div>
+<div class="tile tile-half"><p class="tile-title">Sales by category, 2023–2025 (₹)</p><div class="chart" data-chart="{&quot;title&quot;: &quot;Sales by category, 2023–2025 (₹)&quot;, &quot;labels&quot;: [&quot;Electronics&quot;, &quot;Home &amp; Kitchen&quot;, &quot;Fashion&quot;, &quot;Stationery&quot;], &quot;values&quot;: [10218971, 7207543, 5279614, 1381370], &quot;type&quot;: &quot;bar&quot;, &quot;fmt&quot;: &quot;inr&quot;}"></div></div>
+<div class="tile tile-half"><p class="tile-title">Share of sales by region</p><div class="chart" data-chart="{&quot;title&quot;: &quot;Share of sales by region&quot;, &quot;labels&quot;: [&quot;Online&quot;, &quot;North&quot;, &quot;West&quot;, &quot;South&quot;, &quot;East&quot;], &quot;values&quot;: [8206660, 4253358, 3955090, 3842842, 3829546], &quot;type&quot;: &quot;donut&quot;, &quot;fmt&quot;: &quot;inr&quot;}"></div></div>
+<div class="tile tile-wide"><p class="tile-title">Top 5 products, 2025 (₹)</p><div class="chart" data-chart="{&quot;title&quot;: &quot;Top 5 products, 2025 (₹)&quot;, &quot;labels&quot;: [&quot;Appliance B27&quot;, &quot;Smartwatch C64&quot;, &quot;Appliance E20&quot;, &quot;Headphones E34&quot;, &quot;Appliance A87&quot;], &quot;values&quot;: [407526, 381610, 367000, 306950, 303738], &quot;type&quot;: &quot;bar&quot;, &quot;fmt&quot;: &quot;inr&quot;}"></div></div>
+</div>
+<figcaption class="dash-cap">Every number above is computed from the downloadable CSVs, so your finished report should match it.</figcaption>
+</figure>
+<h2 id="insights-to-present">Insights to present</h2>
+<p>Numbers below come from the dataset; confirm them in your report.</p>
+<ul>
+<li><strong>Growth:</strong> 2025 sales of about ₹92.7 lakh are up <strong>13.9%</strong> on 2024, after 21.6% growth in 2024.</li>
+<li><strong>Channel shift:</strong> store sales grew about <strong>26%</strong> in 2025 while <strong>online fell about 7%</strong>, missing its target by roughly 16%. Online needs attention.</li>
+<li><strong>Regions:</strong> North grew fastest (about +54%) and beat its 2025 target by a wide margin; East and West were close to target.</li>
+<li><strong>Seasonality:</strong> October and November bring about 21% of annual sales in two months, and the average discount rises from about 4.5% to over 6% in those months.</li>
+<li><strong>Margin:</strong> gross margin is steady at about 35%; Home &amp; Kitchen has the lowest margin (about 32%).</li>
+</ul>
+<p><strong>Recommendation to present:</strong> investigate the online decline (traffic, conversion, pricing versus stores), and review festive discount depth, since margin holds but discounts cost more in Q4.</p>
+<h2 id="publish-it-to-your-portfolio">Publish it to your portfolio</h2>
+<ol>
+<li>Save as <strong>PBIP</strong> (<code>File &gt; Save as &gt; Power BI project</code>).</li>
+<li>Create a GitHub repository <code>sales-performance-powerbi</code>, add the project folder, the CSVs in <code>data/</code>, screenshots in <code>images/</code> and the <code>.gitignore</code> from the <a href="../course/11-job-readiness/github-portfolio.html">portfolio lesson</a>.</li>
+<li>Write the README using this template:</li>
+</ol>
+<div class="code-block"><span class="code-lang" aria-hidden="true">Markdown</span><pre tabindex="0"><code class="language-markdown" translate="no"># Sales Performance Dashboard (Power BI)
+![Overview](images/overview.png)
+
+**Business question:** Where are we growing, where are we behind target, and why?
+
+**Key insights**
+- Sales +13.9% YoY in 2025; stores +26%, online −7% (16% below target)
+- North region +54% YoY; festive months = 21% of annual sales
+- Gross margin stable at ~35%; discounts deepest in Oct–Nov
+
+**Built with:** Power Query (parameterised folder), star schema with Region bridge,
+date table with role-playing ship date, 20 DAX measures incl. YTD/PY/YoY and target colouring,
+drill-through and tooltip pages.
+
+**Files:** `SalesPerformance.pbip` · `data/` · `docs/measures.md`</code></pre></div>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ul>
+<li>Add <strong>row-level security</strong> so each regional manager sees only their region (module 8).</li>
+<li>Add a <strong>calculation group</strong> for Current / YTD / PY / YoY % and use it in the matrix.</li>
+<li>Add a <strong>field parameter</strong> to switch the bar chart between Category, Segment and Channel.</li>
+</ul>
+</article>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<div><strong>Power BI Analyst Course</strong><br>A free, self-paced path from first click to job-ready Power BI analyst. Code under MIT, lessons under CC BY 4.0. Not affiliated with or endorsed by Microsoft; Power BI and Microsoft Fabric are Microsoft trademarks.</div>
+<nav aria-label="Footer"><ul>
+<li><a href="../course/">Curriculum</a></li><li><a href="../projects/">Portfolio projects</a></li><li><a href="../exam/">PL-300 mock exam</a></li>
+<li><a href="../certificate/">Certificate</a></li><li><a href="../reference/study-plan.html">Study plan</a></li><li><a href="../reference/glossary.html">Glossary</a></li>
+<li><a href="../reference/dax-cheatsheet.html">DAX cheat sheet</a></li><li><a href="../reference/resources.html">Resources</a></li>
+<li><a href="https://github.com/aicodedecode/powerbi-analyst-course">Source on GitHub</a></li>
+</ul></nav>
+</div>
+</footer>
+<div id="live-region" class="sr-only" aria-live="polite"></div>
+<script src="../assets/js/course-data.js"></script>
+<script src="../assets/js/charts.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/learn.js"></script>
+</body>
+</html>

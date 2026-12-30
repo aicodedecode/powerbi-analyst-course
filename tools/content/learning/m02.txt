@@ -1,0 +1,79 @@
+@@ interface-tour
+why: Finding your way around quickly is what makes you look confident when someone watches you work, in a screen-share interview or a meeting with your manager.
+goals: Name the Report, Table, Model and DAX query views and what each is for | Find the Data, Visualizations and Filters panes | Set the options worth changing once
+hint: Lost? The icons on the far left switch views. The panes on the right can be reopened from the View ribbon.
+mistake: Building everything in Report view :: Beginners often never open Model view, so they miss wrong relationships and auto-created date tables. Check Model view after every Get Data.
+Q: Where do you check and edit relationships between tables?
+- Report view
+- Table view
+* Model view
+- The Filters pane
+E: Model view shows tables and the relationship lines between them. Double-click a line to edit its cardinality and direction.
+Q: Which view lets you write and run DAX queries to test results without building a visual?
+- Report view
+* DAX query view
+- Model view
+- Power Query editor
+E: The DAX query view runs EVALUATE queries and shows the result as a table, which is handy for testing measures.
+
+@@ get-data
+why: Every report starts with a connection. At work the source is often a SQL database or a SharePoint folder, and choosing the right connector and storage mode affects refresh and speed for the life of the report.
+goals: Load CSV files with Get Data | Choose Transform data instead of Load when the data needs cleaning | Explain Import versus DirectQuery in one sentence each
+hint: Always choose Transform data, not Load, for a new source. Five minutes in Power Query now prevents problems in the model later.
+mistake: Clicking Load and skipping Power Query :: Load accepts whatever Power BI guessed: types, headers and column names. Wrong guesses (a postcode as a number, a date as text) then appear as confusing errors in your visuals. Choose Transform data and check each column first.
+Q: What does Import storage mode do?
+* Copies the data into the Power BI file, so visuals are fast and the data updates on refresh
+- Sends every visual's query to the source database live
+- Stores only the column names
+- Links to the file without loading anything
+E: Import loads a compressed copy into the model. DirectQuery leaves the data at the source and queries it each time a visual renders.
+Q: You load a CSV and a column of amounts shows as text. Where is the best place to fix it?
+- In each visual's format settings
+* In Power Query, by setting the column type to Decimal or Fixed decimal number
+- With a DAX measure that converts it
+- In Excel, before loading
+E: Fix types at the source of the model, in Power Query, so every visual and measure gets the right type.
+
+@@ first-report
+why: A first report page with KPI cards, a trend and a breakdown is exactly what an interviewer asks for in a take-home task. Doing it end to end once makes the rest of the course concrete.
+goals: Create explicit measures and format them | Build KPI cards, a bar chart, a line chart and a matrix | Add slicers and tidy the page so it is readable
+hint: If a visual shows one big number on every row, check that the field on the axis comes from a dimension related to Sales.
+mistake: Dragging a numeric column into a visual instead of using a measure :: An implicit sum works at first, but you cannot reuse it, format it once, or build on it in other measures. Create an explicit measure like Total Sales and use it everywhere.
+faded: Finish the measure that counts distinct orders. One order can have several lines, so a plain row count would be wrong.
+```dax
+Order Count = ___ ( Sales[OrderID] )
+```
+answer: `DISTINCTCOUNT` counts each order ID once, however many lines it has. `COUNTROWS ( Sales )` would count order lines instead.
+```dax
+Order Count = DISTINCTCOUNT ( Sales[OrderID] )
+```
+Q: Why create an explicit measure such as `Total Sales = SUM ( Sales[SalesAmount] )` instead of dragging the column into each visual?
+- Explicit measures load faster from the CSV
+* You define and format it once, reuse it everywhere and build other measures on it
+- Visuals cannot show columns
+- Implicit sums are not allowed in cards
+E: Explicit measures are reusable building blocks. Measures such as Margin % and growth are built on top of them.
+Q: Which visual is the best default for showing sales over 24 months?
+- Pie chart
+* Line chart
+- Table
+- Gauge
+E: A line chart shows change over time clearly. Pie charts are for a few parts of a whole, not for trends.
+
+@@ filters-interactions
+why: "Why does this number change when I click that bar?" is one of the most common questions report users ask. Controlling filters and interactions makes your report behave the way people expect.
+goals: Use visual, page and report-level filters | Explain cross-filtering versus cross-highlighting | Turn off an interaction with Edit interactions | Choose between PBIX and PBIP
+hint: When a visual changes unexpectedly, open Format > Edit interactions and look at the small icons on each other visual.
+mistake: Using a visual-level filter to stop a click affecting a visual :: A visual filter fixes the visual's data, but it does not stop interactions. To keep a card unchanged when someone clicks a bar, use Edit interactions and choose None on the card.
+Q: A user clicks a category in a bar chart. The total sales card must not change. What should you do?
+- Add a visual-level filter to the card
+* Use Edit interactions on the bar chart and set the card to None
+- Move the card to another page
+- Turn off the slicer
+E: Edit interactions controls how a selection in one visual affects each other visual. None means the card ignores the selection.
+Q: What is the main reason to save as PBIP instead of PBIX?
+- PBIP files open faster
+* PBIP saves the report and model as text files that work with Git and source control
+- PBIP is required to publish
+- PBIX cannot contain DAX
+E: PBIP stores the project as folders of text files (the model in TMDL), so changes can be compared and reviewed in Git.

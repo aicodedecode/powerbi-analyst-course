@@ -1,0 +1,66 @@
+ProductKey,ProductName,Category,Subcategory,UnitCost,UnitPrice
+1,Headphones A79,Electronics,Headphones,3018.23,5730
+2,Headphones B94,Electronics,Headphones,4979.67,8410
+3,Headphones C46,Electronics,Headphones,3203.64,5130
+4,Headphones D52,Electronics,Headphones,3332.94,4990
+5,Headphones E34,Electronics,Headphones,4357.68,8770
+6,Smartwatch A78,Electronics,Smartwatches,2934.25,5000
+7,Smartwatch B51,Electronics,Smartwatches,4852.41,8180
+8,Smartwatch C64,Electronics,Smartwatches,4153.3,6200
+9,Smartwatch D48,Electronics,Smartwatches,3341.95,5730
+10,Smartwatch E89,Electronics,Smartwatches,3679.24,5780
+11,Charger A44,Electronics,Chargers,1170.38,1830
+12,Charger B64,Electronics,Chargers,702.36,1230
+13,Charger C63,Electronics,Chargers,368.86,560
+14,Charger D78,Electronics,Chargers,242.47,410
+15,Charger E57,Electronics,Chargers,402.57,600
+16,Speaker A82,Electronics,Speakers,4292.17,8900
+17,Speaker B65,Electronics,Speakers,7237.15,10100
+18,Speaker C29,Electronics,Speakers,1685.64,3400
+19,Speaker D56,Electronics,Speakers,4127.43,5750
+20,Speaker E31,Electronics,Speakers,6726.85,10910
+21,Cookware A49,Home & Kitchen,Cookware,2339.83,3390
+22,Cookware B77,Home & Kitchen,Cookware,2779.67,5310
+23,Cookware C20,Home & Kitchen,Cookware,2094.21,4350
+24,Cookware D78,Home & Kitchen,Cookware,704.7,1140
+25,Cookware E25,Home & Kitchen,Cookware,3947.77,5720
+26,Appliance A87,Home & Kitchen,Appliances,6758.52,10790
+27,Appliance B27,Home & Kitchen,Appliances,8390.11,12520
+28,Appliance C35,Home & Kitchen,Appliances,7657.27,10910
+29,Appliance D67,Home & Kitchen,Appliances,8052.58,11600
+30,Appliance E20,Home & Kitchen,Appliances,10459.36,14680
+31,Storage Box A53,Home & Kitchen,Storage,1336.09,1930
+32,Storage Box B80,Home & Kitchen,Storage,464.64,940
+33,Storage Box C17,Home & Kitchen,Storage,829.21,1470
+34,Storage Box D51,Home & Kitchen,Storage,405.07,630
+35,Storage Box E42,Home & Kitchen,Storage,317.22,450
+36,Shoes A77,Fashion,Footwear,1908.95,3280
+37,Shoes B50,Fashion,Footwear,4107.89,5900
+38,Shoes C32,Fashion,Footwear,1176.79,2150
+39,Shoes D88,Fashion,Footwear,606.65,960
+40,Shoes E53,Fashion,Footwear,1997.95,3240
+41,Bag A94,Fashion,Bags,943.85,1730
+42,Bag B50,Fashion,Bags,958.42,1540
+43,Bag C46,Fashion,Bags,1508.43,2140
+44,Bag D61,Fashion,Bags,1242.7,2190
+45,Bag E38,Fashion,Bags,1193.16,2420
+46,Apparel A95,Fashion,Apparel,1063.75,2000
+47,Apparel B57,Fashion,Apparel,432.89,770
+48,Apparel C35,Fashion,Apparel,322.63,470
+49,Apparel D56,Fashion,Apparel,1612.35,2500
+50,Apparel E36,Fashion,Apparel,1254.37,1990
+51,Notebook A50,Stationery,Notebooks,67.21,110
+52,Notebook B42,Stationery,Notebooks,99.41,180
+53,Notebook C68,Stationery,Notebooks,87.66,150
+54,Notebook D41,Stationery,Notebooks,290.54,440
+55,Notebook E66,Stationery,Notebooks,57.46,80
+56,Pen A80,Stationery,Pens,68.93,140
+57,Pen B69,Stationery,Pens,155.8,220
+58,Pen C17,Stationery,Pens,182.24,290
+59,Pen D95,Stationery,Pens,14.05,20
+60,Pen E28,Stationery,Pens,62.79,100
+61,Desk Organiser A91,Stationery,Desk Accessories,659.8,980
+62,Desk Organiser B44,Stationery,Desk Accessories,193.83,300
+63,Desk Organiser C21,Stationery,Desk Accessories,595.63,1170
+64,Desk Organiser D53,Stationery,Desk Accessories,1181.9,1760
+65,Desk Organiser E70,Stationery,Desk Accessories,512.34,1030

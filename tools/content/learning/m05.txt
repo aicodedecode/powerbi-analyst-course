@@ -1,0 +1,203 @@
+@@ dax-intro
+why: DAX is the skill most Power BI job descriptions name first. Knowing when to write a measure, a calculated column or a calculated table is usually the first technical interview question.
+goals: Read DAX syntax: names, functions, table and column references | Choose between a measure, a calculated column and a calculated table | Format DAX so others can read it
+hint: Ask "does this value change when the user filters?" If yes, it is a measure. If it is fixed per row, it is a column.
+faded: Finish the measure so it returns gross margin as a share of sales, without an error when sales are zero.
+```dax
+Gross Margin % =
+___ ( [Total Sales] - SUM ( Sales[TotalCost] ), [Total Sales] )
+```
+answer: `DIVIDE` returns blank instead of an error when the denominator is zero or blank. A measure, not a column, so it works at every level of a visual.
+```dax
+Gross Margin % =
+DIVIDE ( [Total Sales] - SUM ( Sales[TotalCost] ), [Total Sales] )
+```
+Q: How do you reference a measure and a column by convention?
+* Measure without a table name, like `[Total Sales]`; column with one, like `Sales[SalesAmount]`
+- Both with table names
+- Both without table names
+- Measures in quotes, columns in brackets
+E: This convention lets anyone tell measures from columns at a glance, which matters because they behave differently.
+Q: You need Margin % that is correct for a single product and for the grand total. What should it be?
+- A calculated column on Sales, then sum it
+* A measure that divides total margin by total sales
+- A calculated table
+- An average of a calculated column
+E: Ratios must be calculated after aggregation. Summing or averaging a row-level percentage gives the wrong total.
+Q: When is a calculated column the right choice?
+* For a fixed value per row that you want to slice or filter by, such as a price band, when you cannot add it in Power Query
+- For any number shown in a card
+- For year-to-date totals
+- For percentages of total
+E: Columns are computed at refresh and stored per row. They are good for slicing, not for values that must respond to filters.
+
+@@ evaluation-contexts
+why: Almost every "my measure shows the wrong number" problem comes down to context. Explaining row context and filter context clearly is a strong signal in interviews that you really understand DAX.
+goals: Explain filter context using a matrix cell | Explain row context in a calculated column or iterator | Predict why a calculated column with SUM shows the same value on every row
+hint: Point at one cell of a visual and list every filter that applies to it: the row, the column, slicers and filters. That list is the filter context.
+mistake: Expecting a calculated column to "see" the slicer :: Calculated columns are calculated once at refresh, before anyone clicks a slicer. If a value must change with the user's selection, it has to be a measure.
+faded: In a calculated column on Sales, fetch the product's category from the Product table (Sales is on the many side).
+```dax
+Category = ___ ( Product[Category] )
+```
+answer: `RELATED` follows the relationship from the many side (Sales) to the one side (Product) in the current row context.
+```dax
+Category = RELATED ( Product[Category] )
+```
+Q: What creates filter context?
+* Rows, columns, slicers, filters in the Filters pane, and CALCULATE
+- Only slicers
+- Only the DAX formula
+- The order of the tables in the model
+E: Everything that restricts which rows are visible for a cell of a visual contributes to its filter context.
+Q: A calculated column on Product is `SUM ( Sales[SalesAmount] )` and shows the same value on every row. Why?
+- The relationship is inactive
+* Row context does not filter Sales, so SUM sees every sales row
+- SUM does not work in calculated columns
+- The column needs a data type
+E: Row context is not a filter. Wrap it in CALCULATE to turn the row into a filter (context transition): `CALCULATE ( SUM ( Sales[SalesAmount] ) )`.
+
+@@ calculate
+why: Almost every business KPI that compares (online versus total, this region versus all regions) is a CALCULATE. It comes up in nearly every Power BI interview and is an explicit PL-300 skill.
+goals: Add a filter to a measure with CALCULATE | Explain why a filter on the same column replaces the existing one | Remove filters with REMOVEFILTERS to build a percentage of total
+hint: Write the measure in two steps with VAR: first the value you want, then the denominator. Put each in a table visual to see which one is wrong.
+mistake: Expecting a filter argument to intersect with the row's filter :: `CALCULATE ( [Total Sales], Product[Category] = "Electronics" )` replaces the category filter, so the Fashion row shows Electronics sales. Use KEEPFILTERS if you want the intersection.
+faded: Finish the measure that returns each category's share of all categories.
+```dax
+% of Category Total =
+DIVIDE (
+    [Total Sales],
+    CALCULATE ( [Total Sales], ___ ( Product[Category] ) )
+)
+```
+answer: `REMOVEFILTERS ( Product[Category] )` removes the category filter in the denominator only, so it returns the total for all categories (other filters such as year still apply).
+```dax
+% of Category Total =
+DIVIDE (
+    [Total Sales],
+    CALCULATE ( [Total Sales], REMOVEFILTERS ( Product[Category] ) )
+)
+```
+Q: In a matrix by Category, the measure `CALCULATE ( [Total Sales], Product[Category] = "Electronics" )` shows on the Fashion row...
+- Blank
+- Fashion sales
+* Electronics sales, because the filter replaces the row's category filter
+- An error
+E: A simple filter argument removes the existing filter on that column and applies its own. KEEPFILTERS would give blank instead.
+Q: How are several filter arguments in one CALCULATE combined?
+* With AND: all of them apply
+- With OR
+- Only the last one applies
+- Only the first one applies
+E: Each filter argument restricts the context further. For OR on the same column, use IN or ||.
+Q: Which measure keeps the Region filter but removes the City filter, for "% of region" in a Region and City matrix?
+- `CALCULATE ( [Total Sales], REMOVEFILTERS ( Store ) )`
+* `CALCULATE ( [Total Sales], REMOVEFILTERS ( Store[City] ) )`
+- `CALCULATE ( [Total Sales], Store[City] = "All" )`
+- `[Total Sales] / 2`
+E: Removing only the City column keeps the Region filter, so the denominator is the region total. Removing the whole Store table would give the grand total.
+
+@@ iterators
+why: Many real metrics do not exist as a column: revenue from quantity times price, average sales per customer, products above a margin. Iterators are how you compute them, and context transition explains their results.
+goals: Use SUMX and AVERAGEX for row-by-row calculations | Iterate a dimension to answer "per customer" questions | Explain context transition when a measure is called inside an iterator
+hint: Decide what you are averaging or summing over (order lines, customers, months), and pass that table as the first argument.
+faded: Finish the measure that returns average sales per customer (not per order line).
+```dax
+Avg Sales per Customer =
+AVERAGEX ( ___ ( Customer[CustomerKey] ), [Total Sales] )
+```
+answer: `VALUES` returns the customers visible in the current context; for each one, `[Total Sales]` is evaluated through context transition.
+```dax
+Avg Sales per Customer =
+AVERAGEX ( VALUES ( Customer[CustomerKey] ), [Total Sales] )
+```
+Q: You need revenue as quantity times unit price, but there is no revenue column. Which measure is right?
+- `SUM ( Sales[Quantity] ) * SUM ( Sales[UnitPrice] )`
+* `SUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] )`
+- `AVERAGE ( Sales[Quantity] * Sales[UnitPrice] )`
+- `COUNTROWS ( Sales ) * SUM ( Sales[UnitPrice] )`
+E: SUMX multiplies row by row and then adds the results. Multiplying two sums gives a much larger, wrong number.
+Q: Why does `SUMX ( Customer, [Total Sales] )` give each customer's sales correctly?
+* Calling a measure inside an iterator triggers context transition: the current customer row becomes a filter
+- SUMX ignores filters
+- Measures are always calculated per customer
+- Because Customer is a small table
+E: A measure reference is wrapped in an implicit CALCULATE, which turns the row context into a filter context.
+
+@@ filter-functions
+why: Percent of total, percent of selected, and "compare with all" are standard report questions. Choosing between ALL, ALLEXCEPT, ALLSELECTED and REMOVEFILTERS is what makes those numbers right when users click slicers.
+goals: Use FILTER for conditions on measures or complex logic | Remove filters with ALL, REMOVEFILTERS and ALLEXCEPT | Use ALLSELECTED for "percentage of what is selected"
+hint: Say the denominator in words first: "all products", "all products in the selected brands", "everything except region". Then pick the function that matches.
+mistake: Wrapping a whole fact table in FILTER :: `CALCULATE ( [Total Sales], FILTER ( Sales, Sales[Channel] = "Online" ) )` scans every sales row and filters on all columns of the (expanded) Sales table, which is slow and can give surprising results next to other filters. Filter a column instead: `Sales[Channel] = "Online"`, or `FILTER ( VALUES ( Sales[Channel] ), ... )`.
+faded: Finish the measure for each product's share of the products the user selected in a slicer.
+```dax
+% of Selected Products =
+DIVIDE (
+    [Total Sales],
+    CALCULATE ( [Total Sales], ___ ( Product[ProductName] ) )
+)
+```
+answer: `ALLSELECTED` removes the filter from the visual's rows but keeps the slicer selection, so the denominator is the total of the selected products.
+```dax
+% of Selected Products =
+DIVIDE (
+    [Total Sales],
+    CALCULATE ( [Total Sales], ALLSELECTED ( Product[ProductName] ) )
+)
+```
+Q: A slicer selects three brands. You want each brand's share of those three. Which function belongs in the denominator?
+- ALL ( Product[Brand] )
+* ALLSELECTED ( Product[Brand] )
+- VALUES ( Product[Brand] )
+- FILTER ( Product, TRUE () )
+E: ALLSELECTED respects the outer selection (the slicer) while ignoring the visual's own row filter.
+Q: What does `ALLEXCEPT ( Store, Store[Region] )` do as a CALCULATE filter?
+* Removes filters from every Store column except Region
+- Keeps every filter except Region
+- Removes all filters in the model
+- Selects all regions
+E: ALLEXCEPT removes filters from the table's columns but keeps the listed ones, so the region filter stays.
+
+@@ variables-divide-switch
+why: Readable DAX is maintainable DAX. Reviewers and future colleagues judge your work by whether they can follow a measure, and VAR, DIVIDE and SWITCH are the tools that make that possible.
+goals: Use VAR and RETURN to structure a measure | Use DIVIDE for every ratio | Replace nested IFs with SWITCH ( TRUE (), ... )
+hint: Each VAR is a named step. Test a measure by returning one variable at a time until you find the step that is wrong.
+mistake: Trying to change a variable's context later :: `VAR S = [Total Sales] RETURN CALCULATE ( S, Sales[Channel] = "Online" )` returns total sales, not online sales. A variable is calculated once, where it is defined. Put the CALCULATE inside the VAR instead.
+faded: Finish the traffic-light measure: "Ahead" at 100% of target or more, "Close" from 95%, otherwise "Behind".
+```dax
+Target Status =
+VAR Pct = DIVIDE ( [Total Sales], [Target Amount] )
+RETURN
+    SWITCH (
+        ___,
+        ISBLANK ( [Target Amount] ), BLANK (),
+        Pct >= 1, "Ahead",
+        Pct >= ___, "Close",
+        "Behind"
+    )
+```
+answer: `SWITCH ( TRUE (), ... )` checks each condition in order and returns the first match; the last value is the default.
+```dax
+Target Status =
+VAR Pct = DIVIDE ( [Total Sales], [Target Amount] )
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( [Target Amount] ), BLANK (),
+        Pct >= 1, "Ahead",
+        Pct >= 0.95, "Close",
+        "Behind"
+    )
+```
+Q: What does `DIVIDE ( [Sales], [Orders] )` return when Orders is zero?
+- An error
+- Infinity
+* Blank (or the alternate result if you give a third argument)
+- Zero, always
+E: DIVIDE handles division by zero safely, which keeps visuals free of errors.
+Q: Why use FORMAT only for titles and labels?
+* FORMAT returns text, so the result cannot be summed, sorted numerically or plotted
+- FORMAT is slow to type
+- FORMAT only works in Excel
+- FORMAT removes decimals
+E: Once a number becomes text it behaves like text. Use format strings on the measure for numbers you want to plot.

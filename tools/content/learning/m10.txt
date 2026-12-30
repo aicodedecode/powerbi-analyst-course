@@ -1,0 +1,71 @@
+@@ skills-measured
+why: Studying without the official skills list is guessing. Mapping each skill to a lesson shows exactly where your gaps are, which makes your revision shorter and your result better.
+goals: Name the four PL-300 skill areas and their weights | Map each skill to the lessons that cover it | Know the basic exam facts: pass score, format, renewal
+hint: Print the skills list and mark each line red, amber or green. Revise the red lines first, using the links in this lesson.
+mistake: Studying only DAX :: Many candidates over-prepare DAX and lose marks on Power Query, the Service and security. Prepare the data and Manage and secure together are around half of the exam.
+Q: What score do you need to pass PL-300?
+- 70%
+* 700 on a scaled score from 1 to 1,000
+- 50 correct answers
+- 900
+E: The score is scaled, so 700 is not the same as 70% of questions correct.
+Q: Which skill area has the smallest weight?
+- Prepare the data
+- Model the data
+- Visualize and analyze the data
+* Manage and secure Power BI
+E: Manage and secure is weighted around 15 to 20%; the other three are around 25 to 30% each.
+
+@@ study-plan-exam
+why: The last two weeks decide your result. A plan that mixes revision with timed practice builds both knowledge and exam stamina, so you do not run out of time on the day.
+goals: Plan week 1 to close your biggest gaps | Plan week 2 as exam practice under timed conditions | Use mock exam results to decide what to revise
+hint: Take the mock exam on day 1, before revising. The score by skill area tells you where to spend week 1.
+mistake: Re-reading notes instead of testing yourself :: Re-reading feels productive but builds little memory. Answer practice questions, explain answers out loud, and revisit the ones you got wrong two or three days later.
+Q: What is the best first step of a two-week revision plan?
+* Take a timed practice test to find your weak skill areas
+- Re-read every lesson from the start
+- Book the exam for tomorrow
+- Learn new topics outside the skills list
+E: A diagnostic test shows where your effort will gain the most marks.
+Q: Why mix question types and topics in practice (interleaving), rather than doing all DAX questions in one block?
+- It is faster
+* The real exam mixes topics, and mixing forces you to choose the right method, which builds stronger skills
+- Blocked practice is not allowed
+- It makes the questions easier
+E: Interleaved practice feels harder but improves performance on mixed tests, like the real exam.
+
+@@ exam-day
+why: Good candidates fail because of a laptop that fails the system check or poor time management, not missing knowledge. A simple routine removes those risks.
+goals: Book the exam and choose online or test centre | Recognise each question type, including case studies | Use a method for each question and manage your time
+hint: Read the last line of each question first, then the scenario. Look for constraint words like "minimise effort" or "without changing the model".
+mistake: Spending ten minutes on one hard question :: Every question is worth time you need for others. If you are stuck for 90 seconds, choose your best answer, flag it and move on.
+Q: In a scenario question, the requirement says "with the least development effort". What answer does Microsoft usually expect?
+* The built-in feature that meets all requirements with the least complexity
+- The most flexible custom solution
+- A solution that uses Python
+- Any answer that works
+E: Exam answers favour built-in features that meet every stated requirement with minimal work.
+Q: What is special about Yes/No question series?
+- You can change answers at the end
+* You usually cannot go back to them after answering
+- They do not count towards your score
+- They always have the answer Yes
+E: Treat each one carefully: once you move on, you normally cannot return.
+
+@@ practice-scenarios
+why: Scenario questions test judgement, not memory. Working through them teaches you to spot the one constraint that decides the answer, which is also how real work requests are solved.
+goals: Read a scenario and find the deciding constraint | Choose between similar features (Edit interactions versus filters, ALL versus ALLSELECTED) | Explain why the wrong options are wrong
+hint: Before looking at the options, say what you would do. Then compare: the option closest to your plan is often right.
+mistake: Choosing an option that is true but does not meet the requirement :: Many wrong options describe real features. Check each option against every requirement in the scenario, not only whether it is a correct statement.
+Q: Users need a percentage that changes with the slicer selection of products. Which function belongs in the denominator?
+- ALL
+* ALLSELECTED
+- VALUES
+- RELATED
+E: ALLSELECTED keeps the slicer's selection while removing the visual's own filter, so the percentage is of what is selected.
+Q: Content must be shared with users who have free licences. What is required?
+* The workspace must be on an F64 or larger Fabric capacity (or a Premium capacity)
+- Every user needs Power BI Desktop
+- A personal gateway
+- Publish to web
+E: Free users can view content hosted in a large enough capacity. Publish to web is public and not suitable for internal data.

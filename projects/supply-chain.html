@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supply Chain and Inventory Performance | Power BI Analyst Course</title>
+<meta name="description" content="Track supplier on-time-in-full delivery, inventory value, stock-outs and days of cover across five warehouses, using semi-additive measures and multiple fact tables.">
+<link rel="canonical" href="https://aicodedecode.github.io/powerbi-analyst-course/projects/supply-chain.html">
+<meta name="theme-color" content="#1f2430">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Power BI Analyst Course">
+<meta property="og:title" content="Supply Chain and Inventory Performance | Power BI Analyst Course">
+<meta property="og:description" content="Track supplier on-time-in-full delivery, inventory value, stock-outs and days of cover across five warehouses, using semi-additive measures and multiple fact tables.">
+<meta property="og:url" content="https://aicodedecode.github.io/powerbi-analyst-course/projects/supply-chain.html">
+<meta property="og:image" content="https://aicodedecode.github.io/powerbi-analyst-course/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem("pbi-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}d.setAttribute("data-theme",t);}catch(e){d.setAttribute("data-theme","light");}var r=false;try{var p=JSON.parse(localStorage.getItem("pbi-course-v1")||"{}"),l=JSON.parse(localStorage.getItem("pbi-learn-v1")||"{}");r=!!((p.done&&Object.keys(p.done).length)||(p.quiz&&Object.keys(p.quiz).length)||l.plan||(l.review&&Object.keys(l.review).length));}catch(e){}d.setAttribute("data-learner",r?"returning":"new");})();</script>
+</head>
+<body data-track data-path="projects/supply-chain.html" data-title="Supply Chain and Inventory Performance">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="../"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="17" width="6" height="12" rx="1.2" fill="#f2f3f6"/><rect x="12" y="10" width="6" height="19" rx="1.2" fill="#f2f3f6"/><rect x="21" y="3" width="6" height="26" rx="1.2" fill="#f2c811"/></svg><span class="brand-name">Power BI Analyst<span>Beginner to job-ready</span></span></a>
+<nav class="main-nav" aria-label="Main"><ul><li><a href="../course/">Course</a></li><li><a href="../projects/" aria-current="true">Projects</a></li><li><a href="../exam/">Mock exam</a></li><li><a href="../course/11-job-readiness/">Career</a></li><li><a href="../reference/">Reference</a></li></ul></nav>
+<div class="header-tools">
+<form class="search-form" role="search" aria-label="Site search" action="../search.html" method="get">
+<label class="sr-only" for="site-search">Search the course</label>
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="site-search" type="search" name="q" placeholder="Search…" autocomplete="off" spellcheck="false">
+</form>
+<button type="button" class="icon-btn theme-toggle" aria-label="Dark theme" aria-pressed="false"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+<button type="button" class="icon-btn nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</div>
+</header>
+<nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>
+<form class="mobile-search" role="search" aria-label="Mobile site search" action="../search.html" method="get">
+<label class="sr-only" for="mobile-search-input">Search the course</label>
+<input id="mobile-search-input" type="search" name="q" placeholder="Search lessons…" autocomplete="off" spellcheck="false">
+<button class="btn btn-primary" type="submit">Search</button>
+</form>
+<ul><li><a href="../course/">Course</a></li><li><a href="../projects/">Projects</a></li><li><a href="../exam/">Mock exam</a></li><li><a href="../course/11-job-readiness/">Career</a></li><li><a href="../reference/">Reference</a></li><li><a href="../certificate/">Certificate</a></li><li><a href="../reference/study-plan.html">12-week study plan</a></li></ul>
+</nav>
+<main id="main" tabindex="-1" class="page-narrow" style="max-width:1040px">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../projects/">Projects</a></li><li><span aria-current="page">Supply Chain and Inventory Performance</span></li></ol></nav>
+<div class="lesson-head" style="max-width:none">
+<span class="level level-advanced">Advanced</span>
+<h1 style="margin-top:10px">Supply Chain and Inventory Performance</h1>
+<p class="lede">Track supplier on-time-in-full delivery, inventory value, stock-outs and days of cover across five warehouses, using semi-additive measures and multiple fact tables.</p>
+<div class="lesson-meta"><span>About 12–14 hours</span><span>Skills: Multiple facts, semi-additive measures, OTIF, days of cover, conditional formatting, Power Automate</span></div>
+</div>
+<article class="prose" style="max-width:none">
+<h2 id="business-problem">Business problem</h2>
+<p>The supply chain director of a components distributor with five warehouses in India needs one view of:</p>
+<ol>
+<li><strong>Supplier performance:</strong> are purchase orders arriving on time and in full (OTIF)? Which suppliers are worst?</li>
+<li><strong>Inventory health:</strong> how much stock do we hold, where, and how many SKUs are out of stock or overstocked?</li>
+<li><strong>Demand coverage:</strong> how many months of demand does current stock cover?</li>
+</ol>
+<p><strong>Prerequisites:</strong> modules 3–7. This project practises three fact tables at different grains and semi-additive logic.</p>
+<h2 id="the-data">The data</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Dataset files"><table><thead><tr><th scope="col">File (CSV, UTF-8)</th><th scope="col" class="num">Rows</th><th scope="col" class="num">Size</th><th scope="col">Columns</th></tr></thead><tbody><tr><td><a href="../data/sc_purchase_orders.csv" download>sc_purchase_orders.csv</a></td><td class="num">1,372</td><td class="num">97 KB</td><td>PONumber, SupplierID, SKU, WarehouseID, OrderDate, PromisedDate, ReceivedDate, QtyOrdered, QtyReceived, UnitCost</td></tr><tr><td><a href="../data/sc_inventory_snapshots.csv" download>sc_inventory_snapshots.csv</a></td><td class="num">4,800</td><td class="num">122 KB</td><td>SnapshotDate, SKU, WarehouseID, OnHandQty</td></tr><tr><td><a href="../data/sc_demand.csv" download>sc_demand.csv</a></td><td class="num">4,800</td><td class="num">121 KB</td><td>MonthStart, SKU, WarehouseID, UnitsDemanded</td></tr><tr><td><a href="../data/sc_products.csv" download>sc_products.csv</a></td><td class="num">40</td><td class="num">2 KB</td><td>SKU, ProductName, Category, PrimarySupplierID, UnitCost, ReorderPoint</td></tr><tr><td><a href="../data/sc_suppliers.csv" download>sc_suppliers.csv</a></td><td class="num">15</td><td class="num">1 KB</td><td>SupplierID, SupplierName, Country, StandardLeadTimeDays</td></tr><tr><td><a href="../data/sc_warehouses.csv" download>sc_warehouses.csv</a></td><td class="num">5</td><td class="num">0 KB</td><td>WarehouseID, WarehouseName, Region</td></tr></tbody></table></div>
+<h3 id="data-dictionary">Data dictionary</h3>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Table 1 (scrolls sideways on small screens)"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Grain</th>
+<th>Key columns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sc_purchase_orders</td>
+<td>One row per PO line</td>
+<td>PONumber, SupplierID, SKU, WarehouseID, OrderDate, PromisedDate, ReceivedDate, QtyOrdered, QtyReceived, UnitCost</td>
+</tr>
+<tr>
+<td>sc_inventory_snapshots</td>
+<td>SKU × warehouse × month end</td>
+<td>SnapshotDate, SKU, WarehouseID, OnHandQty</td>
+</tr>
+<tr>
+<td>sc_demand</td>
+<td>SKU × warehouse × month</td>
+<td>MonthStart, SKU, WarehouseID, UnitsDemanded</td>
+</tr>
+<tr>
+<td>sc_products</td>
+<td>One row per SKU</td>
+<td>SKU, ProductName, Category, PrimarySupplierID, UnitCost, ReorderPoint</td>
+</tr>
+<tr>
+<td>sc_suppliers</td>
+<td>One row per supplier</td>
+<td>SupplierID, SupplierName, Country, StandardLeadTimeDays</td>
+</tr>
+<tr>
+<td>sc_warehouses</td>
+<td>One row per warehouse</td>
+<td>WarehouseID, WarehouseName, Region</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="step-1-power-query">Step 1: Power Query</h2>
+<ol>
+<li>Load the six files: <code>PO</code>, <code>Inventory</code>, <code>Demand</code>, <code>SCProduct</code>, <code>Supplier</code>, <code>Warehouse</code>. Set dates and numeric types.</li>
+<li>In <code>PO</code>, add flags and durations:</li>
+</ol>
+<div class="code-block"><span class="code-lang" aria-hidden="true">Power Query M</span><pre tabindex="0"><code class="language-m" translate="no">AddOnTime = <span class="tok-fn">Table.AddColumn</span>(Typed, <span class="tok-str">&quot;On Time&quot;</span>, <span class="tok-kw">each</span> <span class="tok-kw">if</span> <span class="tok-col">[ReceivedDate]</span> &lt;= <span class="tok-col">[PromisedDate]</span> <span class="tok-kw">then</span> <span class="tok-num">1</span> <span class="tok-kw">else</span> <span class="tok-num">0</span>, <span class="tok-fn">Int64.Type</span>),
+AddInFull = <span class="tok-fn">Table.AddColumn</span>(AddOnTime, <span class="tok-str">&quot;In Full&quot;</span>, <span class="tok-kw">each</span> <span class="tok-kw">if</span> <span class="tok-col">[QtyReceived]</span> &gt;= <span class="tok-col">[QtyOrdered]</span> <span class="tok-kw">then</span> <span class="tok-num">1</span> <span class="tok-kw">else</span> <span class="tok-num">0</span>, <span class="tok-fn">Int64.Type</span>),
+AddOTIF = <span class="tok-fn">Table.AddColumn</span>(AddInFull, <span class="tok-str">&quot;OTIF&quot;</span>, <span class="tok-kw">each</span> <span class="tok-col">[On Time]</span> * <span class="tok-col">[In Full]</span>, <span class="tok-fn">Int64.Type</span>),
+AddDaysLate = <span class="tok-fn">Table.AddColumn</span>(AddOTIF, <span class="tok-str">&quot;Days Late&quot;</span>, <span class="tok-kw">each</span> <span class="tok-fn">List.Max</span>({<span class="tok-num">0</span>, <span class="tok-fn">Duration.Days</span>(<span class="tok-col">[ReceivedDate]</span> - <span class="tok-col">[PromisedDate]</span>)}), <span class="tok-fn">Int64.Type</span>),
+AddLeadTime = <span class="tok-fn">Table.AddColumn</span>(AddDaysLate, <span class="tok-str">&quot;Lead Time Days&quot;</span>, <span class="tok-kw">each</span> <span class="tok-fn">Duration.Days</span>(<span class="tok-col">[ReceivedDate]</span> - <span class="tok-col">[OrderDate]</span>), <span class="tok-fn">Int64.Type</span>),
+AddValue = <span class="tok-fn">Table.AddColumn</span>(AddLeadTime, <span class="tok-str">&quot;PO Value&quot;</span>, <span class="tok-kw">each</span> <span class="tok-col">[QtyOrdered]</span> * <span class="tok-col">[UnitCost]</span>, <span class="tok-fn">Currency.Type</span>)</code></pre></div>
+<ol start="3">
+<li>Build a <strong>Date</strong> table for 2024–2025.</li>
+</ol>
+<h2 id="step-2-model">Step 2: Model</h2>
+<p>All three facts share the <code>SCProduct</code>, <code>Warehouse</code> and <code>Date</code> dimensions:</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Table 2 (scrolls sideways on small screens)"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>PO</th>
+<th>Inventory</th>
+<th>Demand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Date</td>
+<td>OrderDate (active), ReceivedDate (inactive)</td>
+<td>SnapshotDate</td>
+<td>MonthStart</td>
+</tr>
+<tr>
+<td>SCProduct (SKU)</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Warehouse</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Supplier</td>
+<td>SupplierID</td>
+<td>(through SCProduct&rsquo;s primary supplier, optional)</td>
+<td>–</td>
+</tr>
+</tbody>
+</table></div>
+<p>Keep every relationship one-to-many and single direction. Because the dimensions are shared, one slicer on Warehouse filters all three facts.</p>
+<h2 id="step-3-dax-measures">Step 3: DAX measures</h2>
+<div class="code-block"><span class="code-lang" aria-hidden="true">DAX</span><pre tabindex="0"><code class="language-dax" translate="no"><span class="tok-com">// ---------- Purchasing</span>
+PO Lines = <span class="tok-fn">COUNTROWS</span> ( PO )
+PO Value = <span class="tok-fn">SUM</span> ( <span class="tok-tbl">PO</span><span class="tok-col">[PO Value]</span> )
+On Time % = <span class="tok-fn">DIVIDE</span> ( <span class="tok-fn">SUM</span> ( <span class="tok-tbl">PO</span><span class="tok-col">[On Time]</span> ), <span class="tok-col">[PO Lines]</span> )
+<span class="tok-kw">In</span> Full % = <span class="tok-fn">DIVIDE</span> ( <span class="tok-fn">SUM</span> ( <span class="tok-tbl">PO</span><span class="tok-col">[In Full]</span> ), <span class="tok-col">[PO Lines]</span> )
+OTIF % = <span class="tok-fn">DIVIDE</span> ( <span class="tok-fn">SUM</span> ( <span class="tok-tbl">PO</span><span class="tok-col">[OTIF]</span> ), <span class="tok-col">[PO Lines]</span> )
+Avg Days <span class="tok-fn">Late</span> (late lines) = <span class="tok-fn">CALCULATE</span> ( <span class="tok-fn">AVERAGE</span> ( <span class="tok-tbl">PO</span><span class="tok-col">[Days Late]</span> ), <span class="tok-tbl">PO</span><span class="tok-col">[Days Late]</span> &gt; <span class="tok-num">0</span> )
+Avg Lead Time Days = <span class="tok-fn">AVERAGE</span> ( <span class="tok-tbl">PO</span><span class="tok-col">[Lead Time Days]</span> )
+Fill Rate % = <span class="tok-fn">DIVIDE</span> ( <span class="tok-fn">SUM</span> ( <span class="tok-tbl">PO</span><span class="tok-col">[QtyReceived]</span> ), <span class="tok-fn">SUM</span> ( <span class="tok-tbl">PO</span><span class="tok-col">[QtyOrdered]</span> ) )
+
+OTIF <span class="tok-kw">by</span> Received Date % =
+<span class="tok-fn">CALCULATE</span> ( <span class="tok-col">[OTIF %]</span>, <span class="tok-fn">USERELATIONSHIP</span> ( <span class="tok-tbl">PO</span><span class="tok-col">[ReceivedDate]</span>, <span class="tok-tbl">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> ) )
+
+<span class="tok-com">// ---------- Inventory (semi-additive)</span>
+On Hand <span class="tok-fn">Qty</span> (sum) = <span class="tok-fn">SUM</span> ( <span class="tok-tbl">Inventory</span><span class="tok-col">[OnHandQty]</span> )
+
+Closing On Hand Qty =
+<span class="tok-fn">CALCULATE</span> ( <span class="tok-col">[On Hand Qty (sum)]</span>, <span class="tok-fn">LASTNONBLANK</span> ( <span class="tok-tbl">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span>, <span class="tok-col">[On Hand Qty (sum)]</span> ) )
+
+Closing Inventory Value =
+<span class="tok-fn">CALCULATE</span> (
+    <span class="tok-fn">SUMX</span> ( Inventory, <span class="tok-tbl">Inventory</span><span class="tok-col">[OnHandQty]</span> * <span class="tok-fn">RELATED</span> ( <span class="tok-tbl">SCProduct</span><span class="tok-col">[UnitCost]</span> ) ),
+    <span class="tok-fn">LASTNONBLANK</span> ( <span class="tok-tbl">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span>, <span class="tok-col">[On Hand Qty (sum)]</span> )
+)
+
+Stock-out SKU-Sites =
+<span class="tok-fn">CALCULATE</span> (
+    <span class="tok-fn">COUNTROWS</span> ( <span class="tok-fn">FILTER</span> ( Inventory, <span class="tok-tbl">Inventory</span><span class="tok-col">[OnHandQty]</span> = <span class="tok-num">0</span> ) ),
+    <span class="tok-fn">LASTNONBLANK</span> ( <span class="tok-tbl">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span>, <span class="tok-col">[On Hand Qty (sum)]</span> )
+)
+
+Below Reorder Point SKU-Sites =
+<span class="tok-fn">CALCULATE</span> (
+    <span class="tok-fn">COUNTROWS</span> (
+        <span class="tok-fn">FILTER</span> ( Inventory, <span class="tok-tbl">Inventory</span><span class="tok-col">[OnHandQty]</span> &lt; <span class="tok-fn">RELATED</span> ( <span class="tok-tbl">SCProduct</span><span class="tok-col">[ReorderPoint]</span> ) )
+    ),
+    <span class="tok-fn">LASTNONBLANK</span> ( <span class="tok-tbl">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span>, <span class="tok-col">[On Hand Qty (sum)]</span> )
+)
+
+<span class="tok-com">// ---------- Demand and cover</span>
+Units Demanded = <span class="tok-fn">SUM</span> ( <span class="tok-tbl">Demand</span><span class="tok-col">[UnitsDemanded]</span> )
+
+Avg Monthly <span class="tok-fn">Demand</span> (3M) =
+<span class="tok-kw">VAR</span> EndDate = <span class="tok-fn">MAX</span> ( <span class="tok-tbl">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> )
+<span class="tok-kw">RETURN</span>
+    <span class="tok-fn">DIVIDE</span> (
+        <span class="tok-fn">CALCULATE</span> ( <span class="tok-col">[Units Demanded]</span>, <span class="tok-fn">DATESINPERIOD</span> ( <span class="tok-tbl">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span>, EndDate, -<span class="tok-num">3</span>, MONTH ) ),
+        <span class="tok-num">3</span>
+    )
+
+Months of Cover = <span class="tok-fn">DIVIDE</span> ( <span class="tok-col">[Closing On Hand Qty]</span>, <span class="tok-col">[Avg Monthly Demand (3M)]</span> )
+
+Cover Status =
+<span class="tok-fn">SWITCH</span> (
+    <span class="tok-fn">TRUE</span> (),
+    <span class="tok-fn">ISBLANK</span> ( <span class="tok-col">[Months of Cover]</span> ), <span class="tok-fn">BLANK</span> (),
+    <span class="tok-col">[Months of Cover]</span> &lt; <span class="tok-num">0.5</span>, <span class="tok-str">&quot;Critical&quot;</span>,
+    <span class="tok-col">[Months of Cover]</span> &lt; <span class="tok-num">1</span>, <span class="tok-str">&quot;Low&quot;</span>,
+    <span class="tok-col">[Months of Cover]</span> &gt; <span class="tok-num">6</span>, <span class="tok-str">&quot;Overstock&quot;</span>,
+    <span class="tok-str">&quot;Healthy&quot;</span>
+)</code></pre></div>
+<p><code>Months of Cover</code> is evaluated per SKU and warehouse in a table visual; at total level it compares total stock with total demand, which is still meaningful for a warehouse or category.</p>
+<h2 id="step-4-report">Step 4: Report</h2>
+<p><strong>Supplier page:</strong> KPIs (OTIF %, On Time %, In Full %, Avg lead time); OTIF by quarter; a supplier table with OTIF %, lines, average days late and conditional formatting (red below 75%, amber to 90%, green above); a scatter of PO volume versus OTIF.</p>
+<p><strong>Inventory page:</strong> month-end inventory value (line), value by warehouse (bar or donut), stock-outs and below-reorder counts, a SKU × warehouse matrix of Months of Cover coloured by Cover Status.</p>
+<p><strong>Action button:</strong> a Power Automate visual that emails the buyer a list of SKUs below their reorder point for the selected warehouse.</p>
+<figure class="dash report" aria-label="Dashboard mock-up: Supply Chain and Inventory Performance">
+<div class="report-bar"><span class="file">Supply Chain and Inventory Performance</span><span>Overview page, built from the sample data</span></div>
+<div class="report-body">
+<div class="tile"><p class="tile-title">Inventory value (Dec 2025)</p><div class="kpi-value">$7.96M</div></div><div class="tile"><p class="tile-title">Supplier OTIF (2 yrs)</p><div class="kpi-value">77.2%</div></div><div class="tile"><p class="tile-title">Purchase orders</p><div class="kpi-value">1,372</div></div><div class="tile"><p class="tile-title">SKU-sites out of stock</p><div class="kpi-value">32</div></div>
+<div class="tile tile-wide"><p class="tile-title">Month-end inventory value (USD)</p><div class="chart" data-chart="{&quot;title&quot;: &quot;Month-end inventory value (USD)&quot;, &quot;labels&quot;: [&quot;2024-01&quot;, &quot;2024-02&quot;, &quot;2024-03&quot;, &quot;2024-04&quot;, &quot;2024-05&quot;, &quot;2024-06&quot;, &quot;2024-07&quot;, &quot;2024-08&quot;, &quot;2024-09&quot;, &quot;2024-10&quot;, &quot;2024-11&quot;, &quot;2024-12&quot;, &quot;2025-01&quot;, &quot;2025-02&quot;, &quot;2025-03&quot;, &quot;2025-04&quot;, &quot;2025-05&quot;, &quot;2025-06&quot;, &quot;2025-07&quot;, &quot;2025-08&quot;, &quot;2025-09&quot;, &quot;2025-10&quot;, &quot;2025-11&quot;, &quot;2025-12&quot;], &quot;values&quot;: [16425365, 15187313, 13891161, 12795987, 13082009, 13310402, 12926019, 12289954, 11523188, 9423412, 8613779, 9081163, 9364901, 9439417, 8894535, 10112596, 9664949, 9304654, 9922652, 9615619, 9630409, 7474466, 8133694, 7955783], &quot;type&quot;: &quot;line&quot;, &quot;fmt&quot;: &quot;usd&quot;}"></div></div>
+<div class="tile tile-half"><p class="tile-title">Lowest OTIF suppliers (%)</p><div class="chart" data-chart="{&quot;title&quot;: &quot;Lowest OTIF suppliers (%)&quot;, &quot;labels&quot;: [&quot;S001&quot;, &quot;S009&quot;, &quot;S010&quot;, &quot;S007&quot;, &quot;S002&quot;], &quot;values&quot;: [58.7, 59.1, 61.9, 66.9, 72.4], &quot;fmt&quot;: &quot;pct1&quot;, &quot;type&quot;: &quot;bar&quot;}"></div></div>
+<div class="tile tile-half"><p class="tile-title">Inventory value by warehouse</p><div class="chart" data-chart="{&quot;title&quot;: &quot;Inventory value by warehouse&quot;, &quot;labels&quot;: [&quot;Nagpur Hub&quot;, &quot;Delhi DC&quot;, &quot;Chennai DC&quot;, &quot;Kolkata DC&quot;, &quot;Mumbai DC&quot;], &quot;values&quot;: [1794330, 1701553, 1635505, 1424962, 1399433], &quot;type&quot;: &quot;donut&quot;, &quot;fmt&quot;: &quot;usd&quot;}"></div></div>
+<div class="tile tile-wide"><p class="tile-title">OTIF by quarter (%)</p><div class="chart" data-chart="{&quot;title&quot;: &quot;OTIF by quarter (%)&quot;, &quot;labels&quot;: [&quot;2024 Q1&quot;, &quot;2024 Q2&quot;, &quot;2024 Q3&quot;, &quot;2024 Q4&quot;, &quot;2025 Q1&quot;, &quot;2025 Q2&quot;, &quot;2025 Q3&quot;, &quot;2025 Q4&quot;], &quot;values&quot;: [75.8, 78.3, 79.9, 77.3, 72.9, 78.6, 79.3, 75.6], &quot;fmt&quot;: &quot;pct1&quot;, &quot;type&quot;: &quot;column&quot;}"></div></div>
+</div>
+<figcaption class="dash-cap">Every number above is computed from the downloadable CSVs, so your finished report should match it.</figcaption>
+</figure>
+<h2 id="insights-to-present">Insights to present</h2>
+<ul>
+<li><strong>OTIF</strong> across 2024–2025 is about <strong>77%</strong>: about 85% of lines arrive on time and about 92% arrive in full.</li>
+<li><strong>Worst suppliers:</strong> Supplier A (China) and Supplier I (Germany) deliver OTIF on fewer than <strong>60%</strong> of lines, averaging 3–4 days late. Supplier I is a high-volume supplier, so its delays hurt most.</li>
+<li><strong>Best suppliers:</strong> Supplier K (India) and Supplier C (Vietnam) are close to <strong>90%</strong> OTIF.</li>
+<li><strong>Stock-outs:</strong> at the end of December 2025, about 32 SKU-warehouse combinations are at zero stock; Kolkata DC has the most zero-stock snapshots over the period.</li>
+<li><strong>Inventory value</strong> at the end of 2025 is about <strong>$7.9M</strong>.</li>
+</ul>
+<p><strong>Recommendation:</strong> start a supplier performance review with Suppliers A and I (late-delivery penalties, safety stock for their SKUs, or dual sourcing), and use the Months of Cover view to rebalance stock between warehouses before placing new orders.</p>
+<h2 id="publish-it-to-your-portfolio">Publish it to your portfolio</h2>
+<p>Supply chain dashboards are popular with manufacturing, retail and logistics employers. In the README, define OTIF precisely (both on time <strong>and</strong> in full, per line), explain why inventory needs semi-additive measures, and show the supplier scorecard screenshot.</p>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ul>
+<li>Add <strong>safety stock</strong> and <strong>reorder quantity</strong> calculations using demand variability (standard deviation of monthly demand).</li>
+<li>Add an <strong>ABC classification</strong> of SKUs by inventory value (calculated column with cumulative share).</li>
+<li>Build a <strong>forecast</strong> of next month&rsquo;s demand using the line chart forecast feature, and compare with a 3-month moving average.</li>
+</ul>
+</article>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<div><strong>Power BI Analyst Course</strong><br>A free, self-paced path from first click to job-ready Power BI analyst. Code under MIT, lessons under CC BY 4.0. Not affiliated with or endorsed by Microsoft; Power BI and Microsoft Fabric are Microsoft trademarks.</div>
+<nav aria-label="Footer"><ul>
+<li><a href="../course/">Curriculum</a></li><li><a href="../projects/">Portfolio projects</a></li><li><a href="../exam/">PL-300 mock exam</a></li>
+<li><a href="../certificate/">Certificate</a></li><li><a href="../reference/study-plan.html">Study plan</a></li><li><a href="../reference/glossary.html">Glossary</a></li>
+<li><a href="../reference/dax-cheatsheet.html">DAX cheat sheet</a></li><li><a href="../reference/resources.html">Resources</a></li>
+<li><a href="https://github.com/aicodedecode/powerbi-analyst-course">Source on GitHub</a></li>
+</ul></nav>
+</div>
+</footer>
+<div id="live-region" class="sr-only" aria-live="polite"></div>
+<script src="../assets/js/course-data.js"></script>
+<script src="../assets/js/charts.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/learn.js"></script>
+</body>
+</html>

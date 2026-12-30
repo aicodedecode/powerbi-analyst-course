@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial P&amp;L and Budget Variance | Power BI Analyst Course</title>
+<meta name="description" content="Build a profit and loss statement from general ledger postings, compare actuals with budget, and explain the variances finance leaders ask about.">
+<link rel="canonical" href="https://aicodedecode.github.io/powerbi-analyst-course/projects/financial-pnl.html">
+<meta name="theme-color" content="#1f2430">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Power BI Analyst Course">
+<meta property="og:title" content="Financial P&amp;L and Budget Variance | Power BI Analyst Course">
+<meta property="og:description" content="Build a profit and loss statement from general ledger postings, compare actuals with budget, and explain the variances finance leaders ask about.">
+<meta property="og:url" content="https://aicodedecode.github.io/powerbi-analyst-course/projects/financial-pnl.html">
+<meta property="og:image" content="https://aicodedecode.github.io/powerbi-analyst-course/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem("pbi-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}d.setAttribute("data-theme",t);}catch(e){d.setAttribute("data-theme","light");}var r=false;try{var p=JSON.parse(localStorage.getItem("pbi-course-v1")||"{}"),l=JSON.parse(localStorage.getItem("pbi-learn-v1")||"{}");r=!!((p.done&&Object.keys(p.done).length)||(p.quiz&&Object.keys(p.quiz).length)||l.plan||(l.review&&Object.keys(l.review).length));}catch(e){}d.setAttribute("data-learner",r?"returning":"new");})();</script>
+</head>
+<body data-track data-path="projects/financial-pnl.html" data-title="Financial P&amp;L and Budget Variance">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="../"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="17" width="6" height="12" rx="1.2" fill="#f2f3f6"/><rect x="12" y="10" width="6" height="19" rx="1.2" fill="#f2f3f6"/><rect x="21" y="3" width="6" height="26" rx="1.2" fill="#f2c811"/></svg><span class="brand-name">Power BI Analyst<span>Beginner to job-ready</span></span></a>
+<nav class="main-nav" aria-label="Main"><ul><li><a href="../course/">Course</a></li><li><a href="../projects/" aria-current="true">Projects</a></li><li><a href="../exam/">Mock exam</a></li><li><a href="../course/11-job-readiness/">Career</a></li><li><a href="../reference/">Reference</a></li></ul></nav>
+<div class="header-tools">
+<form class="search-form" role="search" aria-label="Site search" action="../search.html" method="get">
+<label class="sr-only" for="site-search">Search the course</label>
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="site-search" type="search" name="q" placeholder="Search…" autocomplete="off" spellcheck="false">
+</form>
+<button type="button" class="icon-btn theme-toggle" aria-label="Dark theme" aria-pressed="false"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+<button type="button" class="icon-btn nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</div>
+</header>
+<nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>
+<form class="mobile-search" role="search" aria-label="Mobile site search" action="../search.html" method="get">
+<label class="sr-only" for="mobile-search-input">Search the course</label>
+<input id="mobile-search-input" type="search" name="q" placeholder="Search lessons…" autocomplete="off" spellcheck="false">
+<button class="btn btn-primary" type="submit">Search</button>
+</form>
+<ul><li><a href="../course/">Course</a></li><li><a href="../projects/">Projects</a></li><li><a href="../exam/">Mock exam</a></li><li><a href="../course/11-job-readiness/">Career</a></li><li><a href="../reference/">Reference</a></li><li><a href="../certificate/">Certificate</a></li><li><a href="../reference/study-plan.html">12-week study plan</a></li></ul>
+</nav>
+<main id="main" tabindex="-1" class="page-narrow" style="max-width:1040px">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../projects/">Projects</a></li><li><span aria-current="page">Financial P&amp;L and Budget Variance</span></li></ol></nav>
+<div class="lesson-head" style="max-width:none">
+<span class="level level-intermediate">Intermediate</span>
+<h1 style="margin-top:10px">Financial P&amp;L and Budget Variance</h1>
+<p class="lede">Build a profit and loss statement from general ledger postings, compare actuals with budget, and explain the variances finance leaders ask about.</p>
+<div class="lesson-meta"><span>About 10–12 hours</span><span>Skills: Chart of accounts modeling, P&amp;L layout table, sign handling, budget vs actual, waterfall, calculation groups</span></div>
+</div>
+<article class="prose" style="max-width:none">
+<h2 id="business-problem">Business problem</h2>
+<p>The CFO of a manufacturer with three sales regions wants a monthly management pack in Power BI instead of Excel:</p>
+<ol>
+<li>A <strong>P&amp;L statement</strong> (revenue, COGS, gross profit, operating expenses, net income) by month, quarter and year.</li>
+<li><strong>Actual versus budget</strong> with variances by account and cost centre.</li>
+<li>Clear explanations of the biggest variances, ready for the board.</li>
+</ol>
+<p><strong>Prerequisites:</strong> modules 3–6. This project teaches a classic finance pattern: a layout table that drives the P&amp;L rows.</p>
+<h2 id="the-data">The data</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Dataset files"><table><thead><tr><th scope="col">File (CSV, UTF-8)</th><th scope="col" class="num">Rows</th><th scope="col" class="num">Size</th><th scope="col">Columns</th></tr></thead><tbody><tr><td><a href="../data/fin_gl_transactions.csv" download>fin_gl_transactions.csv</a></td><td class="num">2,609</td><td class="num">111 KB</td><td>EntryID, PostingDate, AccountKey, CostCenterKey, Amount, SourceSystem</td></tr><tr><td><a href="../data/fin_accounts.csv" download>fin_accounts.csv</a></td><td class="num">16</td><td class="num">1 KB</td><td>AccountKey, AccountName, AccountClass, AccountGroup, PLSortOrder</td></tr><tr><td><a href="../data/fin_cost_centers.csv" download>fin_cost_centers.csv</a></td><td class="num">6</td><td class="num">0 KB</td><td>CostCenterKey, CostCenterName, Division</td></tr><tr><td><a href="../data/fin_budget.csv" download>fin_budget.csv</a></td><td class="num">1,488</td><td class="num">44 KB</td><td>MonthStart, AccountKey, CostCenterKey, BudgetAmount</td></tr></tbody></table></div>
+<h3 id="data-dictionary">Data dictionary</h3>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Table 1 (scrolls sideways on small screens)"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Column</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fin_gl_transactions</td>
+<td>EntryID</td>
+<td>Journal entry line ID</td>
+</tr>
+<tr>
+<td></td>
+<td>PostingDate</td>
+<td>Date posted to the ledger</td>
+</tr>
+<tr>
+<td></td>
+<td>AccountKey</td>
+<td>Key to the chart of accounts</td>
+</tr>
+<tr>
+<td></td>
+<td>CostCenterKey</td>
+<td>Key to cost centres</td>
+</tr>
+<tr>
+<td></td>
+<td>Amount</td>
+<td>Posted amount in USD. Revenue and costs are both positive; <em>Discounts &amp; Returns</em> (4900) is negative revenue</td>
+</tr>
+<tr>
+<td></td>
+<td>SourceSystem</td>
+<td>AR, AP, GL or Payroll</td>
+</tr>
+<tr>
+<td>fin_accounts</td>
+<td>AccountKey, AccountName</td>
+<td>16 accounts</td>
+</tr>
+<tr>
+<td></td>
+<td>AccountClass</td>
+<td>Revenue, Cost of Goods Sold, Operating Expenses, Other</td>
+</tr>
+<tr>
+<td></td>
+<td>AccountGroup</td>
+<td>Revenue, COGS, People, Facilities, Sales &amp; Marketing, Technology, Admin, Finance Costs, Tax</td>
+</tr>
+<tr>
+<td></td>
+<td>PLSortOrder</td>
+<td>Order of classes in the P&amp;L</td>
+</tr>
+<tr>
+<td>fin_cost_centers</td>
+<td>CostCenterKey, CostCenterName, Division</td>
+<td>Head Office, three commercial regions, Manufacturing, R&amp;D</td>
+</tr>
+<tr>
+<td>fin_budget</td>
+<td>MonthStart, AccountKey, CostCenterKey, BudgetAmount</td>
+<td>Monthly budget at account × cost centre grain</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="step-1-power-query">Step 1: Power Query</h2>
+<ol>
+<li>Load the four files: <code>GL</code>, <code>Account</code>, <code>CostCenter</code>, <code>Budget</code>. Set <code>PostingDate</code> and <code>MonthStart</code> to Date, amounts to fixed decimal.</li>
+<li>Build a <strong>P&amp;L layout</strong> table with <strong>Enter data</strong> (or a small CSV you add to the repository). It defines the rows of the statement, including subtotals that are not accounts:</li>
+</ol>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Table 2 (scrolls sideways on small screens)"><table>
+<thead>
+<tr>
+<th>LineOrder</th>
+<th>Line</th>
+<th>LineType</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Revenue</td>
+<td>Group</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Cost of goods sold</td>
+<td>Group</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Gross profit</td>
+<td>Subtotal</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Operating expenses</td>
+<td>Group</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Operating profit</td>
+<td>Subtotal</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Finance costs</td>
+<td>Group</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Tax</td>
+<td>Group</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Net income</td>
+<td>Subtotal</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Gross margin %</td>
+<td>Ratio</td>
+</tr>
+</tbody>
+</table></div>
+<ol start="3">
+<li>Create the <strong>Date</strong> table for 2024–2025 and add a <code>Fiscal Year</code> column if your company&rsquo;s year does not match the calendar.</li>
+</ol>
+<h2 id="step-2-model">Step 2: Model</h2>
+<ul>
+<li><code>Account[AccountKey]</code> 1 → * <code>GL[AccountKey]</code> and 1 → * <code>Budget[AccountKey]</code>.</li>
+<li><code>CostCenter[CostCenterKey]</code> 1 → * <code>GL</code> and <code>Budget</code>.</li>
+<li><code>Date[Date]</code> 1 → * <code>GL[PostingDate]</code> and 1 → * <code>Budget[MonthStart]</code>.</li>
+<li><code>PLLayout</code> is <strong>disconnected</strong> (no relationships). Sort <code>Line</code> by <code>LineOrder</code>.</li>
+</ul>
+<p>Both facts share Account, CostCenter and Date, so actual and budget measures sit side by side in any visual.</p>
+<h2 id="step-3-dax-measures">Step 3: DAX measures</h2>
+<div class="code-block"><span class="code-lang" aria-hidden="true">DAX</span><pre tabindex="0"><code class="language-dax" translate="no"><span class="tok-com">// ---------- Base amounts</span>
+Actual = <span class="tok-fn">SUM</span> ( <span class="tok-tbl">GL</span><span class="tok-col">[Amount]</span> )
+Budget = <span class="tok-fn">SUM</span> ( <span class="tok-tbl">Budget</span><span class="tok-col">[BudgetAmount]</span> )
+
+Revenue = <span class="tok-fn">CALCULATE</span> ( <span class="tok-col">[Actual]</span>, <span class="tok-tbl">Account</span><span class="tok-col">[AccountGroup]</span> = <span class="tok-str">&quot;Revenue&quot;</span> )
+COGS = <span class="tok-fn">CALCULATE</span> ( <span class="tok-col">[Actual]</span>, <span class="tok-tbl">Account</span><span class="tok-col">[AccountGroup]</span> = <span class="tok-str">&quot;COGS&quot;</span> )
+Gross Profit = <span class="tok-col">[Revenue]</span> - <span class="tok-col">[COGS]</span>
+Gross Margin % = <span class="tok-fn">DIVIDE</span> ( <span class="tok-col">[Gross Profit]</span>, <span class="tok-col">[Revenue]</span> )
+Opex =
+<span class="tok-fn">CALCULATE</span> ( <span class="tok-col">[Actual]</span>, <span class="tok-tbl">Account</span><span class="tok-col">[AccountClass]</span> = <span class="tok-str">&quot;Operating Expenses&quot;</span> )
+Operating Profit = <span class="tok-col">[Gross Profit]</span> - <span class="tok-col">[Opex]</span>
+Finance Costs = <span class="tok-fn">CALCULATE</span> ( <span class="tok-col">[Actual]</span>, <span class="tok-tbl">Account</span><span class="tok-col">[AccountGroup]</span> = <span class="tok-str">&quot;Finance Costs&quot;</span> )
+Tax = <span class="tok-fn">CALCULATE</span> ( <span class="tok-col">[Actual]</span>, <span class="tok-tbl">Account</span><span class="tok-col">[AccountGroup]</span> = <span class="tok-str">&quot;Tax&quot;</span> )
+Net Income = <span class="tok-col">[Operating Profit]</span> - <span class="tok-col">[Finance Costs]</span> - <span class="tok-col">[Tax]</span>
+Net Margin % = <span class="tok-fn">DIVIDE</span> ( <span class="tok-col">[Net Income]</span>, <span class="tok-col">[Revenue]</span> )
+
+<span class="tok-com">// ---------- Budget versions</span>
+Revenue Budget = <span class="tok-fn">CALCULATE</span> ( <span class="tok-col">[Budget]</span>, <span class="tok-tbl">Account</span><span class="tok-col">[AccountGroup]</span> = <span class="tok-str">&quot;Revenue&quot;</span> )
+COGS Budget = <span class="tok-fn">CALCULATE</span> ( <span class="tok-col">[Budget]</span>, <span class="tok-tbl">Account</span><span class="tok-col">[AccountGroup]</span> = <span class="tok-str">&quot;COGS&quot;</span> )
+Opex Budget = <span class="tok-fn">CALCULATE</span> ( <span class="tok-col">[Budget]</span>, <span class="tok-tbl">Account</span><span class="tok-col">[AccountClass]</span> = <span class="tok-str">&quot;Operating Expenses&quot;</span> )
+Net Income Budget =
+<span class="tok-col">[Revenue Budget]</span> - <span class="tok-col">[COGS Budget]</span> - <span class="tok-col">[Opex Budget]</span>
+    - <span class="tok-fn">CALCULATE</span> ( <span class="tok-col">[Budget]</span>, <span class="tok-tbl">Account</span><span class="tok-col">[AccountGroup]</span> <span class="tok-kw">IN</span> { <span class="tok-str">&quot;Finance Costs&quot;</span>, <span class="tok-str">&quot;Tax&quot;</span> } )
+
+<span class="tok-com">// ---------- Variance with the right sign</span>
+<span class="tok-com">// Favourable = positive for revenue and profit, and for costs BELOW budget</span>
+Variance =
+<span class="tok-kw">VAR</span> IsRevenue = <span class="tok-fn">SELECTEDVALUE</span> ( <span class="tok-tbl">Account</span><span class="tok-col">[AccountGroup]</span> ) = <span class="tok-str">&quot;Revenue&quot;</span>
+<span class="tok-kw">RETURN</span>
+    <span class="tok-fn">IF</span> ( IsRevenue, <span class="tok-col">[Actual]</span> - <span class="tok-col">[Budget]</span>, <span class="tok-col">[Budget]</span> - <span class="tok-col">[Actual]</span> )
+
+Variance % = <span class="tok-fn">DIVIDE</span> ( <span class="tok-col">[Variance]</span>, <span class="tok-col">[Budget]</span> )
+
+<span class="tok-com">// ---------- P&amp;L statement driven by the layout table</span>
+P&amp;L Value =
+<span class="tok-fn">SWITCH</span> (
+    <span class="tok-fn">SELECTEDVALUE</span> ( <span class="tok-tbl">PLLayout</span><span class="tok-col">[Line]</span> ),
+    <span class="tok-str">&quot;Revenue&quot;</span>, <span class="tok-col">[Revenue]</span>,
+    <span class="tok-str">&quot;Cost of goods sold&quot;</span>, <span class="tok-col">[COGS]</span>,
+    <span class="tok-str">&quot;Gross profit&quot;</span>, <span class="tok-col">[Gross Profit]</span>,
+    <span class="tok-str">&quot;Operating expenses&quot;</span>, <span class="tok-col">[Opex]</span>,
+    <span class="tok-str">&quot;Operating profit&quot;</span>, <span class="tok-col">[Operating Profit]</span>,
+    <span class="tok-str">&quot;Finance costs&quot;</span>, <span class="tok-col">[Finance Costs]</span>,
+    <span class="tok-str">&quot;Tax&quot;</span>, <span class="tok-col">[Tax]</span>,
+    <span class="tok-str">&quot;Net income&quot;</span>, <span class="tok-col">[Net Income]</span>,
+    <span class="tok-str">&quot;Gross margin %&quot;</span>, <span class="tok-col">[Gross Margin %]</span>
+)
+
+P&amp;L Budget =
+<span class="tok-fn">SWITCH</span> (
+    <span class="tok-fn">SELECTEDVALUE</span> ( <span class="tok-tbl">PLLayout</span><span class="tok-col">[Line]</span> ),
+    <span class="tok-str">&quot;Revenue&quot;</span>, <span class="tok-col">[Revenue Budget]</span>,
+    <span class="tok-str">&quot;Cost of goods sold&quot;</span>, <span class="tok-col">[COGS Budget]</span>,
+    <span class="tok-str">&quot;Gross profit&quot;</span>, <span class="tok-col">[Revenue Budget]</span> - <span class="tok-col">[COGS Budget]</span>,
+    <span class="tok-str">&quot;Operating expenses&quot;</span>, <span class="tok-col">[Opex Budget]</span>,
+    <span class="tok-str">&quot;Operating profit&quot;</span>, <span class="tok-col">[Revenue Budget]</span> - <span class="tok-col">[COGS Budget]</span> - <span class="tok-col">[Opex Budget]</span>,
+    <span class="tok-str">&quot;Finance costs&quot;</span>, <span class="tok-fn">CALCULATE</span> ( <span class="tok-col">[Budget]</span>, <span class="tok-tbl">Account</span><span class="tok-col">[AccountGroup]</span> = <span class="tok-str">&quot;Finance Costs&quot;</span> ),
+    <span class="tok-str">&quot;Tax&quot;</span>, <span class="tok-fn">CALCULATE</span> ( <span class="tok-col">[Budget]</span>, <span class="tok-tbl">Account</span><span class="tok-col">[AccountGroup]</span> = <span class="tok-str">&quot;Tax&quot;</span> ),
+    <span class="tok-str">&quot;Net income&quot;</span>, <span class="tok-col">[Net Income Budget]</span>,
+    <span class="tok-str">&quot;Gross margin %&quot;</span>, <span class="tok-fn">DIVIDE</span> ( <span class="tok-col">[Revenue Budget]</span> - <span class="tok-col">[COGS Budget]</span>, <span class="tok-col">[Revenue Budget]</span> )
+)
+
+P&amp;L Variance =
+<span class="tok-kw">VAR</span> Line = <span class="tok-fn">SELECTEDVALUE</span> ( <span class="tok-tbl">PLLayout</span><span class="tok-col">[Line]</span> )
+<span class="tok-kw">VAR</span> IsCost = Line <span class="tok-kw">IN</span> { <span class="tok-str">&quot;Cost of goods sold&quot;</span>, <span class="tok-str">&quot;Operating expenses&quot;</span>, <span class="tok-str">&quot;Finance costs&quot;</span>, <span class="tok-str">&quot;Tax&quot;</span> }
+<span class="tok-kw">RETURN</span> <span class="tok-fn">IF</span> ( IsCost, <span class="tok-col">[P&amp;L Budget]</span> - <span class="tok-col">[P&amp;L Value]</span>, <span class="tok-col">[P&amp;L Value]</span> - <span class="tok-col">[P&amp;L Budget]</span> )
+
+P&amp;L Format =
+<span class="tok-fn">IF</span> ( <span class="tok-fn">SELECTEDVALUE</span> ( <span class="tok-tbl">PLLayout</span><span class="tok-col">[Line]</span> ) = <span class="tok-str">&quot;Gross margin %&quot;</span>, <span class="tok-str">&quot;0.0%&quot;</span>, <span class="tok-str">&quot;$#,0&quot;</span> )</code></pre></div>
+<p>Set <code>P&amp;L Value</code>, <code>P&amp;L Budget</code> and <code>P&amp;L Variance</code> to use a <strong>dynamic format string</strong> (Measure tools &gt; Format &gt; Dynamic) with the expression of <code>P&amp;L Format</code>, so the ratio row shows as a percentage.</p>
+<h2 id="step-4-report">Step 4: Report</h2>
+<p><strong>P&amp;L page:</strong> a matrix with <code>PLLayout[Line]</code> on rows, <code>'Date'[Year]</code> and <code>'Date'[Quarter]</code> on columns, and P&amp;L Value, P&amp;L Budget and P&amp;L Variance as values. Bold subtotal rows with conditional formatting driven by <code>LineType</code>. Colour variances green or red.</p>
+<p><strong>Variance page:</strong> bar chart of <code>Variance</code> by <code>Account[AccountName]</code> sorted by size, a matrix of variance by cost centre and month, and a <strong>waterfall</strong> from budgeted net income to actual net income by account group.</p>
+<p><strong>Trend page:</strong> revenue and net income by month with budget lines.</p>
+<figure class="dash report" aria-label="Dashboard mock-up: Financial P&amp;L and Budget Variance">
+<div class="report-bar"><span class="file">Financial P&amp;L and Budget Variance</span><span>Overview page, built from the sample data</span></div>
+<div class="report-body">
+<div class="tile"><p class="tile-title">Revenue 2025</p><div class="kpi-value">$22.98M</div></div><div class="tile"><p class="tile-title">Gross margin</p><div class="kpi-value">42.4%</div></div><div class="tile"><p class="tile-title">Net income 2025</p><div class="kpi-value">$1.78M</div></div><div class="tile"><p class="tile-title">Revenue vs budget</p><div class="kpi-value">+3.8%</div></div>
+<div class="tile tile-wide"><p class="tile-title">Monthly revenue (USD)</p><div class="chart" data-chart="{&quot;title&quot;: &quot;Monthly revenue (USD)&quot;, &quot;labels&quot;: [&quot;2024-01&quot;, &quot;2024-02&quot;, &quot;2024-03&quot;, &quot;2024-04&quot;, &quot;2024-05&quot;, &quot;2024-06&quot;, &quot;2024-07&quot;, &quot;2024-08&quot;, &quot;2024-09&quot;, &quot;2024-10&quot;, &quot;2024-11&quot;, &quot;2024-12&quot;, &quot;2025-01&quot;, &quot;2025-02&quot;, &quot;2025-03&quot;, &quot;2025-04&quot;, &quot;2025-05&quot;, &quot;2025-06&quot;, &quot;2025-07&quot;, &quot;2025-08&quot;, &quot;2025-09&quot;, &quot;2025-10&quot;, &quot;2025-11&quot;, &quot;2025-12&quot;], &quot;values&quot;: [1312819, 1463162, 1477132, 1596401, 1763849, 1833366, 1876337, 1703094, 1679536, 1629234, 1572331, 1565032, 1570757, 1680164, 1930570, 1977524, 2080356, 2148198, 2147784, 2033905, 1940087, 1954735, 1718936, 1793198], &quot;type&quot;: &quot;line&quot;, &quot;fmt&quot;: &quot;usd&quot;}"></div></div>
+<div class="tile tile-half"><p class="tile-title">2025 P&amp;L walk (USD)</p><div class="chart" data-chart="{&quot;title&quot;: &quot;2025 P&amp;L walk (USD)&quot;, &quot;labels&quot;: [&quot;Revenue&quot;, &quot;COGS&quot;, &quot;Opex&quot;, &quot;Interest &amp; tax&quot;, &quot;Net income&quot;], &quot;values&quot;: [22976213, -13230886, -7082276, -883474, 1779577], &quot;kind&quot;: &quot;waterfall&quot;, &quot;type&quot;: &quot;waterfall&quot;, &quot;fmt&quot;: &quot;usd&quot;}"></div></div>
+<div class="tile tile-half"><p class="tile-title">2025 opex by group</p><div class="chart" data-chart="{&quot;title&quot;: &quot;2025 opex by group&quot;, &quot;labels&quot;: [&quot;People&quot;, &quot;Facilities&quot;, &quot;Sales &amp; Marketing&quot;, &quot;Technology&quot;, &quot;Admin&quot;], &quot;values&quot;: [3869050, 613693, 1576687, 444972, 577873], &quot;type&quot;: &quot;donut&quot;, &quot;fmt&quot;: &quot;usd&quot;}"></div></div>
+<div class="tile tile-wide"><p class="tile-title">Net income by month, 2025 (USD)</p><div class="chart" data-chart="{&quot;title&quot;: &quot;Net income by month, 2025 (USD)&quot;, &quot;labels&quot;: [&quot;2025-01&quot;, &quot;2025-02&quot;, &quot;2025-03&quot;, &quot;2025-04&quot;, &quot;2025-05&quot;, &quot;2025-06&quot;, &quot;2025-07&quot;, &quot;2025-08&quot;, &quot;2025-09&quot;, &quot;2025-10&quot;, &quot;2025-11&quot;, &quot;2025-12&quot;], &quot;values&quot;: [60565, 45983, 202907, 222869, 196941, 286922, 218923, 175009, 98465, 202441, 18035, 50518], &quot;type&quot;: &quot;column&quot;, &quot;fmt&quot;: &quot;usd&quot;}"></div></div>
+</div>
+<figcaption class="dash-cap">Every number above is computed from the downloadable CSVs, so your finished report should match it.</figcaption>
+</figure>
+<h2 id="insights-to-present">Insights to present</h2>
+<p>From the 2025 data:</p>
+<ul>
+<li><strong>Revenue</strong> reached about <strong>$23.0M</strong>, up about 18% on 2024 and about <strong>4% above budget</strong>.</li>
+<li><strong>Asia Pacific (CC40)</strong> is the driver: revenue about <strong>15% above budget</strong> and up about 26% year on year, while North America and Europe were each about 2% below budget.</li>
+<li><strong>Gross margin</strong> improved to about 42%, but <strong>freight-in costs spiked in Q4 2025</strong>, about <strong>35% over budget</strong>, eroding margin late in the year.</li>
+<li><strong>Europe&rsquo;s marketing spend</strong> ran about <strong>17% over budget</strong> for the year, concentrated in the second half.</li>
+<li><strong>Net income</strong> was about <strong>$1.8M</strong> (7.7% net margin), up from about $0.9M in 2024.</li>
+</ul>
+<p><strong>Board summary:</strong> “Growth is ahead of plan thanks to Asia Pacific. Two cost lines need control: Q4 freight and Europe marketing. We recommend renegotiating freight contracts and a mid-year review of regional marketing budgets.”</p>
+<h2 id="publish-it-to-your-portfolio">Publish it to your portfolio</h2>
+<p>Finance projects impress hiring managers because they show you understand signs, subtotals and variance conventions. In your README, explain the layout-table pattern and the favourable/adverse sign convention, and include a screenshot of the P&amp;L matrix.</p>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ul>
+<li>Replace the SWITCH measures with a <strong>calculation group</strong> for Actual, Budget, Variance and Variance %.</li>
+<li>Add <strong>YTD</strong> and <strong>full-year forecast</strong> (actuals to date plus budget for remaining months).</li>
+<li>Add an <strong>account hierarchy</strong> (Class &gt; Group &gt; Account) with drill-down in the P&amp;L matrix.</li>
+</ul>
+</article>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<div><strong>Power BI Analyst Course</strong><br>A free, self-paced path from first click to job-ready Power BI analyst. Code under MIT, lessons under CC BY 4.0. Not affiliated with or endorsed by Microsoft; Power BI and Microsoft Fabric are Microsoft trademarks.</div>
+<nav aria-label="Footer"><ul>
+<li><a href="../course/">Curriculum</a></li><li><a href="../projects/">Portfolio projects</a></li><li><a href="../exam/">PL-300 mock exam</a></li>
+<li><a href="../certificate/">Certificate</a></li><li><a href="../reference/study-plan.html">Study plan</a></li><li><a href="../reference/glossary.html">Glossary</a></li>
+<li><a href="../reference/dax-cheatsheet.html">DAX cheat sheet</a></li><li><a href="../reference/resources.html">Resources</a></li>
+<li><a href="https://github.com/aicodedecode/powerbi-analyst-course">Source on GitHub</a></li>
+</ul></nav>
+</div>
+</footer>
+<div id="live-region" class="sr-only" aria-live="polite"></div>
+<script src="../assets/js/course-data.js"></script>
+<script src="../assets/js/charts.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/learn.js"></script>
+</body>
+</html>

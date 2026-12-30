@@ -1,0 +1,159 @@
+@@ service-tour
+why: A report on your laptop helps nobody. Publishing, workspaces and roles are how your work reaches decision makers, and "manage and secure" is a full PL-300 skill area.
+goals: Name the items in a workspace: semantic models, reports, dashboards, apps | Choose the right workspace role for a colleague | Publish from Desktop to a workspace
+hint: Use the least access that works: Viewer for people who only read, Contributor for people who build content.
+mistake: Doing team work in My workspace :: Content in My workspace cannot be shared as an app or managed by the team, and it disappears with your account if you leave. Use a shared workspace for anything others depend on.
+Q: A colleague must create and edit reports in a workspace but should not manage access or delete the workspace. Which role fits?
+- Admin
+- Member
+* Contributor
+- Viewer
+E: Contributors can create, edit and delete content. Members can also add people and publish apps; Admins manage everything.
+Q: What is a semantic model in the Power BI Service?
+* The published data model (tables, relationships, measures) that reports connect to
+- A report page
+- A dashboard tile
+- A Power Query step
+E: Semantic model is the current name for what used to be called a dataset. Many reports can use one semantic model.
+
+@@ sharing-apps
+why: How you share decides who sees what, and whether you can update it safely. Apps are the professional way to give content to business users, and PL-300 tests when to use each method.
+goals: Compare apps, direct sharing, links and embedding | Create and update a workspace app with audiences | Set up subscriptions and data alerts
+hint: For a group of business users, prefer an app. You can keep improving the workspace and publish the update when it is ready.
+mistake: Sharing every report one by one :: Direct sharing to many people becomes impossible to track. Publish an app with audiences instead, so access is managed in one place.
+Q: What is the main advantage of distributing content through a workspace app?
+* Users get a stable, curated set of reports, and you choose when to publish updates
+- Apps do not need any licences
+- Apps let users edit the model
+- Apps refresh data faster
+E: The app is a published snapshot of selected content. Work in progress in the workspace does not affect users until you update the app.
+Q: A manager wants an email when sales on a dashboard card drop below a threshold. What should you set up?
+- A subscription
+* A data alert on the dashboard tile
+- A bookmark
+- Row-level security
+E: Data alerts work on dashboard tiles (cards, KPIs, gauges) and notify when a value crosses a threshold.
+
+@@ gateways-refresh
+why: "The numbers are old" is the most common complaint about published reports. Understanding gateways and scheduled refresh is how you keep data current and fix refresh failures.
+goals: Decide whether a semantic model needs a gateway | Choose standard or personal mode | Configure credentials, privacy levels and a refresh schedule
+hint: Ask where the data lives. Cloud sources (SharePoint Online, Azure SQL) usually need no gateway; on-premises sources (a file server, a local SQL Server) do.
+mistake: Using a file path on your laptop :: A report that reads C:\Data\sales.xlsx cannot refresh in the Service without a gateway on that laptop, which must stay on. Put shared files in SharePoint or OneDrive for work, or a server with a standard gateway.
+Q: Your model reads from an on-premises SQL Server. What is needed for scheduled refresh in the Service?
+* An on-premises data gateway (standard mode) with the data source configured
+- Nothing, the Service connects directly
+- A Premium Per User licence only
+- A DirectQuery connection
+E: The gateway is the bridge between the cloud Service and data inside your network.
+Q: Which gateway mode should a team use for shared, production reports?
+- Personal mode
+* Standard mode
+- Either, they are the same
+- No gateway is ever needed
+E: Standard mode is managed centrally, supports many users and sources, and can be used for DirectQuery. Personal mode is for one user's own models.
+
+@@ incremental-refresh
+why: Refreshing five years of data every night is slow and can time out. Incremental refresh loads only recent data, which is how large real-world models stay fast.
+goals: Create RangeStart and RangeEnd parameters | Filter the table with them so the step can fold | Define an archive and refresh window
+hint: The parameter names must be exactly RangeStart and RangeEnd, and both must be Date/Time type.
+mistake: Using >= on both boundaries :: If the filter uses >= RangeStart and <= RangeEnd, rows exactly on a boundary load into two partitions and are counted twice. Use >= on one boundary and < on the other.
+faded: Finish the filter step so rows on the boundary are loaded once only.
+```m
+= Table.SelectRows(Source, each [OrderDateTime] >= RangeStart and [OrderDateTime] ___ RangeEnd)
+```
+answer: Use `<` on the end boundary, so a row at exactly RangeEnd belongs only to the next partition.
+```m
+= Table.SelectRows(Source, each [OrderDateTime] >= RangeStart and [OrderDateTime] < RangeEnd)
+```
+Q: What are the required parameter names for incremental refresh?
+* RangeStart and RangeEnd
+- StartDate and EndDate
+- FromDate and ToDate
+- Any names you choose
+E: Power BI looks for parameters named exactly RangeStart and RangeEnd, of type Date/Time.
+Q: Why should the filter step fold to the source?
+- Folding is needed to publish
+* So the source returns only the rows for each partition, which is what makes refresh faster
+- Folding encrypts the data
+- It is not important
+E: If the filter does not fold, Power Query must read all rows and filter locally, which removes most of the benefit.
+
+@@ rls-ols
+why: Regional managers should see only their region, and salary columns should be hidden from most users. Security mistakes are serious at work, and RLS is one of the most tested PL-300 topics.
+goals: Create static and dynamic row-level security roles | Use USERPRINCIPALNAME with a security table | Test roles with View as | Explain object-level security
+hint: Always test with Modeling > View as, both for a role and for a specific user email, before publishing.
+mistake: Thinking RLS applies to workspace Admins, Members and Contributors :: RLS filters only users with Viewer access (or app and shared-link users). People with edit rights in the workspace see all data. Give report readers the Viewer role.
+faded: Finish the dynamic RLS filter on the RegionAccess table so each user sees only their own rows.
+```dax
+[UserEmail] = ___ ()
+```
+answer: `USERPRINCIPALNAME ()` returns the signed-in user's sign-in name (usually their email), so each user keeps only their own rows in RegionAccess, and the filter flows on to Store and Sales.
+```dax
+[UserEmail] = USERPRINCIPALNAME ()
+```
+Q: Fifty regional managers each need to see their own region. What is the most maintainable approach?
+- Fifty static roles
+* One dynamic role with a security table of user emails and regions, filtered with USERPRINCIPALNAME ()
+- Fifty separate reports
+- A slicer for region
+E: Dynamic RLS uses one role. Adding a manager means adding a row to the security table, not editing the model.
+Q: A workspace Member says RLS is not working for them. Why?
+* RLS does not restrict users who have edit permissions (Admin, Member, Contributor) in the workspace
+- RLS only works in Desktop
+- The member needs a Pro licence
+- RLS needs DirectQuery
+E: Test with a Viewer account or View as. People who can edit the model can see all of its data.
+
+@@ deployment-git
+why: Teams need to test changes before users see them. Deployment pipelines and Git are how professional BI teams work, and knowing them sets you apart from hobby-level candidates.
+goals: Promote content through development, test and production with deployment pipelines | Save projects as PBIP and read TMDL | Connect a workspace to Git
+hint: Start simple: save your project as PBIP, put the folder in a Git repository, and commit after each working change.
+mistake: Editing reports directly in production :: A quick fix in the production workspace can break what users rely on, with no record of the change. Change in development, test, then deploy.
+Q: What do deployment pipelines help you do?
+* Move content through development, test and production stages in a controlled way
+- Write DAX faster
+- Clean data automatically
+- Share reports with free users
+E: Pipelines compare stages and deploy content forward, with rules to change data sources or parameters per stage.
+Q: Why is TMDL useful for teams?
+- It makes the model faster
+* The model is saved as readable text, so changes can be reviewed and merged in Git
+- It encrypts the model
+- It is required for publishing
+E: TMDL files show measure and table changes line by line, which makes code review and history possible.
+
+@@ governance
+why: Organisations must control who can build on their data and how sensitive data is labelled. Analysts who understand governance are trusted with more important data.
+goals: Grant Build permission on a semantic model | Apply sensitivity labels and endorsement | Use lineage view and impact analysis before changing a model
+hint: Before you change or delete a semantic model, open its lineage view to see every report that depends on it.
+mistake: Changing a shared semantic model without checking impact :: Renaming a measure can break reports other teams built on your model. Check impact analysis, tell the owners, then change.
+Q: A colleague should build their own reports on your semantic model without editing it. What permission do they need?
+* Build permission on the semantic model
+- Admin role on the workspace
+- A copy of the PBIX
+- Row-level security
+E: Build lets people create reports and analyse in Excel on the model without changing it.
+Q: What does impact analysis show?
+- Refresh history
+* Which workspaces, reports and dashboards depend on an item, so you can see what a change affects
+- The size of each column
+- Who is online
+E: Impact analysis helps you warn owners before you change a shared item.
+
+@@ fabric-overview
+why: Many employers now use Microsoft Fabric. Knowing OneLake, lakehouses and Direct Lake lets you talk with data engineers and answer "have you worked with Fabric?" honestly and well.
+goals: Explain OneLake in one sentence | Name the Fabric items an analyst meets: lakehouse, warehouse, Dataflow Gen2, notebook, semantic model | Explain Direct Lake versus Import and DirectQuery
+hint: Think of Fabric as one place where data engineering, warehousing and Power BI share the same storage (OneLake).
+mistake: Thinking Fabric replaces Power BI :: Power BI is part of Fabric. Your Power Query, modeling and DAX skills transfer directly; Fabric adds more ways to store and prepare data before it reaches the semantic model.
+Q: What is OneLake?
+* A single, organisation-wide data lake that all Fabric items store data in
+- A Power BI visual
+- A type of gateway
+- A licence
+E: OneLake is the shared storage under Fabric, so items such as lakehouses and warehouses work on the same data without copies.
+Q: What does Direct Lake mode do?
+- Copies data into the model on a schedule like Import
+* Reads Delta tables in OneLake directly into memory, without a full import and without querying the source for every visual like DirectQuery
+- Only works with Excel files
+- Is the same as a live connection to SQL Server
+E: Direct Lake gives near-Import performance on data in OneLake while avoiding large scheduled imports.

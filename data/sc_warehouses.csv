@@ -1,0 +1,6 @@
+WarehouseID,WarehouseName,Region
+W1,Delhi DC,North
+W2,Mumbai DC,West
+W3,Chennai DC,South
+W4,Kolkata DC,East
+W5,Nagpur Hub,Central

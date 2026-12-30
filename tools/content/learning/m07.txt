@@ -1,0 +1,151 @@
+@@ choosing-visuals
+why: The right visual makes the answer obvious in three seconds; the wrong one hides it. Stakeholders judge your work by what they see first, so this skill shows in every report you build.
+goals: Match common questions to the right visual (trend, comparison, part-to-whole, detail) | Know the visuals most used in real jobs | Decide when a custom visual is worth it
+hint: Write the question the visual answers as a sentence ("which region grew fastest?"). The sentence usually names the visual: compare means bar, over time means line.
+mistake: Pie charts with many slices :: A pie with eight slices of similar size is unreadable. Use a sorted bar chart for comparisons, and keep pies or donuts for two or three parts of a whole, if at all.
+Q: Which visual is best to compare sales across 12 product categories?
+- Pie chart with 12 slices
+* Bar chart sorted by sales
+- Gauge
+- Scatter chart
+E: Sorted bars let people compare lengths quickly and read long category names. Pies get hard to read beyond a few slices.
+Q: When is a table or matrix the right choice?
+* When users need exact values or detail to look up, such as sales by store and month
+- To show a trend over time
+- To show a single KPI
+- Never, visuals are always better
+E: Tables and matrices are for precise lookup. Charts are for patterns.
+
+@@ design-principles
+why: A clear page gets used; a cluttered one gets ignored. Good layout, hierarchy and colour turn your analysis into a decision, and design is easy to judge in a portfolio review.
+goals: Plan a page from the user's questions | Use layout, size and colour to create hierarchy | Remove clutter and add text that guides
+hint: Squint at your page. The thing you see first should be the most important number. If it is a logo or a slicer, change the layout.
+mistake: Using colour for decoration :: Five bright colours on one page mean nothing stands out. Use one neutral colour for most data, and an accent colour only to highlight what matters (for example the region below target).
+Q: Where should the most important KPI usually go on a report page?
+* Top left, where people start reading
+- Bottom right
+- In a tooltip
+- On a hidden page
+E: Readers scan from top left (the Z pattern). Put headline numbers there and details lower down.
+Q: Which change usually improves a cluttered chart the most?
+- Adding a 3D effect
+* Removing gridlines, borders and labels that do not help the message
+- Adding more colours
+- Making the title longer
+E: Every element should earn its place. Less noise makes the data easier to see.
+
+@@ themes
+why: Companies expect reports in their brand colours and fonts. A theme file applies them to every visual at once and makes all your reports consistent, which is what teams look for.
+goals: Customise a built-in theme | Read and edit a theme JSON file | Check theme colours for accessibility
+hint: Start from View > Themes > Customize current theme, then export the JSON and edit it in a text editor.
+mistake: Formatting each visual by hand :: Changing the font and colours on 30 visuals one by one is slow and inconsistent, and a new visual ignores it. Put the formatting in the theme instead.
+Q: What does the `dataColors` list in a theme JSON control?
+* The default colours used for series in visuals
+- The page background image
+- The report's fonts only
+- The data types of columns
+E: dataColors sets the order of colours for series and categories in charts.
+Q: Why check theme colours for contrast?
+- Contrast makes the file smaller
+* Users with low vision or colour blindness must still be able to read text and tell series apart
+- Power BI rejects low-contrast themes
+- Contrast is only needed for printing
+E: Accessible colours help everyone, and many organisations require WCAG contrast for published reports.
+
+@@ interactivity
+why: Drill-through, tooltips and bookmarks let one report answer the follow-up questions too ("why?", "which stores?") without building ten pages. Interviewers often ask you to show one.
+goals: Set up a drill-through page | Build a report-page tooltip | Use bookmarks and buttons for navigation | Manage layers with the Selection pane
+hint: For drill-through, add the field (for example Store) to the Drill-through well of the target page. Power BI adds the back button for you.
+mistake: Bookmarks that also save filters by accident :: A bookmark saves data (filters and slicers) by default. A "show chart" button bookmark can then reset the user's slicers. Turn off Data in the bookmark options when it should only change what is visible.
+Q: A user right-clicks a store in a bar chart to see a page of details for that store. What feature is this?
+* Drill-through
+- Drill-down
+- Sync slicers
+- Cross-highlighting
+E: Drill-through opens a target page filtered to the item you right-clicked.
+Q: What does turning off "Data" in a bookmark's options do?
+- Deletes the data in the report
+* The bookmark stops changing filters and slicers when it is applied
+- Hides all visuals
+- Turns the bookmark into a drill-through
+E: With Data off, the bookmark only changes display settings such as which visuals are visible.
+
+@@ conditional-formatting
+why: Colour that reacts to the data (red when below target, green when ahead) lets managers spot problems instantly. It is one of the most requested features in real reports.
+goals: Apply background colour, font colour, data bars and icons in tables | Drive colours with a measure that returns a hex code | Use conditional formatting on titles and other visuals
+hint: In the visual's format pane, look for the fx button next to a colour. Choose Format style: Field value to use a colour measure.
+mistake: Red and green as the only signal :: About one in twelve men has red-green colour blindness. Add an icon, a label or a second cue (such as bold text or a symbol) so the meaning does not depend on colour alone.
+faded: Finish the colour measure: green when at or above target, amber from 95%, red below.
+```dax
+Target Colour =
+VAR Pct = DIVIDE ( [Total Sales], [Target Amount] )
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( Pct ), BLANK (),
+        Pct >= ___, "#1D6F46",
+        Pct >= 0.95, "#B98900",
+        ___
+    )
+```
+answer: Conditions are checked in order, and the last argument is the default colour for everything below 95%.
+```dax
+Target Colour =
+VAR Pct = DIVIDE ( [Total Sales], [Target Amount] )
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( Pct ), BLANK (),
+        Pct >= 1, "#1D6F46",
+        Pct >= 0.95, "#B98900",
+        "#A32018"
+    )
+```
+Q: How do you colour a table cell using a measure that returns "#1D6F46"?
+* Conditional formatting, Format style: Field value, and choose the measure
+- Type the hex code into the theme
+- Use a slicer
+- Add the measure to the Filters pane
+E: Field value formatting reads the colour directly from the measure for each cell.
+Q: Why add icons as well as colours?
+- Icons make the report faster
+* People who cannot tell red from green can still read the status
+- Colours do not print
+- Power BI requires icons
+E: Never rely on colour alone to carry meaning.
+
+@@ analytics-features
+why: Trend lines, forecasts and "explain the increase" give quick insight without extra DAX. Knowing their limits stops you presenting a forecast nobody can defend.
+goals: Add reference, trend and forecast lines from the Analytics pane | Use Analyze to explain an increase or decrease | Use grouping, binning and AI visuals with care
+hint: The Analytics pane (magnifying glass icon) only shows options the selected visual supports. Try it on a line chart with a date axis.
+mistake: Presenting a forecast as a promise :: The built-in forecast extends past patterns. It cannot know about a new competitor or a price change. Show the confidence band and say what it assumes.
+Q: Which visual helps users explore which factors influence an outcome, such as employee attrition?
+* Key influencers
+- Card
+- Slicer
+- Gauge
+E: The Key influencers visual ranks factors linked to a result. Treat its output as a lead to investigate, not proof of cause.
+Q: Where do you add a constant target line to a column chart?
+- In Power Query
+* In the Analytics pane, as a constant or reference line
+- In the theme file
+- With a bookmark
+E: The Analytics pane adds reference lines without changing your data.
+
+@@ mobile-accessibility
+why: Many managers read reports on their phones, and public sector and large companies require accessible reports. Both show care and are easy wins in a portfolio.
+goals: Build a mobile layout for a report page | Apply the accessibility checklist: alt text, tab order, contrast, titles | Choose sensible report settings for export and personalisation
+hint: Use the Mobile layout button on the View ribbon. You place existing visuals; you do not need to rebuild them.
+mistake: No alt text and a random tab order :: Screen reader users hear "visual" for every chart, and the Tab key jumps around the page. Add alt text to each visual and set the tab order in the Selection pane.
+Q: Where do you set the order in which keyboard users move between visuals?
+- The Filters pane
+* The Selection pane, tab order tab
+- The theme JSON
+- Power Query
+E: The Selection pane has a Tab order view where you set (or hide from) the keyboard order.
+Q: What should good alt text for a chart say?
+* The key message, for example "Sales grew 14% in 2025, led by South region"
+- "Chart"
+- The visual type only
+- The file name
+E: Alt text should give the insight a sighted user gets from the chart. It can also be a dynamic measure.

@@ -1,0 +1,186 @@
+@@ copilot
+why: Employers increasingly ask whether you have used Copilot. Knowing its requirements, how to prepare a model for it and how to check its output lets you use it as a fast assistant, not a source of errors.
+goals: State the main requirements for Copilot in Power BI | Prepare a model so Copilot gives better answers | Check Copilot's output before you trust it
+hint: Copilot reads your model's names and descriptions. Clear table, column and measure names with descriptions improve its answers more than clever prompts.
+mistake: Pasting Copilot's DAX without testing it :: Copilot can write DAX that runs but answers a slightly different question (for example the wrong date column). Test it in the DAX query view against a number you already know.
+Q: What improves Copilot's answers on a semantic model the most?
+* Clear names, descriptions and a clean star schema
+- Longer prompts with more adjectives
+- More report pages
+- Turning off relationships
+E: Copilot works from model metadata. Good names and descriptions are what make a model "AI-ready".
+Q: Copilot generates a measure for you. What should you do before using it in a report?
+- Nothing, Copilot is always correct
+* Read it and test the result against a value you can check
+- Delete the old measures
+- Publish it immediately
+E: Treat Copilot like a helpful junior colleague: useful, fast, and in need of review.
+
+@@ paginated-reports
+why: Invoices, statements and operational lists that must print on many pages are still a big part of reporting. Knowing when to choose a paginated report shows practical judgement.
+goals: Choose between a paginated report and an interactive report | Name the tool used to build paginated reports | Connect a paginated report to a semantic model
+hint: If the requirement says "print", "export every row" or "one page per customer", think paginated.
+mistake: Forcing a 10,000-row printable list into an interactive report :: Interactive reports are designed for exploring, not for printing long lists exactly. Use a paginated report for pixel-perfect, multi-page output.
+Q: Which requirement suggests a paginated report?
+* A monthly statement for each customer that must print exactly, over several pages
+- An interactive dashboard with slicers
+- A mobile layout for executives
+- A key influencers analysis
+E: Paginated reports are for formatted, page-based output such as invoices and statements.
+Q: Which tool is used to build paginated reports for Power BI?
+- Power BI Desktop
+* Power BI Report Builder
+- Excel
+- Tabular Editor
+E: Power BI Report Builder creates .rdl paginated reports, which you publish to the Service. Simple ones can also be created in the browser.
+
+@@ python-r
+why: Python and R add statistics and charts that DAX cannot do easily. Knowing their limits in the Service stops you building something that cannot refresh.
+goals: Run a Python script as a Power Query step | Build a Python visual | Know the main limits in the Service
+hint: Test the script in your own Python setup first with a small CSV; then paste it into Power BI. Errors are much easier to read outside Power BI.
+mistake: Forgetting refresh needs a personal gateway for Python sources :: A Python script used as a data source or Power Query step needs a personal gateway to refresh in the Service. Python visuals run in the Service without one, but only with supported packages.
+Q: In a Python visual, what is the input data called?
+* A pandas DataFrame named `dataset`
+- A list called `rows`
+- A table called `Sales`
+- A dictionary called `data`
+E: Power BI passes the visual's fields to the script as a DataFrame named `dataset`, with duplicate rows removed.
+Q: Why might you avoid Python steps in Power Query for a shared production report?
+- Python is slower to type
+* Refreshing them in the Service needs a personal gateway, which is hard to run reliably for a team
+- Python cannot read CSV files
+- Python steps are not allowed in Desktop
+E: Personal gateways run under one user's machine. Production refresh is easier when transformations happen in Power Query or upstream.
+
+@@ power-automate
+why: Reports often lead to actions: send an email, create a task, update a list. Connecting Power BI to Power Automate turns insight into action and impresses business users.
+goals: Add a Power Automate button to a report | Pass the user's selection into a flow | Name other integrations such as Power Apps
+hint: Start with a simple flow that emails you the selected values. Once that works, add the real action.
+mistake: Building a flow without checking who runs it :: A flow may run with the creator's connections. Check whose permissions the flow uses before sharing the report, so users cannot do more than they should.
+Q: What does the Power Automate visual in a report do?
+* Runs a flow when the user clicks it, passing the data in its fields
+- Refreshes the semantic model
+- Changes the report theme
+- Creates RLS roles
+E: The visual sends the current values (respecting filters) to a flow, which can email, post to Teams or update a system.
+Q: Which tool lets users enter or edit data from inside a report?
+- Paginated reports
+* Power Apps, embedded with the Power Apps visual
+- DAX query view
+- Bookmarks
+E: Power Apps adds data entry to a report, for example commenting on a forecast.
+
+@@ storage-modes
+why: Choosing Import, DirectQuery or Direct Lake decides speed, freshness and cost. It is a design decision you will be asked to justify in interviews and on the exam.
+goals: Compare Import, DirectQuery and Direct Lake | Explain composite models and Dual mode | Choose a storage mode for a given scenario
+hint: Default to Import. Move away only for a clear reason: data too large, or users need data that is seconds old.
+mistake: Choosing DirectQuery "to always be up to date" :: DirectQuery sends queries to the source for every visual, so pages are slower and the source must handle the load. Many users are happy with Import refreshed every hour.
+Q: A report must show data that is never more than a few seconds old, from a large SQL database. Which mode fits?
+- Import with daily refresh
+* DirectQuery (possibly in a composite model)
+- Excel import
+- Paginated report
+E: DirectQuery reads the source at query time. Import is faster but only as fresh as the last refresh.
+Q: What does Dual storage mode mean for a dimension table?
+* The table can act as Import or DirectQuery depending on the query, which helps composite models perform well
+- The table is loaded twice
+- The table is hidden
+- The table uses two data sources
+E: Dual tables can join efficiently with both Import and DirectQuery tables.
+
+@@ aggregations
+why: Billion-row tables need tricks to stay fast. Aggregations answer most questions from a small summary table, and knowing they exist shows you can work with big data.
+goals: Explain user-defined aggregations | Know what automatic aggregations and the large model format do | List other large-model techniques
+hint: Look at what users actually query: if 90% of visuals are by month and region, a month-by-region summary table answers them.
+mistake: Building aggregations before fixing the model :: Aggregations add complexity. First remove unused columns, reduce cardinality and fix the star schema; many "big data" problems disappear.
+Q: What is an aggregation table?
+* A smaller, pre-summarised table that Power BI uses instead of the detail table when a query allows it
+- A table of DAX measures
+- A table that stores RLS rules
+- A backup of the model
+E: Queries at the summary grain hit the aggregation; detailed queries still go to the detail table.
+Q: Aggregations are most useful when the detail table is...
+- Very small
+* Very large, often in DirectQuery
+- Only used in tooltips
+- A date table
+E: The benefit comes from avoiding scans of huge tables, typically in DirectQuery or composite models.
+
+@@ sql-basics
+why: Most analyst job descriptions ask for SQL next to Power BI. Writing a correct SELECT with JOIN and GROUP BY is often the first technical screen.
+goals: Write SELECT, WHERE and ORDER BY | Summarise with GROUP BY and HAVING | Join tables and spot a fan-out
+hint: Write the FROM and JOIN lines first, then WHERE, then GROUP BY, and the SELECT list last. It matches how the database thinks.
+faded: Finish the query so it returns sales by category, only for categories above ₹10 lakh.
+```sql
+SELECT
+    p.Category,
+    SUM(o.SalesAmount) AS TotalSales
+FROM sales_orders AS o
+JOIN sales_products AS p
+    ON p.ProductKey = o.ProductKey
+___ p.Category
+___ SUM(o.SalesAmount) > 1000000;
+```
+answer: GROUP BY makes one row per category; HAVING filters groups after aggregation (WHERE filters rows before it).
+```sql
+SELECT
+    p.Category,
+    SUM(o.SalesAmount) AS TotalSales
+FROM sales_orders AS o
+JOIN sales_products AS p
+    ON p.ProductKey = o.ProductKey
+GROUP BY p.Category
+HAVING SUM(o.SalesAmount) > 1000000;
+```
+Q: What is the difference between WHERE and HAVING?
+* WHERE filters rows before grouping; HAVING filters groups after aggregation
+- They are the same
+- HAVING filters rows before grouping
+- WHERE only works with numbers
+E: Use WHERE for row conditions (Channel = 'Online') and HAVING for conditions on aggregates (SUM(...) > 1000000).
+Q: Which query finds products that were never sold?
+- An INNER JOIN between products and orders
+* A LEFT JOIN from products to orders, keeping rows where the order key IS NULL
+- A RIGHT JOIN with GROUP BY
+- SELECT DISTINCT from orders
+E: The left join keeps every product; products with no matching order have NULL in the order columns.
+
+@@ sql-advanced
+why: CTEs and window functions turn messy nested SQL into clear steps, and ranking or running totals in SQL are common interview tasks.
+goals: Structure a query with a CTE | Use ROW_NUMBER, RANK and running totals with OVER | Decide when to create a view for Power BI
+hint: Use a CTE to name each step (for example customer_totals), then select from it, just like steps in Power Query.
+mistake: Expecting a window function to reduce rows :: Unlike GROUP BY, a window function keeps every row and adds a calculated column. If you want one row per group, aggregate first (for example in a CTE), then rank.
+faded: Finish the window function that ranks products by revenue within each category.
+```sql
+SELECT
+    p.Category,
+    p.ProductName,
+    SUM(o.SalesAmount) AS Revenue,
+    RANK() OVER (___ p.Category ORDER BY SUM(o.SalesAmount) DESC) AS RankInCategory
+FROM sales_orders AS o
+JOIN sales_products AS p ON p.ProductKey = o.ProductKey
+GROUP BY p.Category, p.ProductName;
+```
+answer: PARTITION BY restarts the ranking for each category.
+```sql
+SELECT
+    p.Category,
+    p.ProductName,
+    SUM(o.SalesAmount) AS Revenue,
+    RANK() OVER (PARTITION BY p.Category ORDER BY SUM(o.SalesAmount) DESC) AS RankInCategory
+FROM sales_orders AS o
+JOIN sales_products AS p ON p.ProductKey = o.ProductKey
+GROUP BY p.Category, p.ProductName;
+```
+Q: What does PARTITION BY do in a window function?
+* Splits the rows into groups, and the function restarts for each group
+- Filters out rows
+- Sorts the final result
+- Joins two tables
+E: RANK() OVER (PARTITION BY Category ...) gives a separate ranking inside each category.
+Q: Why is a CTE useful?
+- It makes queries run in parallel
+* It gives a name to an intermediate result, so a complex query reads as clear steps
+- It stores data permanently
+- It is required for joins
+E: A CTE (WITH name AS (...)) is like a named step. It exists only for the query.

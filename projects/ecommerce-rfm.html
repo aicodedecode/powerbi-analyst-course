@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-commerce Customer Analytics and RFM Segmentation | Power BI Analyst Course</title>
+<meta name="description" content="Understand an online beauty retailer&#x27;s customers: revenue, order value, repeat behaviour, cohorts and RFM segments that marketing can act on.">
+<link rel="canonical" href="https://aicodedecode.github.io/powerbi-analyst-course/projects/ecommerce-rfm.html">
+<meta name="theme-color" content="#1f2430">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Power BI Analyst Course">
+<meta property="og:title" content="E-commerce Customer Analytics and RFM Segmentation | Power BI Analyst Course">
+<meta property="og:description" content="Understand an online beauty retailer&#x27;s customers: revenue, order value, repeat behaviour, cohorts and RFM segments that marketing can act on.">
+<meta property="og:url" content="https://aicodedecode.github.io/powerbi-analyst-course/projects/ecommerce-rfm.html">
+<meta property="og:image" content="https://aicodedecode.github.io/powerbi-analyst-course/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem("pbi-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}d.setAttribute("data-theme",t);}catch(e){d.setAttribute("data-theme","light");}var r=false;try{var p=JSON.parse(localStorage.getItem("pbi-course-v1")||"{}"),l=JSON.parse(localStorage.getItem("pbi-learn-v1")||"{}");r=!!((p.done&&Object.keys(p.done).length)||(p.quiz&&Object.keys(p.quiz).length)||l.plan||(l.review&&Object.keys(l.review).length));}catch(e){}d.setAttribute("data-learner",r?"returning":"new");})();</script>
+</head>
+<body data-track data-path="projects/ecommerce-rfm.html" data-title="E-commerce Customer Analytics and RFM Segmentation">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="../"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="17" width="6" height="12" rx="1.2" fill="#f2f3f6"/><rect x="12" y="10" width="6" height="19" rx="1.2" fill="#f2f3f6"/><rect x="21" y="3" width="6" height="26" rx="1.2" fill="#f2c811"/></svg><span class="brand-name">Power BI Analyst<span>Beginner to job-ready</span></span></a>
+<nav class="main-nav" aria-label="Main"><ul><li><a href="../course/">Course</a></li><li><a href="../projects/" aria-current="true">Projects</a></li><li><a href="../exam/">Mock exam</a></li><li><a href="../course/11-job-readiness/">Career</a></li><li><a href="../reference/">Reference</a></li></ul></nav>
+<div class="header-tools">
+<form class="search-form" role="search" aria-label="Site search" action="../search.html" method="get">
+<label class="sr-only" for="site-search">Search the course</label>
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="site-search" type="search" name="q" placeholder="Search…" autocomplete="off" spellcheck="false">
+</form>
+<button type="button" class="icon-btn theme-toggle" aria-label="Dark theme" aria-pressed="false"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+<button type="button" class="icon-btn nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</div>
+</header>
+<nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>
+<form class="mobile-search" role="search" aria-label="Mobile site search" action="../search.html" method="get">
+<label class="sr-only" for="mobile-search-input">Search the course</label>
+<input id="mobile-search-input" type="search" name="q" placeholder="Search lessons…" autocomplete="off" spellcheck="false">
+<button class="btn btn-primary" type="submit">Search</button>
+</form>
+<ul><li><a href="../course/">Course</a></li><li><a href="../projects/">Projects</a></li><li><a href="../exam/">Mock exam</a></li><li><a href="../course/11-job-readiness/">Career</a></li><li><a href="../reference/">Reference</a></li><li><a href="../certificate/">Certificate</a></li><li><a href="../reference/study-plan.html">12-week study plan</a></li></ul>
+</nav>
+<main id="main" tabindex="-1" class="page-narrow" style="max-width:1040px">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../projects/">Projects</a></li><li><span aria-current="page">E-commerce Customer Analytics and RFM Segmentation</span></li></ol></nav>
+<div class="lesson-head" style="max-width:none">
+<span class="level level-intermediate">Intermediate</span>
+<h1 style="margin-top:10px">E-commerce Customer Analytics and RFM Segmentation</h1>
+<p class="lede">Understand an online beauty retailer&#x27;s customers: revenue, order value, repeat behaviour, cohorts and RFM segments that marketing can act on.</p>
+<div class="lesson-meta"><span>About 10–12 hours</span><span>Skills: Header-detail facts, customer-level virtual tables, RFM scoring, cohorts, dynamic segmentation</span></div>
+</div>
+<article class="prose" style="max-width:none">
+<h2 id="business-problem">Business problem</h2>
+<p><em>Glow &amp; Co</em>, an online beauty and wellness retailer selling in eight countries, wants to spend its marketing budget smarter. The CMO asks:</p>
+<ol>
+<li>How are revenue, orders and average order value developing?</li>
+<li>How many customers come back, and which acquisition channels bring the most valuable customers?</li>
+<li>Which customers should we reward, win back or stop discounting? (RFM segmentation)</li>
+</ol>
+<p><strong>Prerequisites:</strong> modules 3–6.</p>
+<h2 id="the-data">The data</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Dataset files"><table><thead><tr><th scope="col">File (CSV, UTF-8)</th><th scope="col" class="num">Rows</th><th scope="col" class="num">Size</th><th scope="col">Columns</th></tr></thead><tbody><tr><td><a href="../data/ecom_orders.csv" download>ecom_orders.csv</a></td><td class="num">5,200</td><td class="num">257 KB</td><td>OrderID, CustomerID, OrderDate, Status, Device, CouponCode, ShippingFee</td></tr><tr><td><a href="../data/ecom_order_items.csv" download>ecom_order_items.csv</a></td><td class="num">9,723</td><td class="num">236 KB</td><td>OrderID, LineNumber, ProductID, Quantity, UnitPrice</td></tr><tr><td><a href="../data/ecom_customers.csv" download>ecom_customers.csv</a></td><td class="num">1,600</td><td class="num">74 KB</td><td>CustomerID, SignupDate, Country, AcquisitionChannel, AgeBand</td></tr><tr><td><a href="../data/ecom_products.csv" download>ecom_products.csv</a></td><td class="num">120</td><td class="num">5 KB</td><td>ProductID, ProductName, Category, ListPrice</td></tr></tbody></table></div>
+<h3 id="data-dictionary">Data dictionary</h3>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Table 1 (scrolls sideways on small screens)"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Column</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ecom_orders</td>
+<td>OrderID, CustomerID, OrderDate</td>
+<td>Order header</td>
+</tr>
+<tr>
+<td></td>
+<td>Status</td>
+<td>Delivered, Returned or Cancelled</td>
+</tr>
+<tr>
+<td></td>
+<td>Device</td>
+<td>Mobile, Desktop, Tablet</td>
+</tr>
+<tr>
+<td></td>
+<td>CouponCode</td>
+<td>Blank, WELCOME10, SAVE15 or FREESHIP</td>
+</tr>
+<tr>
+<td></td>
+<td>ShippingFee</td>
+<td>USD; free over $50 or with FREESHIP</td>
+</tr>
+<tr>
+<td>ecom_order_items</td>
+<td>OrderID, LineNumber, ProductID, Quantity, UnitPrice</td>
+<td>Order lines; UnitPrice is after coupon discount</td>
+</tr>
+<tr>
+<td>ecom_customers</td>
+<td>CustomerID, SignupDate, Country, AcquisitionChannel, AgeBand</td>
+<td>One row per customer</td>
+</tr>
+<tr>
+<td>ecom_products</td>
+<td>ProductID, ProductName, Category, ListPrice</td>
+<td>120 products in 5 categories</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="step-1-power-query">Step 1: Power Query</h2>
+<ol>
+<li>Load all four files with clean names: <code>Orders</code>, <code>OrderItems</code>, <code>Customer</code>, <code>Product</code>.</li>
+<li>Decide the fact grain. Revenue lives in <strong>OrderItems</strong>, while Status, Device and Coupon live in <strong>Orders</strong>. Two good options:
+   - <strong>Merge</strong> the header columns you need (OrderDate, CustomerID, Status, Device, CouponCode) into OrderItems to make one fact at line grain, and keep <code>Orders</code> only for shipping fees; or
+   - Keep both as facts with a relationship Orders 1 → * OrderItems. This is a <em>header-detail</em> pattern; it works, but filters from Orders&rsquo; dimensions reach OrderItems through Orders, which can be slower.
+   This guide uses the first option: a <code>Sales</code> fact at line grain.</li>
+<li>In <code>Sales</code>, add <code>LineAmount = [Quantity] * [UnitPrice]</code> (Currency).</li>
+<li>Replace blank <code>CouponCode</code> with <code>"None"</code>.</li>
+</ol>
+<div class="code-block"><span class="code-lang" aria-hidden="true">Power Query M</span><pre tabindex="0"><code class="language-m" translate="no"><span class="tok-kw">let</span>
+    Items = OrderItems,
+    Merged = <span class="tok-fn">Table.NestedJoin</span>(Items, {<span class="tok-str">&quot;OrderID&quot;</span>}, Orders, {<span class="tok-str">&quot;OrderID&quot;</span>}, <span class="tok-str">&quot;Hdr&quot;</span>, <span class="tok-fn">JoinKind.LeftOuter</span>),
+    Expanded = <span class="tok-fn">Table.ExpandTableColumn</span>(Merged, <span class="tok-str">&quot;Hdr&quot;</span>, {<span class="tok-str">&quot;CustomerID&quot;</span>, <span class="tok-str">&quot;OrderDate&quot;</span>, <span class="tok-str">&quot;Status&quot;</span>, <span class="tok-str">&quot;Device&quot;</span>, <span class="tok-str">&quot;CouponCode&quot;</span>}),
+    Amount = <span class="tok-fn">Table.AddColumn</span>(Expanded, <span class="tok-str">&quot;LineAmount&quot;</span>, <span class="tok-kw">each</span> <span class="tok-col">[Quantity]</span> * <span class="tok-col">[UnitPrice]</span>, <span class="tok-fn">Currency.Type</span>),
+    Coupon = <span class="tok-fn">Table.ReplaceValue</span>(Amount, <span class="tok-str">&quot;&quot;</span>, <span class="tok-str">&quot;None&quot;</span>, <span class="tok-fn">Replacer.ReplaceValue</span>, {<span class="tok-str">&quot;CouponCode&quot;</span>})
+<span class="tok-kw">in</span>
+    Coupon</code></pre></div>
+<h2 id="step-2-model">Step 2: Model</h2>
+<ul>
+<li><code>Customer[CustomerID]</code> 1 → * <code>Sales[CustomerID]</code>; <code>Product[ProductID]</code> 1 → * <code>Sales[ProductID]</code>.</li>
+<li><code>Date[Date]</code> 1 → * <code>Sales[OrderDate]</code> (active) and 1 → * <code>Customer[SignupDate]</code> (inactive, for acquisition trends).</li>
+<li><code>Orders</code> (for shipping) related to Date on OrderDate, or hidden if you do not analyse shipping.</li>
+</ul>
+<h2 id="step-3-dax-measures">Step 3: DAX measures</h2>
+<div class="code-block"><span class="code-lang" aria-hidden="true">DAX</span><pre tabindex="0"><code class="language-dax" translate="no"><span class="tok-com">// ---------- Core (delivered orders only)</span>
+Net Revenue = <span class="tok-fn">CALCULATE</span> ( <span class="tok-fn">SUM</span> ( <span class="tok-tbl">Sales</span><span class="tok-col">[LineAmount]</span> ), <span class="tok-tbl">Sales</span><span class="tok-col">[Status]</span> = <span class="tok-str">&quot;Delivered&quot;</span> )
+Orders = <span class="tok-fn">CALCULATE</span> ( <span class="tok-fn">DISTINCTCOUNT</span> ( <span class="tok-tbl">Sales</span><span class="tok-col">[OrderID]</span> ), <span class="tok-tbl">Sales</span><span class="tok-col">[Status]</span> = <span class="tok-str">&quot;Delivered&quot;</span> )
+AOV = <span class="tok-fn">DIVIDE</span> ( <span class="tok-col">[Net Revenue]</span>, <span class="tok-col">[Orders]</span> )
+Active Customers = <span class="tok-fn">CALCULATE</span> ( <span class="tok-fn">DISTINCTCOUNT</span> ( <span class="tok-tbl">Sales</span><span class="tok-col">[CustomerID]</span> ), <span class="tok-tbl">Sales</span><span class="tok-col">[Status]</span> = <span class="tok-str">&quot;Delivered&quot;</span> )
+Revenue per Customer = <span class="tok-fn">DIVIDE</span> ( <span class="tok-col">[Net Revenue]</span>, <span class="tok-col">[Active Customers]</span> )
+
+<span class="tok-kw">Return</span> <span class="tok-fn">Rate</span> (orders) =
+<span class="tok-fn">DIVIDE</span> (
+    <span class="tok-fn">CALCULATE</span> ( <span class="tok-fn">DISTINCTCOUNT</span> ( <span class="tok-tbl">Sales</span><span class="tok-col">[OrderID]</span> ), <span class="tok-tbl">Sales</span><span class="tok-col">[Status]</span> = <span class="tok-str">&quot;Returned&quot;</span> ),
+    <span class="tok-fn">DISTINCTCOUNT</span> ( <span class="tok-tbl">Sales</span><span class="tok-col">[OrderID]</span> )
+)
+
+<span class="tok-com">// ---------- Repeat behaviour</span>
+Repeat Customers =
+<span class="tok-fn">COUNTROWS</span> (
+    <span class="tok-fn">FILTER</span> (
+        <span class="tok-fn">VALUES</span> ( <span class="tok-tbl">Sales</span><span class="tok-col">[CustomerID]</span> ),
+        <span class="tok-fn">CALCULATE</span> ( <span class="tok-fn">DISTINCTCOUNT</span> ( <span class="tok-tbl">Sales</span><span class="tok-col">[OrderID]</span> ), <span class="tok-tbl">Sales</span><span class="tok-col">[Status]</span> = <span class="tok-str">&quot;Delivered&quot;</span> ) &gt; <span class="tok-num">1</span>
+    )
+)
+Repeat Rate = <span class="tok-fn">DIVIDE</span> ( <span class="tok-col">[Repeat Customers]</span>, <span class="tok-col">[Active Customers]</span> )
+
+New Customers =
+<span class="tok-kw">VAR</span> MinD = <span class="tok-fn">MIN</span> ( <span class="tok-tbl">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> )
+<span class="tok-kw">VAR</span> MaxD = <span class="tok-fn">MAX</span> ( <span class="tok-tbl">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> )
+<span class="tok-kw">RETURN</span>
+    <span class="tok-fn">COUNTROWS</span> (
+        <span class="tok-fn">FILTER</span> (
+            <span class="tok-fn">ADDCOLUMNS</span> (
+                <span class="tok-fn">VALUES</span> ( <span class="tok-tbl">Sales</span><span class="tok-col">[CustomerID]</span> ),
+                <span class="tok-str">&quot;@First&quot;</span>, <span class="tok-fn">CALCULATE</span> ( <span class="tok-fn">MIN</span> ( <span class="tok-tbl">Sales</span><span class="tok-col">[OrderDate]</span> ), <span class="tok-fn">REMOVEFILTERS</span> ( <span class="tok-tbl">&#x27;Date&#x27;</span> ), <span class="tok-tbl">Sales</span><span class="tok-col">[Status]</span> = <span class="tok-str">&quot;Delivered&quot;</span> )
+            ),
+            <span class="tok-col">[@First]</span> &gt;= MinD &amp;&amp; <span class="tok-col">[@First]</span> &lt;= MaxD
+        )
+    )
+
+<span class="tok-com">// ---------- RFM inputs (as of the last order date in the data)</span>
+RFM As Of = <span class="tok-fn">CALCULATE</span> ( <span class="tok-fn">MAX</span> ( <span class="tok-tbl">Sales</span><span class="tok-col">[OrderDate]</span> ), <span class="tok-fn">REMOVEFILTERS</span> () )
+
+Recency Days =
+<span class="tok-kw">VAR</span> LastBuy = <span class="tok-fn">CALCULATE</span> ( <span class="tok-fn">MAX</span> ( <span class="tok-tbl">Sales</span><span class="tok-col">[OrderDate]</span> ), <span class="tok-fn">REMOVEFILTERS</span> ( <span class="tok-tbl">&#x27;Date&#x27;</span> ), <span class="tok-tbl">Sales</span><span class="tok-col">[Status]</span> = <span class="tok-str">&quot;Delivered&quot;</span> )
+<span class="tok-kw">RETURN</span> <span class="tok-fn">IF</span> ( <span class="tok-kw">NOT</span> <span class="tok-fn">ISBLANK</span> ( LastBuy ), <span class="tok-col">[RFM As Of]</span> - LastBuy )
+
+Frequency = <span class="tok-fn">CALCULATE</span> ( <span class="tok-col">[Orders]</span>, <span class="tok-fn">REMOVEFILTERS</span> ( <span class="tok-tbl">&#x27;Date&#x27;</span> ) )
+Monetary = <span class="tok-fn">CALCULATE</span> ( <span class="tok-col">[Net Revenue]</span>, <span class="tok-fn">REMOVEFILTERS</span> ( <span class="tok-tbl">&#x27;Date&#x27;</span> ) )</code></pre></div>
+<h3 id="rfm-scores-and-segments-in-a-calculated-table">RFM scores and segments in a calculated table</h3>
+<p>RFM segments are attributes you want to slice by, so they must be <strong>columns</strong>, calculated once at refresh. The cleanest way is a small calculated table with one row per customer who has bought (<strong>Modeling &gt; New table</strong>):</p>
+<div class="code-block"><span class="code-lang" aria-hidden="true">DAX</span><pre tabindex="0"><code class="language-dax" translate="no">CustomerRFM =
+<span class="tok-kw">VAR</span> AsOf = <span class="tok-fn">MAX</span> ( <span class="tok-tbl">Sales</span><span class="tok-col">[OrderDate]</span> )
+<span class="tok-kw">RETURN</span>
+    <span class="tok-fn">ADDCOLUMNS</span> (
+        <span class="tok-fn">SUMMARIZE</span> ( <span class="tok-fn">FILTER</span> ( Sales, <span class="tok-tbl">Sales</span><span class="tok-col">[Status]</span> = <span class="tok-str">&quot;Delivered&quot;</span> ), <span class="tok-tbl">Sales</span><span class="tok-col">[CustomerID]</span> ),
+        <span class="tok-str">&quot;Recency&quot;</span>, AsOf - <span class="tok-fn">CALCULATE</span> ( <span class="tok-fn">MAX</span> ( <span class="tok-tbl">Sales</span><span class="tok-col">[OrderDate]</span> ), <span class="tok-tbl">Sales</span><span class="tok-col">[Status]</span> = <span class="tok-str">&quot;Delivered&quot;</span> ),
+        <span class="tok-str">&quot;Frequency&quot;</span>, <span class="tok-fn">CALCULATE</span> ( <span class="tok-fn">DISTINCTCOUNT</span> ( <span class="tok-tbl">Sales</span><span class="tok-col">[OrderID]</span> ), <span class="tok-tbl">Sales</span><span class="tok-col">[Status]</span> = <span class="tok-str">&quot;Delivered&quot;</span> ),
+        <span class="tok-str">&quot;Monetary&quot;</span>, <span class="tok-fn">CALCULATE</span> ( <span class="tok-fn">SUM</span> ( <span class="tok-tbl">Sales</span><span class="tok-col">[LineAmount]</span> ), <span class="tok-tbl">Sales</span><span class="tok-col">[Status]</span> = <span class="tok-str">&quot;Delivered&quot;</span> )
+    )</code></pre></div>
+<p><code>CALCULATE</code> inside <code>ADDCOLUMNS</code> performs context transition, so each row gets that customer&rsquo;s values. Then add calculated columns to <code>CustomerRFM</code>. Aggregations such as <code>PERCENTILE.INC</code> inside a calculated column see the whole table, which is exactly what quintile thresholds need:</p>
+<div class="code-block"><span class="code-lang" aria-hidden="true">DAX</span><pre tabindex="0"><code class="language-dax" translate="no">R Score =
+<span class="tok-kw">VAR</span> d = <span class="tok-tbl">CustomerRFM</span><span class="tok-col">[Recency]</span>
+<span class="tok-kw">RETURN</span>
+    <span class="tok-fn">SWITCH</span> (
+        <span class="tok-fn">TRUE</span> (),
+        d &lt;= <span class="tok-fn">PERCENTILE.INC</span> ( <span class="tok-tbl">CustomerRFM</span><span class="tok-col">[Recency]</span>, <span class="tok-num">0.2</span> ), <span class="tok-num">5</span>,
+        d &lt;= <span class="tok-fn">PERCENTILE.INC</span> ( <span class="tok-tbl">CustomerRFM</span><span class="tok-col">[Recency]</span>, <span class="tok-num">0.4</span> ), <span class="tok-num">4</span>,
+        d &lt;= <span class="tok-fn">PERCENTILE.INC</span> ( <span class="tok-tbl">CustomerRFM</span><span class="tok-col">[Recency]</span>, <span class="tok-num">0.6</span> ), <span class="tok-num">3</span>,
+        d &lt;= <span class="tok-fn">PERCENTILE.INC</span> ( <span class="tok-tbl">CustomerRFM</span><span class="tok-col">[Recency]</span>, <span class="tok-num">0.8</span> ), <span class="tok-num">2</span>,
+        <span class="tok-num">1</span>
+    )
+
+F Score =
+<span class="tok-kw">VAR</span> f = <span class="tok-tbl">CustomerRFM</span><span class="tok-col">[Frequency]</span>
+<span class="tok-kw">RETURN</span>
+    <span class="tok-fn">SWITCH</span> (
+        <span class="tok-fn">TRUE</span> (),
+        f &gt;= <span class="tok-fn">PERCENTILE.INC</span> ( <span class="tok-tbl">CustomerRFM</span><span class="tok-col">[Frequency]</span>, <span class="tok-num">0.8</span> ), <span class="tok-num">5</span>,
+        f &gt;= <span class="tok-fn">PERCENTILE.INC</span> ( <span class="tok-tbl">CustomerRFM</span><span class="tok-col">[Frequency]</span>, <span class="tok-num">0.6</span> ), <span class="tok-num">4</span>,
+        f &gt;= <span class="tok-fn">PERCENTILE.INC</span> ( <span class="tok-tbl">CustomerRFM</span><span class="tok-col">[Frequency]</span>, <span class="tok-num">0.4</span> ), <span class="tok-num">3</span>,
+        f &gt;= <span class="tok-fn">PERCENTILE.INC</span> ( <span class="tok-tbl">CustomerRFM</span><span class="tok-col">[Frequency]</span>, <span class="tok-num">0.2</span> ), <span class="tok-num">2</span>,
+        <span class="tok-num">1</span>
+    )
+
+Segment =
+<span class="tok-kw">VAR</span> R = <span class="tok-tbl">CustomerRFM</span><span class="tok-col">[R Score]</span>
+<span class="tok-kw">VAR</span> F = <span class="tok-tbl">CustomerRFM</span><span class="tok-col">[F Score]</span>
+<span class="tok-kw">RETURN</span>
+    <span class="tok-fn">SWITCH</span> (
+        <span class="tok-fn">TRUE</span> (),
+        R &gt;= <span class="tok-num">4</span> &amp;&amp; F &gt;= <span class="tok-num">4</span>, <span class="tok-str">&quot;Champions&quot;</span>,
+        F &gt;= <span class="tok-num">4</span>, <span class="tok-str">&quot;Loyal&quot;</span>,
+        R &gt;= <span class="tok-num">4</span> &amp;&amp; F &lt;= <span class="tok-num">2</span>, <span class="tok-str">&quot;New / promising&quot;</span>,
+        R &lt;= <span class="tok-num">2</span> &amp;&amp; F &gt;= <span class="tok-num">3</span>, <span class="tok-str">&quot;At risk&quot;</span>,
+        R &lt;= <span class="tok-num">2</span>, <span class="tok-str">&quot;Hibernating&quot;</span>,
+        <span class="tok-str">&quot;Needs attention&quot;</span>
+    )</code></pre></div>
+<p>Relate <code>CustomerRFM[CustomerID]</code> to <code>Customer[CustomerID]</code> (<strong>one-to-one</strong>, which filters in both directions), so <code>CustomerRFM[Segment]</code> filters customers and, through them, Sales. An <em>M Score</em> on <code>Monetary</code> follows the same pattern if you want a three-digit RFM code. Doing the same work in Power Query (Group By per customer, then score) is an equally good choice.</p>
+<div class="callout callout-tip">
+<p class="callout-title">Many frequency ties</p>
+<p>Most customers have one to three orders, so frequency quintiles have many ties. That is why F uses <code>&gt;=</code> thresholds; check the distribution with a histogram and adjust the cut-offs (for example 1, 2, 3, 4–5, 6+ orders) if quintiles do not separate customers well.</p>
+</div>
+<h2 id="step-4-report">Step 4: Report</h2>
+<p><strong>Overview:</strong> KPIs (Net revenue, Orders, AOV, Repeat rate), monthly revenue trend, revenue by category, orders by device.</p>
+<p><strong>Customers:</strong> customers by RFM segment (bar), revenue by segment, a scatter of Frequency versus Monetary coloured by segment, and a table of top customers with drill-through.</p>
+<p><strong>Acquisition:</strong> revenue per customer by acquisition channel and country; new customers by month (signup or first-order date).</p>
+<p><strong>Cohorts (stretch):</strong> a matrix of first-order month × months since first order showing retained customers.</p>
+<figure class="dash report" aria-label="Dashboard mock-up: E-commerce Customer Analytics and RFM Segmentation">
+<div class="report-bar"><span class="file">E-commerce Customer Analytics and RFM Segmentation</span><span>Overview page, built from the sample data</span></div>
+<div class="report-body">
+<div class="tile"><p class="tile-title">Net revenue 2025</p><div class="kpi-value">$277.9K</div></div><div class="tile"><p class="tile-title">Orders 2025</p><div class="kpi-value">2,870</div></div><div class="tile"><p class="tile-title">Avg order value 2025</p><div class="kpi-value">$96.82</div></div><div class="tile"><p class="tile-title">Repeat customer rate</p><div class="kpi-value">71.8%</div></div>
+<div class="tile tile-wide"><p class="tile-title">Monthly delivered revenue (USD)</p><div class="chart" data-chart="{&quot;title&quot;: &quot;Monthly delivered revenue (USD)&quot;, &quot;labels&quot;: [&quot;2023-01&quot;, &quot;2023-02&quot;, &quot;2023-03&quot;, &quot;2023-04&quot;, &quot;2023-05&quot;, &quot;2023-06&quot;, &quot;2023-07&quot;, &quot;2023-08&quot;, &quot;2023-09&quot;, &quot;2023-10&quot;, &quot;2023-11&quot;, &quot;2023-12&quot;, &quot;2024-01&quot;, &quot;2024-02&quot;, &quot;2024-03&quot;, &quot;2024-04&quot;, &quot;2024-05&quot;, &quot;2024-06&quot;, &quot;2024-07&quot;, &quot;2024-08&quot;, &quot;2024-09&quot;, &quot;2024-10&quot;, &quot;2024-11&quot;, &quot;2024-12&quot;, &quot;2025-01&quot;, &quot;2025-02&quot;, &quot;2025-03&quot;, &quot;2025-04&quot;, &quot;2025-05&quot;, &quot;2025-06&quot;, &quot;2025-07&quot;, &quot;2025-08&quot;, &quot;2025-09&quot;, &quot;2025-10&quot;, &quot;2025-11&quot;, &quot;2025-12&quot;], &quot;values&quot;: [53, 411, 464, 2039, 3090, 1656, 2864, 5068, 3113, 4640, 7233, 7714, 7644, 6316, 7944, 9721, 10037, 9825, 10382, 9320, 10127, 13103, 14089, 16690, 15539, 12796, 14979, 20120, 22048, 21018, 26710, 25171, 28383, 30868, 33674, 26579], &quot;type&quot;: &quot;line&quot;, &quot;fmt&quot;: &quot;usd&quot;}"></div></div>
+<div class="tile tile-half"><p class="tile-title">Customers by RFM segment</p><div class="chart" data-chart="{&quot;title&quot;: &quot;Customers by RFM segment&quot;, &quot;labels&quot;: [&quot;Champions&quot;, &quot;Loyal&quot;, &quot;Needs attention&quot;, &quot;Hibernating&quot;, &quot;At risk&quot;, &quot;New / promising&quot;], &quot;values&quot;: [310, 285, 281, 217, 163, 86], &quot;type&quot;: &quot;bar&quot;, &quot;fmt&quot;: &quot;usd&quot;}"></div></div>
+<div class="tile tile-half"><p class="tile-title">Orders by device</p><div class="chart" data-chart="{&quot;title&quot;: &quot;Orders by device&quot;, &quot;labels&quot;: [&quot;Mobile&quot;, &quot;Desktop&quot;, &quot;Tablet&quot;], &quot;values&quot;: [3208, 1683, 309], &quot;type&quot;: &quot;donut&quot;, &quot;fmt&quot;: &quot;usd&quot;}"></div></div>
+<div class="tile tile-wide"><p class="tile-title">Order status mix</p><div class="chart" data-chart="{&quot;title&quot;: &quot;Order status mix&quot;, &quot;labels&quot;: [&quot;Delivered&quot;, &quot;Returned&quot;, &quot;Cancelled&quot;], &quot;values&quot;: [4582, 407, 211], &quot;type&quot;: &quot;bar&quot;, &quot;fmt&quot;: &quot;usd&quot;}"></div></div>
+</div>
+<figcaption class="dash-cap">Every number above is computed from the downloadable CSVs, so your finished report should match it.</figcaption>
+</figure>
+<h2 id="insights-to-present">Insights to present</h2>
+<ul>
+<li><strong>Growth:</strong> delivered revenue grew from about $125K in 2024 to about <strong>$278K in 2025</strong>; AOV is about <strong>$97</strong>.</li>
+<li><strong>Concentration:</strong> the top 20% of customers generate about <strong>56%</strong> of revenue. Losing a few Champions hurts.</li>
+<li><strong>Repeat behaviour:</strong> about <strong>72%</strong> of customers with a delivered order have ordered more than once.</li>
+<li><strong>Acquisition:</strong> customers from <strong>Paid Search</strong> (about $413 lifetime revenue) and <strong>Paid Social</strong> (about $379) are worth more than Organic Search, Email or Affiliate customers (about $275–280).</li>
+<li><strong>Coupons:</strong> SAVE15 orders have the lowest AOV (about $88 versus $98 without a coupon), suggesting it attracts smaller baskets.</li>
+<li><strong>Mix:</strong> Fragrance is the largest category by revenue, followed by Wellness.</li>
+</ul>
+<p><strong>Recommendation:</strong> protect Champions with early access instead of discounts; run a win-back campaign for <em>At risk</em> customers; shift budget towards paid channels that bring higher-value customers; test replacing SAVE15 with a minimum-basket offer.</p>
+<h2 id="publish-it-to-your-portfolio">Publish it to your portfolio</h2>
+<p>RFM is a favourite interview topic. In the README, explain the scoring method in plain language, show the segment definitions table, and include the scatter chart. Mention that segments are calculated at refresh as of the last order date.</p>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ul>
+<li>Make segments <strong>dynamic</strong> for a selected date (as a measure-based segmentation with a disconnected segment table), so marketing can see segments as of any month.</li>
+<li>Build a <strong>cohort retention</strong> matrix.</li>
+<li>Add <strong>customer lifetime value</strong> estimates by acquisition channel.</li>
+</ul>
+</article>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<div><strong>Power BI Analyst Course</strong><br>A free, self-paced path from first click to job-ready Power BI analyst. Code under MIT, lessons under CC BY 4.0. Not affiliated with or endorsed by Microsoft; Power BI and Microsoft Fabric are Microsoft trademarks.</div>
+<nav aria-label="Footer"><ul>
+<li><a href="../course/">Curriculum</a></li><li><a href="../projects/">Portfolio projects</a></li><li><a href="../exam/">PL-300 mock exam</a></li>
+<li><a href="../certificate/">Certificate</a></li><li><a href="../reference/study-plan.html">Study plan</a></li><li><a href="../reference/glossary.html">Glossary</a></li>
+<li><a href="../reference/dax-cheatsheet.html">DAX cheat sheet</a></li><li><a href="../reference/resources.html">Resources</a></li>
+<li><a href="https://github.com/aicodedecode/powerbi-analyst-course">Source on GitHub</a></li>
+</ul></nav>
+</div>
+</footer>
+<div id="live-region" class="sr-only" aria-live="polite"></div>
+<script src="../assets/js/course-data.js"></script>
+<script src="../assets/js/charts.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/learn.js"></script>
+</body>
+</html>

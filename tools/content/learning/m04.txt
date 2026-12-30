@@ -1,0 +1,176 @@
+@@ star-schema-design
+why: A good model makes every later measure short and correct; a bad one makes simple questions hard. "How would you model this?" is a standard interview question for Power BI roles.
+goals: State the grain of each fact table | List dimensions and their keys | Build a star with one-to-many relationships and hidden keys
+hint: Draw the model on paper first: facts in the middle, one box per dimension around them, and write the key on each line.
+mistake: Joining two fact tables directly :: Relating Sales to Targets directly gives many-to-many relationships and wrong totals. Relate both facts to shared dimensions (Date, Store or Region) and compare them through those.
+Q: What should you decide first when designing a star schema?
+* The grain of each fact table: what one row represents
+- The colours of the report
+- Which visuals to use
+- The names of the measures
+E: The grain decides which dimensions can relate to the fact and how totals behave. Everything else follows from it.
+Q: Why hide key columns such as ProductKey in Report view?
+- Hidden columns load faster
+* Report builders should slice by descriptive fields (Product name), not technical keys
+- Keys cannot be used in relationships if visible
+- It is required by Power BI
+E: Hiding keys keeps the field list clean and stops people building visuals on meaningless numbers.
+
+@@ relationships
+why: Most wrong numbers in Power BI come from relationships: the wrong direction, an inactive line or a blank row. Being able to diagnose them quickly is a core skill employers test.
+goals: Set cardinality and cross-filter direction correctly | Use an inactive relationship with USERELATIONSHIP | Find blank rows caused by missing keys
+hint: When a total looks wrong, open Model view and follow the arrows: filters flow from the one side to the many side.
+mistake: Setting every relationship to Both directions :: Bidirectional filtering can make slicers show odd values, create ambiguous paths and slow the model. Keep single direction by default and use Both (or CROSSFILTER in a measure) only for a specific need.
+faded: Sales has an active relationship on OrderDate and an inactive one on ShipDate. Finish the measure that totals sales by ship date.
+```dax
+Sales by Ship Date =
+CALCULATE (
+    [Total Sales],
+    ___ ( Sales[ShipDate], 'Date'[Date] )
+)
+```
+answer: `USERELATIONSHIP` turns on the inactive relationship only while this measure is evaluated.
+```dax
+Sales by Ship Date =
+CALCULATE (
+    [Total Sales],
+    USERELATIONSHIP ( Sales[ShipDate], 'Date'[Date] )
+)
+```
+Q: A matrix by Product category shows a "(Blank)" row with some sales. What is the most likely cause?
+- The measure has an error
+* Some sales rows have a ProductKey that does not exist in the Product table
+- The relationship is one-to-many
+- The date table is not marked
+E: Rows on the many side with no match are grouped under a blank member. Fix the missing keys in the source or add the missing products.
+Q: Which relationship direction should you use by default?
+* Single, from the dimension (one side) to the fact (many side)
+- Both, always
+- None
+- From the fact to the dimension
+E: Single direction gives predictable filtering and avoids ambiguity. Use Both only when you have a clear reason.
+Q: How many active relationships can there be between the same two tables?
+- As many as you like
+* One; the others must be inactive
+- Two
+- None, relationships are always inactive
+E: Only one relationship between two tables can be active. Use USERELATIONSHIP to use an inactive one in a measure.
+
+@@ model-properties
+why: Report users judge a model by how easy it is to find fields. Sort orders, formats and folders turn a technically correct model into one colleagues actually enjoy using.
+goals: Sort month names by month number | Set data categories, formats and summarization | Organise fields with display folders, descriptions and hierarchies
+hint: If months show April, August, December..., select the Month name column and use Sort by column > Month number.
+mistake: Leaving numeric ID columns set to Sum :: Columns like StoreKey or Year default to Sum, so dragging them into a visual shows a meaningless total. Set Summarize by to None for IDs and years.
+Q: Month names appear in alphabetical order on an axis. What fixes it?
+- Rename the months with numbers in front
+* Set Sort by column on Month name to the Month number column
+- Change the type to Date
+- Use a different visual
+E: Sort by column tells Power BI to order one column by the values of another.
+Q: Why set the Data category of a City column to City?
+* So map visuals place the values correctly
+- To make the column load faster
+- To hide it from users
+- To sort it alphabetically
+E: Data categories (City, Country, Postal code, Web URL, Image URL) tell visuals how to interpret the values.
+
+@@ date-table
+why: Time intelligence (YTD, prior year, rolling averages) needs a proper date table. Almost every business report compares periods, so this is non-negotiable in real models.
+goals: List the requirements of a date table | Create one in DAX or Power Query | Mark it as a date table and add a fiscal year
+hint: Check three things: one row per day, no gaps, and it covers every date in your facts (full years are easiest).
+faded: Complete the fiscal year column for a year that starts in April (FY2025-26 runs from 1 April 2025).
+```dax
+Fiscal Year =
+VAR FYStart = IF ( MONTH ( 'Date'[Date] ) >= ___, YEAR ( 'Date'[Date] ), YEAR ( 'Date'[Date] ) - 1 )
+RETURN "FY" & FYStart & "-" & RIGHT ( FYStart + 1, 2 )
+```
+answer: Months from April (4) onwards belong to the fiscal year that starts in the same calendar year.
+```dax
+Fiscal Year =
+VAR FYStart = IF ( MONTH ( 'Date'[Date] ) >= 4, YEAR ( 'Date'[Date] ), YEAR ( 'Date'[Date] ) - 1 )
+RETURN "FY" & FYStart & "-" & RIGHT ( FYStart + 1, 2 )
+```
+Q: Which is a requirement for a date table used with time intelligence?
+- It must start on 1 January 2000
+* It has one row per day with no missing dates, covering the date range of your data
+- It must be loaded from Excel
+- It needs a column for every holiday
+E: Time intelligence functions shift and count days, so the date column must be continuous and unique.
+Q: What does "Mark as date table" do?
+* Tells Power BI which column is the date key, so time intelligence uses it and auto date tables are not needed for it
+- Sorts all tables by date
+- Converts text to dates
+- Creates a relationship automatically
+E: Marking validates the date column and makes DAX time intelligence use your table correctly.
+
+@@ role-playing
+why: Orders have an order date, a ship date and a due date; employees have hire and leave dates. Every analyst meets role-playing dimensions, and PL-300 tests both ways of handling them.
+goals: Recognise a role-playing dimension | Use one Date table with inactive relationships | Decide when to duplicate the dimension instead
+hint: Ask: does the user need to slice by both dates in the same visual? If yes, duplicate the table. If no, use inactive relationships and measures.
+mistake: Expecting an inactive relationship to work in a slicer :: Inactive relationships only work inside measures that use USERELATIONSHIP. A slicer on Date still filters through the active relationship (order date). If users must slice by ship date, add a separate Ship Date table.
+Q: Users need one slicer for Order Date and another for Ship Date on the same page. What is the simplest design?
+- One Date table with an inactive relationship
+* Two date tables: Order Date and Ship Date, each with its own active relationship
+- A many-to-many relationship
+- A calculated column on Sales
+E: Separate tables give each role its own slicer and fields. Inactive relationships only help inside measures.
+Q: What does USERELATIONSHIP do?
+* Activates an inactive relationship for the duration of one CALCULATE
+- Creates a new relationship permanently
+- Deletes the active relationship
+- Changes the cross-filter direction to Both
+E: It is a CALCULATE modifier: the inactive relationship is used only while that expression is evaluated.
+
+@@ many-to-many
+why: Budgets by region but sales by store, or customers with several accounts: different grains are everywhere. Handling them without double counting is what senior reviewers check in your model.
+goals: Recognise where many-to-many appears | Prefer a shared dimension at the coarser grain | Use a bridge table or TREATAS when needed
+hint: Find the column both tables share (Region, Month). Build or reuse a dimension at that grain and relate both facts to it.
+mistake: Totals that do not add up and nobody notices :: With many-to-many relationships, row values can be right while the total is not the sum of the rows. Always check totals against a simple count or sum in the source.
+faded: Targets are by Region and month, but the model has no relationship from Targets. Finish the measure that applies the Store and Date filters to Targets.
+```dax
+Target Amount =
+CALCULATE (
+    SUM ( Targets[TargetAmount] ),
+    ___ ( VALUES ( Store[Region] ), Targets[Region] ),
+    TREATAS ( VALUES ( 'Date'[Year Month Number] ), Targets[Year Month Number] )
+)
+```
+answer: `TREATAS` applies the visible values of one column as a filter on another column, like a relationship created only inside the measure.
+```dax
+Target Amount =
+CALCULATE (
+    SUM ( Targets[TargetAmount] ),
+    TREATAS ( VALUES ( Store[Region] ), Targets[Region] ),
+    TREATAS ( VALUES ( 'Date'[Year Month Number] ), Targets[Year Month Number] )
+)
+```
+Q: Sales are by store and day; targets are by region and month. What is the preferred design?
+* Relate both tables to shared dimensions at the coarser grain (Region and month)
+- Relate Sales directly to Targets
+- Merge Targets into Sales in Power Query
+- Use one big flat table
+E: A shared dimension at the common grain lets both facts be filtered by the same Region and month, with no double counting.
+Q: What does a bridge table do?
+- Stores measures
+* Resolves a many-to-many link (for example customers and accounts) with one row per valid pair
+- Speeds up refresh
+- Replaces the date table
+E: A bridge table has one row per pair, with one-to-many relationships to each side.
+
+@@ model-performance
+why: A slow report loses users. Reducing columns, cardinality and bad types is the cheapest performance win, and you will be asked "how would you make this model smaller?" in interviews.
+goals: Explain how Import models compress columns | Apply the size checklist (remove columns, reduce cardinality, fix types) | Measure the effect with VertiPaq Analyzer
+hint: Start with the biggest columns. Usually it is a datetime, a long text ID or a column nobody uses.
+mistake: Keeping datetime columns with seconds :: A column with date and time to the second can have millions of unique values and compresses badly. Split it into a Date column and, if needed, a Time column rounded to the minute or hour.
+Q: Which change usually reduces model size the most?
+- Renaming tables
+* Removing unused columns and reducing high-cardinality columns
+- Adding more measures
+- Using more visuals
+E: Import models compress each column by its unique values. Fewer columns and fewer unique values mean a smaller model.
+Q: Why are calculated columns on big fact tables often discouraged?
+* They are stored for every row and compress less well than columns created in Power Query or at the source
+- They cannot be used in visuals
+- They are slower to write
+- They are not supported in Import mode
+E: Calculated columns take memory for every row. When possible, create columns earlier in Power Query or in the source.

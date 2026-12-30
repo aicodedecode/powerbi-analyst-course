@@ -1,0 +1,17 @@
+AccountKey,AccountName,AccountClass,AccountGroup,PLSortOrder
+4000,Product Revenue,Revenue,Revenue,1
+4100,Service Revenue,Revenue,Revenue,1
+4900,Discounts & Returns,Revenue,Revenue,1
+5000,Materials,Cost of Goods Sold,COGS,2
+5100,Direct Labour,Cost of Goods Sold,COGS,2
+5200,Freight In,Cost of Goods Sold,COGS,2
+6000,Salaries & Wages,Operating Expenses,People,3
+6100,Benefits,Operating Expenses,People,3
+6200,Rent & Utilities,Operating Expenses,Facilities,3
+6300,Marketing,Operating Expenses,Sales & Marketing,3
+6400,Travel,Operating Expenses,Sales & Marketing,3
+6500,Software & Cloud,Operating Expenses,Technology,3
+6600,Professional Fees,Operating Expenses,Admin,3
+6700,Depreciation,Operating Expenses,Admin,3
+8000,Interest Expense,Other,Finance Costs,4
+8100,Income Tax,Other,Tax,5

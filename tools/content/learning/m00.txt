@@ -1,0 +1,91 @@
+# Learning layer for module 0. Format: see tools/build.py (parse_learning).
+
+@@ what-analysts-do
+why: In interviews you will be asked "walk me through how you would approach this request". Knowing the full workflow, not just the visuals, is what makes your answer sound like an analyst's.
+goals: Describe the seven steps of the analytics workflow in order | Tell apart a data analyst, a BI developer and a data engineer | Turn a vague request into clarifying questions
+hint: If the workflow feels abstract, map it to the "typical week" table: each day is one or two steps of the loop.
+mistake: Opening Power BI before you understand the question :: A manager asks for "a sales dashboard" and you build ten charts. None of them answers the real question ("why did South miss target?"). Spend the first ten minutes asking what decision the report supports, who uses it and how often. It saves days of rework.
+Q: What is the first step of the analytics workflow?
+- Clean the data in Power Query
+* Ask: clarify the business question and the decision it supports
+- Build the star schema
+- Choose the visuals
+E: Everything else depends on the question. If you skip **Ask**, you may build a correct report that answers the wrong question.
+Q: Which role focuses on building pipelines that move large volumes of data, often with Python, Spark and SQL?
+- Data analyst
+- Power BI developer
+* Data engineer
+- Business analyst
+E: Data engineers build and run the pipelines. Analysts and Power BI developers mostly consume the data those pipelines produce.
+
+@@ career-roadmap
+why: A clear route stops you jumping between random tutorials. Hiring managers want proof (projects, a portfolio, maybe PL-300), and the roadmap shows when to build each piece.
+goals: Name the five stages from foundations to job search | Pick milestones you can measure each week | Plan when to start your portfolio and job search
+hint: Write today's date next to the stage you are in now, and one milestone you can finish this week.
+mistake: Waiting until you "know everything" to apply :: Many learners keep studying for months after they are job-ready. Once you have two or three solid portfolio projects and can explain CALCULATE and your model, start applying. Interviews teach you what to study next.
+Q: Which stage gives employers proof that you can do the work?
+- Foundations
+- Core Power BI
+* Proof: portfolio projects and, if you want it, the PL-300 certification
+- Job search
+E: Projects you can show and explain are the strongest evidence for a fresher or career switcher. A certification helps, but it does not replace a portfolio.
+Q: What makes a good weekly milestone?
+* Something you can check as done or not done, like "finish module 3 and its quiz"
+- A feeling, like "understand DAX better"
+- A large goal, like "become a Power BI expert"
+- Watching as many videos as possible
+E: Milestones work when they are concrete and checkable. "Finish module 3 and pass its quiz" tells you clearly whether you made progress.
+
+@@ how-to-use
+why: Five minutes here saves hours later. You will know how progress, quick checks, reviews and the certificate work, so you can study in short sessions without losing track.
+goals: Use lessons, quick checks, quizzes and projects in the right order | Know where your progress is saved and how to keep it | Use the "Review today" panel to remember what you learned
+hint: Bookmark the home page. It shows your progress, what to resume and which questions are due for review today.
+mistake: Reading without doing :: Reading a lesson feels like learning, but most of it is forgotten within days. Keep Power BI Desktop open, repeat each step, answer the quick checks without scrolling up, and come back for the review questions. Effortful recall is what makes it stick.
+Q: Where is your progress saved?
+- On a course server, linked to your email
+* In this browser's local storage, on this device
+- In your Power BI account
+- In a cookie that expires every day
+E: Nothing is sent to a server. Use the same browser and device, and do not clear site data, or your progress is lost.
+Q: Why do quick-check questions come back after 1, 3, 7 and 14 days?
+- To make the course longer
+* Recalling something just as you start to forget it makes the memory last much longer
+- Because the answers change over time
+- To check that you are still logged in
+E: This is called spaced retrieval practice. Each successful recall, spread out over days, makes the next one easier and the memory more durable.
+
+@@ setup
+why: You cannot learn Power BI by reading. Setting up a working environment today means every later lesson is hands-on from the first minute.
+goals: Install Power BI Desktop the recommended way | Choose a realistic option if you use a Mac | Explain the Free, Pro, PPU and Fabric capacity licences in one sentence each
+hint: If the installer fails, try the Microsoft Store version; it avoids most permission problems on personal laptops.
+mistake: Signing up for the Service with a Gmail address :: The Power BI Service needs a work or school account. A personal address is refused. You do not need the Service for most of this course, so install Desktop now and use an employer or university account later for module 8.
+Q: Why is the Microsoft Store version of Power BI Desktop recommended?
+- It has more features than the download version
+* It updates automatically every month, so you stay current with tutorials and the exam
+- It works on macOS
+- It does not need Windows
+E: Both versions have the same features, but the Store version updates itself. Power BI Desktop gets a new release almost every month.
+Q: A colleague with a free licence wants to view a report you shared from a Pro workspace (not in a capacity). What is true?
+- Free licences can view any shared report
+* They need a Pro (or PPU) licence, unless the content is in an F64 or larger capacity
+- They only need Power BI Desktop
+- They need a Fabric trial to view anything
+E: Sharing outside a capacity needs Pro for both the author and the viewer. Content in an F64 or larger capacity can be viewed by free users.
+
+@@ sample-datasets
+why: Real analyst work starts with getting files organised. Using one data folder from day one is a habit that makes your reports portable and easy to hand over.
+goals: Download the course CSVs into one working folder | Know which dataset each project uses | Explain why synthetic data with fixed seeds gives reproducible numbers
+hint: Keep all files in one folder such as C:\PowerBI-Course\data. A later lesson turns that path into a parameter.
+mistake: Saving files in Downloads and moving them later :: If you load files from Downloads and then move them, every query breaks with "file not found". Create the working folder first, save the CSVs there, then connect.
+Q: Why does the course use data generated with fixed random seeds?
+- To make the files smaller
+* So your numbers match the numbers in each guide, every time
+- Because real data is illegal to use
+- So the data changes every day
+E: A fixed seed makes the generator produce exactly the same data each run, so the results in the guides are reproducible.
+Q: What date format do the course CSVs use?
+* ISO format, for example 2025-03-31
+- 31/03/2025
+- March 31, 2025
+- Excel serial numbers
+E: ISO dates (year-month-day) are unambiguous, and Power BI reads them correctly whatever your regional settings are.

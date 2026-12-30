@@ -1,0 +1,81 @@
+# NAME | Category | Syntax | Description
+Csv.Document | Sources | Csv.Document(File.Contents(DataFolder & "sales.csv"), [Delimiter = ",", Encoding = 65001]) | Reads a CSV file into a table.
+Excel.Workbook | Sources | Excel.Workbook(File.Contents(Path), true) | Lists sheets, tables and named ranges in a workbook.
+Folder.Files | Sources | Folder.Files("C:\Data\Monthly") | Lists files in a folder, with their binary content.
+SharePoint.Files | Sources | SharePoint.Files("https://contoso.sharepoint.com/sites/Finance", [ApiVersion = 15]) | Lists files in a SharePoint site.
+Sql.Database | Sources | Sql.Database("server", "database") | Connects to a SQL Server or Azure SQL database.
+Web.Contents | Sources | Web.Contents("https://api.example.com/data", [Query = [page = "1"]]) | Downloads content from a URL.
+Json.Document | Sources | Json.Document(Web.Contents(Url)) | Parses JSON into records and lists.
+Value.NativeQuery | Sources | Value.NativeQuery(Db, "SELECT * FROM dbo.Sales", null, [EnableFolding = true]) | Runs a native query, optionally allowing later steps to fold.
+Table.PromoteHeaders | Table | Table.PromoteHeaders(Source, [PromoteAllScalars = true]) | Uses the first row as column names.
+Table.TransformColumnTypes | Table | Table.TransformColumnTypes(T, {{"OrderDate", type date}, {"Qty", Int64.Type}}) | Sets column types.
+Table.SelectRows | Table | Table.SelectRows(T, each [Channel] = "Online") | Filters rows.
+Table.SelectColumns | Table | Table.SelectColumns(T, {"OrderID", "OrderDate"}) | Keeps only the listed columns.
+Table.RemoveColumns | Table | Table.RemoveColumns(T, {"Comment"}) | Removes columns.
+Table.RenameColumns | Table | Table.RenameColumns(T, {{"Amt", "SalesAmount"}}) | Renames columns.
+Table.ReorderColumns | Table | Table.ReorderColumns(T, {"OrderID", "OrderDate", "SalesAmount"}) | Changes column order.
+Table.AddColumn | Table | Table.AddColumn(T, "Margin", each [Sales] - [Cost], Currency.Type) | Adds a calculated column with a type.
+Table.AddIndexColumn | Table | Table.AddIndexColumn(T, "Index", 1, 1, Int64.Type) | Adds a sequential number column.
+Table.TransformColumns | Table | Table.TransformColumns(T, {{"City", Text.Proper, type text}}) | Applies a function to existing columns.
+Table.ReplaceValue | Table | Table.ReplaceValue(T, "Bangalore", "Bengaluru", Replacer.ReplaceText, {"City"}) | Replaces values in columns.
+Table.FillDown | Table | Table.FillDown(T, {"Category"}) | Copies values down into nulls.
+Table.Distinct | Table | Table.Distinct(T, {"CustomerID"}) | Removes duplicate rows, optionally by key columns.
+Table.Sort | Table | Table.Sort(T, {{"OrderDate", Order.Descending}}) | Sorts rows.
+Table.Group | Table | Table.Group(T, {"SKU"}, {{"Units", each List.Sum([Qty]), Int64.Type}}) | Groups rows and aggregates.
+Table.UnpivotOtherColumns | Table | Table.UnpivotOtherColumns(T, {"Cost centre"}, "Month", "Budget") | Unpivots every column except the listed ones.
+Table.Unpivot | Table | Table.Unpivot(T, {"Jan", "Feb"}, "Month", "Value") | Unpivots only the listed columns.
+Table.Pivot | Table | Table.Pivot(T, List.Distinct(T[Metric]), "Metric", "Value", List.Sum) | Turns values of a column into new columns.
+Table.Transpose | Table | Table.Transpose(T) | Swaps rows and columns.
+Table.NestedJoin | Table | Table.NestedJoin(Sales, {"ProductKey"}, Product, {"ProductKey"}, "P", JoinKind.LeftOuter) | Merges two tables into a nested column.
+Table.ExpandTableColumn | Table | Table.ExpandTableColumn(T, "P", {"Category"}) | Expands columns from a nested table column.
+Table.ExpandRecordColumn | Table | Table.ExpandRecordColumn(T, "Customer", {"Name", "City"}) | Expands fields from a record column (JSON).
+Table.Combine | Table | Table.Combine({Sales2024, Sales2025}) | Appends tables.
+Table.SplitColumn | Table | Table.SplitColumn(T, "CityRegion", Splitter.SplitTextByDelimiter("-"), {"City", "Region"}) | Splits a column into several.
+Table.RowCount | Table | Table.RowCount(T) | Number of rows.
+Table.FromList | Table | Table.FromList(Dates, Splitter.SplitByNothing(), {"Date"}) | Converts a list into a one-column table.
+Table.Buffer | Table | Table.Buffer(T) | Loads a table into memory once; stabilises sort order but breaks folding.
+Table.ReplaceErrorValues | Table | Table.ReplaceErrorValues(T, {{"Amount", null}}) | Replaces cell errors in columns.
+Table.HasColumns | Table | Table.HasColumns(T, "OrderID") | TRUE if the table has the column(s).
+List.Sum | List | List.Sum({1, 2, 3}) | Sum of a list; with T[Col] sums a column.
+List.Max | List | List.Max(T[OrderDate]) | Maximum of a list.
+List.Min | List | List.Min(T[OrderDate]) | Minimum of a list.
+List.Average | List | List.Average(T[Score]) | Average of a list.
+List.Count | List | List.Count(T[OrderID]) | Number of items.
+List.Distinct | List | List.Distinct(T[Category]) | Removes duplicates.
+List.Contains | List | List.Contains({"North", "South"}, [Region]) | TRUE if a value is in a list; an IN filter.
+List.Dates | List | List.Dates(#date(2025, 1, 1), 365, #duration(1, 0, 0, 0)) | Generates a list of dates.
+List.Numbers | List | List.Numbers(1, 12) | Generates a list of numbers.
+List.Generate | List | List.Generate(() => 1, each _ <= 10, each _ + 1) | Builds a list with a loop, for example to page through an API.
+Text.Trim | Text | Text.Trim([Name]) | Removes leading and trailing spaces.
+Text.Clean | Text | Text.Clean([Name]) | Removes non-printable characters.
+Text.Proper | Text | Text.Proper([City]) | Capitalises each word.
+Text.Upper | Text | Text.Upper([Code]) | Converts to upper case.
+Text.Contains | Text | Text.Contains([Name], "Pro", Comparer.OrdinalIgnoreCase) | TRUE if text contains a value, optionally ignoring case.
+Text.StartsWith | Text | Text.StartsWith([OrderID], "SO") | TRUE if text starts with a value.
+Text.BeforeDelimiter | Text | Text.BeforeDelimiter([Email], "@") | Text before a delimiter.
+Text.AfterDelimiter | Text | Text.AfterDelimiter([Email], "@") | Text after a delimiter.
+Text.Replace | Text | Text.Replace([Phone], "-", "") | Replaces all occurrences.
+Text.PadStart | Text | Text.PadStart(Text.From([Id]), 6, "0") | Pads text on the left, for example to restore leading zeros.
+Text.From | Text | Text.From([Year]) | Converts a value to text.
+Text.Combine | Text | Text.Combine({[First], [Last]}, " ") | Joins a list of texts with a separator.
+Date.Year | Date | Date.Year([OrderDate]) | Year of a date.
+Date.Month | Date | Date.Month([OrderDate]) | Month number.
+Date.StartOfMonth | Date | Date.StartOfMonth([OrderDate]) | First day of the month.
+Date.EndOfMonth | Date | Date.EndOfMonth([OrderDate]) | Last day of the month.
+Date.AddDays | Date | Date.AddDays([OrderDate], 30) | Adds days to a date.
+Date.DayOfWeek | Date | Date.DayOfWeek([Date], Day.Monday) | Day of week, 0-based from the given first day.
+Date.ToText | Date | Date.ToText([Date], [Format = "MMM yyyy", Culture = "en-US"]) | Formats a date as text.
+DateTime.Date | Date | DateTime.Date([CallStart]) | Date part of a datetime.
+Duration.Days | Date | Duration.Days([ShipDate] - [OrderDate]) | Days in a duration.
+Number.Round | Number | Number.Round([Amount], 2) | Rounds a number.
+Number.From | Number | Number.From("42") | Converts to a number.
+Number.Mod | Number | Number.Mod([Index], 2) | Remainder after division.
+try … otherwise | Error handling | try Number.From([Amount]) otherwise null | Returns a fallback value when an expression errors.
+try (record) | Error handling | let r = try Number.From([Amount]) in if r[HasError] then r[Error][Message] else r[Value] | Inspects an error: HasError, Value, Error.
+error | Error handling | error Error.Record("Missing column", "OrderID not found") | Raises a custom error.
+each | Syntax | Table.SelectRows(T, each [Qty] > 2) | Shorthand for a function of one argument (_).
+let … in | Syntax | let Source = …, Result = … in Result | Defines named steps and the value to return.
+Custom function | Syntax | (price as number, disc as number) as number => price * (1 - disc) | A function value that can be invoked on columns.
+if … then … else | Syntax | if [Qty] > 10 then "Bulk" else "Standard" | Conditional expression.
+#date / #datetime / #duration | Syntax | #date(2025, 3, 31) | Literals for dates, date-times and durations.
+#table | Syntax | #table({"Region"}, {{"North"}, {"South"}}) | Inline table literal.

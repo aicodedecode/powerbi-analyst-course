@@ -1,0 +1,7 @@
+CostCenterKey,CostCenterName,Division
+CC10,Head Office,Corporate
+CC20,North America,Commercial
+CC30,Europe,Commercial
+CC40,Asia Pacific,Commercial
+CC50,Manufacturing,Operations
+CC60,R&D,Operations

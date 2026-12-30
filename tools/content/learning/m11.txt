@@ -1,0 +1,143 @@
+@@ resume
+why: Recruiters spend seconds on each resume. A one-page resume with numbers and the right keywords is what gets you from "applied" to "interview".
+goals: Write bullets with the action, tool and result formula | Choose the right template for a fresher or an experienced analyst | Avoid the mistakes that get resumes rejected
+hint: For each project, finish this sentence: "Built ___ using ___, which helped ___ by ___". Then cut it to one line.
+mistake: Listing tools without results :: "Skills: Power BI, DAX, SQL" says little. "Built a sales dashboard in Power BI (DAX, star schema) that cut monthly reporting from 2 days to 2 hours" shows what you can do. Use honest numbers; estimates are fine if you can explain them.
+Q: Which resume bullet is strongest?
+- Responsible for dashboards
+- Worked on Power BI and Excel
+* Built a Power BI sales dashboard with a star schema and 25 DAX measures, used weekly by 12 regional managers
+- Hard-working team player with passion for data
+E: It names the action, the tools and a concrete result or scale.
+Q: How long should a fresher's resume usually be?
+* One page
+- Three pages
+- As long as possible
+- Half a page
+E: One focused page is easier to scan. Put your best projects and skills at the top.
+
+@@ linkedin
+why: Recruiters search LinkedIn for "Power BI" every day. A clear headline and a featured project make you findable and give them a reason to message you.
+goals: Write a headline with role and keywords | Write an About section that tells your story briefly | Feature your best project and keep your settings open to recruiters
+hint: Your headline is searched. Include the job title you want and two or three skills, for example "Data Analyst | Power BI, DAX, SQL".
+mistake: A headline like "Seeking opportunities" :: It contains no keywords recruiters search for. Use the role and skills instead, and say you are open to work in the settings.
+Q: What should a LinkedIn headline for a job-seeking analyst include?
+* The target role and key skills, such as "Data Analyst | Power BI, DAX, SQL"
+- Only "Student"
+- A motivational quote
+- Your phone number
+E: Headlines are searchable and appear everywhere your name does. Keywords help recruiters find you.
+Q: What is the best use of the Featured section?
+- Certificates of attendance only
+* A link to your best portfolio project with a screenshot
+- Your full resume text
+- Photos from events
+E: Featured is prime space. Show the work that best proves your skills.
+
+@@ github-portfolio
+why: A portfolio is the proof behind your resume. A tidy repository with a strong README lets a hiring manager judge your skills in two minutes, before any interview.
+goals: Structure a project repository | Write a README with problem, insights, data, model and measures | Add screenshots and a live demo where possible
+hint: Write the README for a busy manager: the business problem and three key insights first, technical details after.
+mistake: Uploading only a .pbix file :: Nobody can review a binary file without downloading and opening it. Add a README, screenshots and, if possible, the PBIP project folder so the model and measures are readable on GitHub.
+Q: What should come first in a portfolio README?
+* The business problem and the key insights
+- The list of every DAX function used
+- Installation steps for Power BI
+- Your life story
+E: Reviewers want to know what problem you solved and what you found. Details follow for those who want them.
+Q: Why save portfolio projects as PBIP as well as PBIX?
+- PBIP files are smaller
+* Reviewers can read the model and measures as text directly on GitHub
+- PBIX cannot be uploaded
+- PBIP adds visuals automatically
+E: PBIP stores the model in TMDL text, so DAX and relationships are visible in the browser.
+
+@@ interview-questions
+why: Most Power BI interviews reuse the same core questions on DAX, modeling and the Service. Practising your answers out loud is the fastest way to sound confident.
+goals: Answer the most common technical questions clearly | Explain concepts with a short example | Practise answers aloud with the filter and categories
+hint: Pick five questions a day. Answer out loud in under two minutes, then open the model answer and compare.
+mistake: Memorising answers word for word :: Interviewers follow up with "why?" or "give me an example". Understand the idea and practise explaining it with an example from your own projects.
+Q: An interviewer asks "What is the difference between a calculated column and a measure?" What makes a strong answer?
+* A short definition of each, when to use each, and an example such as a price band column versus a Margin % measure
+- "Measures are better"
+- A list of every DAX function
+- "I always use calculated columns"
+E: Definitions plus a concrete example and a reason show real understanding.
+Q: What is the best way to practise interview questions?
+- Read the answers silently once
+* Answer out loud first, then compare with the model answer and repeat the weak ones a few days later
+- Copy the answers into your resume
+- Practise only the easy ones
+E: Saying answers out loud and revisiting weak ones over several days builds fluent recall.
+
+@@ case-study-interview
+why: Take-home and live case studies test how you think from question to recommendation. A clear approach matters more than fancy visuals, and it is often the last step before an offer.
+goals: Follow a repeatable approach: clarify, explore, model, analyse, present | State assumptions and data checks | Present findings as a short story with a recommendation
+hint: Spend the first 10% of the time clarifying the question and checking the data. Write your assumptions down; interviewers like seeing them.
+mistake: Showing every chart you made :: A case study presentation is not a tour of your work. Lead with the answer and two or three supporting findings, then show the method if asked.
+Q: What should you do first in a case-study interview?
+* Clarify the business question and check the data quality
+- Start building visuals immediately
+- Write as many DAX measures as possible
+- Choose a colour theme
+E: Clarifying and checking data prevents solving the wrong problem or reporting wrong numbers.
+Q: How should you open your presentation?
+- With your data cleaning steps
+* With the answer or recommendation, then the key evidence
+- With a list of tools used
+- With the hardest DAX you wrote
+E: Decision makers want the answer first. Method and details support it.
+
+@@ salary-guide
+why: Knowing realistic ranges helps you negotiate calmly and avoid accepting much less than the market pays. It also helps you judge which offers are worth your time.
+goals: Read salary ranges by experience and location | Know what moves your number up | Use basic negotiation steps politely
+hint: Before an interview, write down three numbers: your walk-away figure, your target and your stretch ask.
+mistake: Naming a number too early without research :: Giving a figure before you know the role's scope can anchor the offer low. Ask about the range for the role first, and answer with a researched range if pressed.
+Q: What usually increases an analyst's salary offer the most?
+* Proven skills shown in projects and experience, plus a role with more scope (such as BI developer)
+- Saying you need the money
+- Accepting the first offer quickly
+- Listing more software names
+E: Evidence of impact and the level of the role drive offers more than anything else.
+Q: A recruiter asks for your expected salary early. What is a good response?
+- Refuse to answer at all
+* Ask for the budgeted range for the role, and if needed give a researched range
+- Name the lowest number possible
+- Ask for double the market rate
+E: A researched range keeps the conversation open and grounded in market data.
+
+@@ where-to-apply
+why: Applying in the right places with a steady weekly routine gets more interviews than sending hundreds of random applications.
+goals: Search for the right job titles | Choose job boards, company sites and referrals | Run a weekly application routine you can sustain
+hint: Track applications in a simple sheet: company, role, date, status, next step. Review it every Friday.
+mistake: Only applying through job boards :: Referrals and direct messages to hiring managers often work better. Spend part of each week on networking: comment on posts, ask for referrals politely, share your projects.
+Q: Which job titles should a Power BI learner search for besides "Data Analyst"?
+* Power BI Developer, BI Analyst, MIS Analyst, Reporting Analyst
+- Only "Power BI Expert"
+- Data Scientist only
+- Software Engineer
+E: The same skills are hired under many titles. Read the job description, not just the title.
+Q: What makes a sustainable job search routine?
+- Applying to 200 jobs in one day, then stopping
+* A fixed number of quality applications and networking actions each week, tracked in a sheet
+- Waiting for recruiters to call
+- Only applying to companies you have heard of
+E: Steady, tracked effort beats bursts. You can also see what works and adjust.
+
+@@ first-90-days
+why: The first three months shape how your manager sees you. A simple learn, contribute, lead plan helps you earn trust quickly and avoid early mistakes.
+goals: Learn the business, data and people in days 1 to 30 | Deliver a small, reliable win in days 31 to 60 | Improve one process and share it in days 61 to 90
+hint: In week one, ask your manager "what does a great first 90 days look like for you?" and write the answer down.
+mistake: Rebuilding everything in your first month :: Replacing existing reports before you understand why they exist can upset people and break processes. Learn first, then improve one thing with agreement.
+Q: What should your main focus be in the first 30 days?
+* Learning the business, the data sources and who uses which reports
+- Rebuilding all existing dashboards
+- Changing the company's data platform
+- Asking for a promotion
+E: Understanding context first makes your later contributions useful and well received.
+Q: What is a good goal for days 31 to 60?
+- Avoid all work
+* Deliver a small, reliable improvement that someone uses
+- Rewrite every DAX measure
+- Present a five-year strategy
+E: A small win that people rely on builds trust faster than a big project that is not finished.

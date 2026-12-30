@@ -1,0 +1,41 @@
+SKU,ProductName,Category,PrimarySupplierID,UnitCost,ReorderPoint
+SKU001,Component 001,Raw Material,S003,23.72,500
+SKU002,Component 002,Spare Part,S013,178.45,50
+SKU003,Component 003,Spare Part,S007,143.7,200
+SKU004,Component 004,Raw Material,S015,67.11,50
+SKU005,Component 005,Finished Good,S007,73.65,200
+SKU006,Component 006,Packaging,S005,29.97,200
+SKU007,Component 007,Packaging,S007,94.99,200
+SKU008,Component 008,Spare Part,S010,115.86,50
+SKU009,Component 009,Finished Good,S006,148.66,50
+SKU010,Component 010,Finished Good,S009,178.82,500
+SKU011,Component 011,Spare Part,S006,176.55,100
+SKU012,Component 012,Raw Material,S009,117.51,50
+SKU013,Component 013,Spare Part,S012,95.57,50
+SKU014,Component 014,Raw Material,S013,61.67,50
+SKU015,Component 015,Packaging,S005,130.72,50
+SKU016,Component 016,Finished Good,S008,38.99,500
+SKU017,Component 017,Packaging,S003,9.78,200
+SKU018,Component 018,Finished Good,S001,60.89,500
+SKU019,Component 019,Raw Material,S009,16.46,50
+SKU020,Component 020,Finished Good,S015,91.76,500
+SKU021,Component 021,Finished Good,S002,35.78,50
+SKU022,Component 022,Raw Material,S011,25.34,500
+SKU023,Component 023,Spare Part,S009,28.2,100
+SKU024,Component 024,Packaging,S011,34.09,500
+SKU025,Component 025,Raw Material,S008,6.54,500
+SKU026,Component 026,Packaging,S013,170.89,500
+SKU027,Component 027,Spare Part,S005,65.58,50
+SKU028,Component 028,Packaging,S012,31.15,200
+SKU029,Component 029,Raw Material,S015,133.38,200
+SKU030,Component 030,Spare Part,S003,74.33,200
+SKU031,Component 031,Packaging,S007,178.12,100
+SKU032,Component 032,Raw Material,S001,148.85,100
+SKU033,Component 033,Raw Material,S011,82.19,100
+SKU034,Component 034,Raw Material,S004,59.2,200
+SKU035,Component 035,Packaging,S002,164.99,200
+SKU036,Component 036,Packaging,S005,155.67,50
+SKU037,Component 037,Packaging,S014,32.5,500
+SKU038,Component 038,Finished Good,S009,89.18,100
+SKU039,Component 039,Spare Part,S009,116.12,200
+SKU040,Component 040,Packaging,S011,13.01,500

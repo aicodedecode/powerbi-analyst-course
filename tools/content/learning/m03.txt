@@ -1,0 +1,206 @@
+@@ editor-basics
+why: Analysts often say 60 to 80 percent of their time goes into preparing data. Profiling a table in the first two minutes tells you whether you can trust it before anyone sees a chart.
+goals: Find your way around the Power Query editor | Use column quality, distribution and profile to spot problems | Rename, reorder and delete applied steps safely
+hint: Turn on View > Column quality and Column distribution, and set profiling to the entire data set (bottom left) so you see all rows, not just the first 1,000.
+mistake: Trusting the profile of the first 1,000 rows :: By default, profiling looks only at the first 1,000 rows. An error on row 50,000 stays hidden until refresh fails. Switch to "Column profiling based on entire data set" when you check a new source.
+Q: Column quality shows 2% Error for SalesAmount. What does this mean?
+- 2% of the file is missing
+* 2% of the values in that column could not be converted, for example text in a number column
+- 2% of rows are duplicates
+- The query will not refresh
+E: Errors usually come from a type conversion that failed. Find them with Keep errors, then fix the source value or the step.
+Q: You delete a step in the middle of the Applied Steps list. What can happen?
+- Nothing, steps are independent
+* Later steps that refer to a column that step created or renamed may fail
+- Power Query deletes all later steps automatically
+- The data source is changed
+E: Each step builds on the previous one. Removing a rename, for example, breaks any later step that uses the new name.
+
+@@ cleaning
+why: Dirty data is the norm: extra spaces, mixed capitals, nulls and duplicates. Clean data is what makes your numbers match the finance team's numbers, which is how you earn trust.
+goals: Set data types deliberately | Clean text with trim, clean and capitalisation | Handle nulls, duplicates and errors on purpose
+hint: Fix one problem per step and give each step a clear name. When something breaks, you can see exactly which step caused it.
+faded: Finish the step that trims spaces and capitalises each word in the City column.
+```m
+= Table.TransformColumns(Split, {
+    {"City", each Text.Proper(___(_)), type text}
+})
+```
+answer: `Text.Trim` removes spaces at the start and end; `Text.Proper` then capitalises each word, so " mumbai " becomes "Mumbai".
+```m
+= Table.TransformColumns(Split, {
+    {"City", each Text.Proper(Text.Trim(_)), type text}
+})
+```
+Q: "Mumbai", " mumbai" and "MUMBAI " appear as three different cities in a slicer. What fixes it?
+- Remove duplicates
+* Trim and then capitalise each word (or upper-case) the column
+- Change the type to Whole number
+- Sort the column
+E: The values differ only by spaces and case. Trim removes the spaces and a consistent case makes them identical.
+Q: When is "Remove duplicates" on a whole fact table usually a mistake?
+* When two real sales can have identical values in every column you kept, for example the same product, store, date and amount
+- Never, it is always safe
+- When the table has a date column
+- When the file is a CSV
+E: Removing duplicates on a fact table can delete real transactions. Remove duplicates on a key column (in a dimension) where each key should appear once.
+
+@@ shaping
+why: Files built for people to read (months across columns, report-style layouts) need reshaping before Power BI can use them. Unpivot is one of the most valued Power Query skills in interviews and on the PL-300.
+goals: Unpivot wide data with Unpivot other columns | Use Group By to change the grain | Promote headers and handle semi-structured data
+hint: Select the columns that should stay as they are (like Cost centre), then choose Unpivot other columns.
+mistake: Selecting the month columns and choosing Unpivot columns :: That step lists each month by name. When next year's file adds a new month, the new column is not unpivoted. Select the ID columns and use Unpivot other columns so new months are handled automatically.
+faded: Complete the step so every column except "Cost centre" is unpivoted into Month and Budget.
+```m
+= Table.___(Source, {"Cost centre"}, "Month", "Budget")
+```
+answer: `Table.UnpivotOtherColumns` keeps the listed columns and unpivots all the others, including month columns added in future files.
+```m
+= Table.UnpivotOtherColumns(Source, {"Cost centre"}, "Month", "Budget")
+```
+Q: A KPI file gets a new month column every month. Which step keeps the query working without edits?
+- Pivot column
+* Unpivot other columns, selecting only the fixed columns
+- Transpose
+- Unpivot only selected columns
+E: Unpivot other columns does not name the month columns, so new ones are included automatically.
+Q: What does Group By do?
+- Sorts the table
+* Summarises rows to a coarser grain, like a SQL GROUP BY
+- Joins two tables
+- Removes columns
+E: Group By returns one row per group (for example per product and year) with aggregations such as sum, count and max.
+
+@@ merge-append
+why: Real reports combine sources: twelve monthly files, or orders plus a customer list from another system. Picking append or merge correctly is the difference between a clean model and a duplicated one.
+goals: Append tables with the same columns | Merge tables with the right join kind | Decide between a merge and a model relationship
+hint: Append adds rows (more of the same). Merge adds columns (matching on a key). Say which one you need before you click.
+mistake: Merging dimension columns into the fact table "just in case" :: Merging Product and Store columns into Sales makes the fact table wide and slow, and repeats text on millions of rows. Keep dimensions as separate tables and relate them in the model.
+faded: Complete the merge that finds sales rows whose StoreKey has no match in the Store table.
+```m
+= Table.NestedJoin(Sales, {"StoreKey"}, Store, {"StoreKey"}, "StoreMatch", JoinKind.___)
+```
+answer: A left anti join keeps rows from the first table that have no match in the second. If the result is empty, every StoreKey exists in Store.
+```m
+= Table.NestedJoin(Sales, {"StoreKey"}, Store, {"StoreKey"}, "StoreMatch", JoinKind.LeftAnti)
+```
+Q: You receive one CSV per month with the same columns. How do you combine them into one table?
+* Append
+- Merge with an inner join
+- Merge with a full outer join
+- Pivot
+E: Append stacks rows of tables that share the same columns. For a folder of files, Combine files does this for you.
+Q: Which join keeps all rows from the first table and adds matches from the second where they exist?
+- Inner
+* Left outer
+- Right anti
+- Full outer
+E: Left outer keeps every row of the first (left) table. Rows with no match get nulls in the new columns.
+
+@@ custom-columns
+why: Bands, flags and derived values (discount band, ship days, margin) are asked for in almost every report. Building them in Power Query keeps the model simple and fast.
+goals: Use Column from examples and Conditional column | Write a custom column in M with if, then, else | Decide whether a column belongs in Power Query or DAX
+hint: Use Column from examples first. It writes the M for you, and you can read and adjust it in the formula bar.
+mistake: Writing `else if` without a final `else` :: In M every if needs an else. A missing final else is a syntax error. Always end the chain with a default value such as else "Other".
+faded: Finish the custom column that returns the number of days between order and ship date.
+```m
+= Table.AddColumn(Typed, "Ship Days",
+    each Duration.___([ShipDate] - [OrderDate]), Int64.Type)
+```
+answer: Subtracting two dates gives a duration. `Duration.Days` turns it into a whole number of days.
+```m
+= Table.AddColumn(Typed, "Ship Days",
+    each Duration.Days([ShipDate] - [OrderDate]), Int64.Type)
+```
+Q: You need a "Discount band" column that never changes after refresh and is used in slicers. Where should you build it?
+* In Power Query (or the source), as a column
+- As a DAX measure
+- In each visual's format pane
+- In a tooltip
+E: A fixed attribute used for slicing belongs in a column. Power Query columns compress well and keep the model clean. Measures are for values that respond to filters.
+Q: In a custom column, what does `[SalesAmount]` refer to?
+- The whole SalesAmount column
+* The SalesAmount value of the current row
+- A parameter named SalesAmount
+- The sum of SalesAmount
+E: A custom column runs once per row, and `[SalesAmount]` reads that row's value.
+
+@@ parameters-functions
+why: Teams move reports between development and production, and files move folders. Parameters and functions make your queries reusable instead of fragile, which managers notice.
+goals: Create a parameter and use it in a source path | Write and call a simple custom function | Combine all files in a folder
+hint: Start by replacing one hard-coded value (the folder path) with a parameter, then test by changing the parameter value.
+mistake: Hard-coding C:\Users\yourname\ paths :: The report works on your laptop and fails on everyone else's, and in the Service. Put the folder path in a parameter and change it in one place.
+faded: Finish the custom function so it returns the net price after a discount, rounded to 2 decimals.
+```m
+(price as number, discount as number) as number =>
+    let
+        Net = price * (1 - ___)
+    in
+        Number.Round(Net, ___)
+```
+answer: The net price is price times one minus the discount; `Number.Round(Net, 2)` keeps two decimals.
+```m
+(price as number, discount as number) as number =>
+    let
+        Net = price * (1 - discount)
+    in
+        Number.Round(Net, 2)
+```
+Q: Why put the data folder path in a parameter?
+- Parameters make refresh faster
+* You change the path in one place when files move, and you can change it in the Service
+- Power BI cannot read paths without a parameter
+- Parameters encrypt the path
+E: Without a parameter every query has its own copy of the path. With one, you update a single value.
+Q: Combine files from a folder works best when the files...
+* Have the same structure (same columns in the same layout)
+- Have different columns
+- Are different file types mixed together
+- Are larger than 1 GB
+E: Combine files applies the same transformation to each file, so each file must have the same shape.
+
+@@ query-folding
+why: Folding decides whether the database or your laptop does the heavy work. On large sources it is the difference between a 30-second refresh and a 30-minute one, and it is a favourite interview question.
+goals: Explain query folding in one sentence | Check whether a step folds with View Native Query | Keep folding steps early and disable load for helper queries
+hint: Right-click the last step. If View Native Query is available, that step folds. If it is greyed out, folding stopped at or before that step.
+mistake: Adding an index column or a custom M function early :: Some steps cannot be translated to SQL, and every step after them stops folding too. Put filters, column removal and type changes first, and non-folding steps as late as possible.
+Q: What is query folding?
+- Compressing the data after loading
+* Power Query translating your steps into the source's own query language, so the source does the work
+- Merging two queries into one
+- Hiding queries from the model
+E: When steps fold, for example to SQL, the database filters and aggregates before sending data, which is much faster.
+Q: A helper query is only used to build another query. What should you do with it?
+- Delete it
+* Turn off Enable load, so it is not loaded into the model
+- Mark it as a date table
+- Hide it in Report view
+E: Disabling load keeps the query available to others but stops it adding an unnecessary table to the model.
+
+@@ m-language
+why: The menus cover most tasks, but reading M lets you fix broken steps, review a colleague's query and handle errors properly. It is what separates "uses Power Query" from "knows Power Query".
+goals: Read a let ... in expression step by step | Use each and _ correctly | Catch bad values with try ... otherwise
+hint: Open Home > Advanced Editor and read the query top to bottom: each line is one step, and each step uses the name of the step before it.
+mistake: Pointing a new step at the wrong previous step :: When you type a step in the Advanced Editor, it must use the name of the step just before it, and the expression after `in` must return the new last step. If a new step "does nothing", check that the next step and the `in` line refer to it.
+faded: Finish the column so text that cannot become a number turns into null instead of an error.
+```m
+= Table.AddColumn(Raw, "Amount Clean",
+    each ___ Number.From([Amount]) ___ null, type nullable number)
+```
+answer: `try` attempts the conversion and `otherwise` gives the value to use when it fails.
+```m
+= Table.AddColumn(Raw, "Amount Clean",
+    each try Number.From([Amount]) otherwise null, type nullable number)
+```
+Q: In `Table.SelectRows(Sales, each [Quantity] > 2)`, what does `each` mean?
+- Loop over every column
+* A shorthand for a function with one argument, the current row
+- Select each table in the model
+- Repeat the step for each file
+E: `each [Quantity] > 2` is the same as `(row) => row[Quantity] > 2`.
+Q: In a let expression, what does the part after `in` decide?
+- The data source
+* Which step's value the query returns
+- The name of the query
+- The refresh schedule
+E: The query returns whatever follows `in`, usually the last step. Returning an earlier step is a common reason a new step seems to "do nothing".

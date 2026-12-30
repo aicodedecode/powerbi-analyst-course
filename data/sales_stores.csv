@@ -1,0 +1,18 @@
+StoreKey,StoreName,City,State,Region,OpenDate
+1,Delhi Central,Delhi,Delhi,North,2022-01-01
+2,Jaipur Central,Jaipur,Rajasthan,North,2020-05-04
+3,Lucknow Central,Lucknow,Uttar Pradesh,North,2018-08-11
+4,Chandigarh Central,Chandigarh,Chandigarh,North,2019-06-28
+5,Bengaluru Central,Bengaluru,Karnataka,South,2018-01-14
+6,Chennai Central,Chennai,Tamil Nadu,South,2019-05-04
+7,Hyderabad Central,Hyderabad,Telangana,South,2020-01-02
+8,Kochi Central,Kochi,Kerala,South,2019-03-20
+9,Kolkata Central,Kolkata,West Bengal,East,2021-08-12
+10,Bhubaneswar Central,Bhubaneswar,Odisha,East,2022-06-19
+11,Patna Central,Patna,Bihar,East,2020-12-24
+12,Guwahati Central,Guwahati,Assam,East,2018-07-16
+13,Mumbai Central,Mumbai,Maharashtra,West,2019-04-21
+14,Pune Central,Pune,Maharashtra,West,2022-02-11
+15,Ahmedabad Central,Ahmedabad,Gujarat,West,2019-01-29
+16,Indore Central,Indore,Madhya Pradesh,West,2021-08-26
+17,Online Store,Online,Online,Online,2019-04-01

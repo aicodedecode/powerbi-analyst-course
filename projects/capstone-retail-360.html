@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capstone: Retail 360 Executive Analytics | Power BI Analyst Course</title>
+<meta name="description" content="Bring everything together: an enterprise-style semantic model with sales, returns, targets and marketing spend, secured, version-controlled and deployed, with an executive story.">
+<link rel="canonical" href="https://aicodedecode.github.io/powerbi-analyst-course/projects/capstone-retail-360.html">
+<meta name="theme-color" content="#1f2430">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Power BI Analyst Course">
+<meta property="og:title" content="Capstone: Retail 360 Executive Analytics | Power BI Analyst Course">
+<meta property="og:description" content="Bring everything together: an enterprise-style semantic model with sales, returns, targets and marketing spend, secured, version-controlled and deployed, with an executive story.">
+<meta property="og:url" content="https://aicodedecode.github.io/powerbi-analyst-course/projects/capstone-retail-360.html">
+<meta property="og:image" content="https://aicodedecode.github.io/powerbi-analyst-course/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem("pbi-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}d.setAttribute("data-theme",t);}catch(e){d.setAttribute("data-theme","light");}var r=false;try{var p=JSON.parse(localStorage.getItem("pbi-course-v1")||"{}"),l=JSON.parse(localStorage.getItem("pbi-learn-v1")||"{}");r=!!((p.done&&Object.keys(p.done).length)||(p.quiz&&Object.keys(p.quiz).length)||l.plan||(l.review&&Object.keys(l.review).length));}catch(e){}d.setAttribute("data-learner",r?"returning":"new");})();</script>
+</head>
+<body data-track data-path="projects/capstone-retail-360.html" data-title="Capstone: Retail 360 Executive Analytics">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="../"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="17" width="6" height="12" rx="1.2" fill="#f2f3f6"/><rect x="12" y="10" width="6" height="19" rx="1.2" fill="#f2f3f6"/><rect x="21" y="3" width="6" height="26" rx="1.2" fill="#f2c811"/></svg><span class="brand-name">Power BI Analyst<span>Beginner to job-ready</span></span></a>
+<nav class="main-nav" aria-label="Main"><ul><li><a href="../course/">Course</a></li><li><a href="../projects/" aria-current="true">Projects</a></li><li><a href="../exam/">Mock exam</a></li><li><a href="../course/11-job-readiness/">Career</a></li><li><a href="../reference/">Reference</a></li></ul></nav>
+<div class="header-tools">
+<form class="search-form" role="search" aria-label="Site search" action="../search.html" method="get">
+<label class="sr-only" for="site-search">Search the course</label>
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="site-search" type="search" name="q" placeholder="Search…" autocomplete="off" spellcheck="false">
+</form>
+<button type="button" class="icon-btn theme-toggle" aria-label="Dark theme" aria-pressed="false"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+<button type="button" class="icon-btn nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</div>
+</header>
+<nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>
+<form class="mobile-search" role="search" aria-label="Mobile site search" action="../search.html" method="get">
+<label class="sr-only" for="mobile-search-input">Search the course</label>
+<input id="mobile-search-input" type="search" name="q" placeholder="Search lessons…" autocomplete="off" spellcheck="false">
+<button class="btn btn-primary" type="submit">Search</button>
+</form>
+<ul><li><a href="../course/">Course</a></li><li><a href="../projects/">Projects</a></li><li><a href="../exam/">Mock exam</a></li><li><a href="../course/11-job-readiness/">Career</a></li><li><a href="../reference/">Reference</a></li><li><a href="../certificate/">Certificate</a></li><li><a href="../reference/study-plan.html">12-week study plan</a></li></ul>
+</nav>
+<main id="main" tabindex="-1" class="page-narrow" style="max-width:1040px">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../projects/">Projects</a></li><li><span aria-current="page">Capstone: Retail 360 Executive Analytics</span></li></ol></nav>
+<div class="lesson-head" style="max-width:none">
+<span class="level level-capstone">Capstone</span>
+<h1 style="margin-top:10px">Capstone: Retail 360 Executive Analytics</h1>
+<p class="lede">Bring everything together: an enterprise-style semantic model with sales, returns, targets and marketing spend, secured, version-controlled and deployed, with an executive story.</p>
+<div class="lesson-meta"><span>About 20–25 hours</span><span>Skills: Multi-fact modeling, calculation groups, field parameters, RLS, PBIP and Git, deployment pipeline, Copilot-ready model</span></div>
+</div>
+<article class="prose" style="max-width:none">
+<h2 id="the-brief">The brief</h2>
+<p>You are the new BI developer at <em>Bharat Retail</em> (the company from the first project). The leadership team wants a single <strong>Retail 360</strong> report that answers:</p>
+<ol>
+<li><strong>Net performance:</strong> what are net sales after returns, and how do they compare with last year and with target?</li>
+<li><strong>Returns:</strong> what is returned, through which channel, and why? What does it cost us?</li>
+<li><strong>Marketing efficiency:</strong> what return do we get on marketing spend by region and channel?</li>
+<li><strong>Accountability:</strong> each regional manager sees only their region; executives see everything.</li>
+</ol>
+<p>It must be built like a professional team would build it: a clean, documented semantic model, version control, a test stage and a production app. <strong>Prerequisites:</strong> the whole course. Treat this as your flagship portfolio piece.</p>
+<h2 id="the-data">The data</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Dataset files"><table><thead><tr><th scope="col">File (CSV, UTF-8)</th><th scope="col" class="num">Rows</th><th scope="col" class="num">Size</th><th scope="col">Columns</th></tr></thead><tbody><tr><td><a href="../data/sales_orders.csv" download>sales_orders.csv</a></td><td class="num">6,001</td><td class="num">425 KB</td><td>OrderID, OrderLine, OrderDate, ShipDate, CustomerKey, ProductKey, StoreKey, Channel, Quantity, UnitPrice, DiscountPct, SalesAmount, TotalCost</td></tr><tr><td><a href="../data/sales_products.csv" download>sales_products.csv</a></td><td class="num">65</td><td class="num">3 KB</td><td>ProductKey, ProductName, Category, Subcategory, UnitCost, UnitPrice</td></tr><tr><td><a href="../data/sales_customers.csv" download>sales_customers.csv</a></td><td class="num">900</td><td class="num">45 KB</td><td>CustomerKey, CustomerName, Segment, City, State, Region</td></tr><tr><td><a href="../data/sales_stores.csv" download>sales_stores.csv</a></td><td class="num">17</td><td class="num">1 KB</td><td>StoreKey, StoreName, City, State, Region, OpenDate</td></tr><tr><td><a href="../data/sales_targets.csv" download>sales_targets.csv</a></td><td class="num">180</td><td class="num">5 KB</td><td>MonthStart, Region, TargetAmount</td></tr><tr><td><a href="../data/cap_returns.csv" download>cap_returns.csv</a></td><td class="num">368</td><td class="num">19 KB</td><td>ReturnID, OrderID, OrderLine, ReturnDate, ReturnReason, ReturnQty, RefundAmount</td></tr><tr><td><a href="../data/cap_marketing_spend.csv" download>cap_marketing_spend.csv</a></td><td class="num">684</td><td class="num">25 KB</td><td>MonthStart, Region, Channel, Spend</td></tr></tbody></table></div>
+<h3 id="new-tables">New tables</h3>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Table 1 (scrolls sideways on small screens)"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Grain</th>
+<th>Columns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cap_returns</td>
+<td>One row per return</td>
+<td>ReturnID, OrderID, OrderLine, ReturnDate, ReturnReason, ReturnQty, RefundAmount</td>
+</tr>
+<tr>
+<td>cap_marketing_spend</td>
+<td>Month × region × channel</td>
+<td>MonthStart, Region, Channel (Search Ads, Social Ads, Print &amp; Outdoor, Email &amp; CRM), Spend (₹)</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>cap_returns</code> links to an order line through <code>OrderID</code> + <code>OrderLine</code>. Online has no Print &amp; Outdoor spend.</p>
+<h2 id="milestone-1-requirements-and-kpi-definitions-2-hours">Milestone 1: Requirements and KPI definitions (2 hours)</h2>
+<p>Write a one-page requirements document before you build (it goes in your repository as <code>docs/requirements.md</code>):</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Table 2 (scrolls sideways on small screens)"><table>
+<thead>
+<tr>
+<th>KPI</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gross Sales</td>
+<td>Sum of SalesAmount by order date</td>
+</tr>
+<tr>
+<td>Refunds</td>
+<td>Sum of RefundAmount by return date</td>
+</tr>
+<tr>
+<td>Net Sales</td>
+<td>Gross Sales − Refunds</td>
+</tr>
+<tr>
+<td>Return Rate (value)</td>
+<td>Refunds ÷ Gross Sales</td>
+</tr>
+<tr>
+<td>Marketing Spend</td>
+<td>Sum of Spend</td>
+</tr>
+<tr>
+<td>Marketing ROI (sales ÷ spend)</td>
+<td>Gross Sales ÷ Marketing Spend, by region and month</td>
+</tr>
+<tr>
+<td>% of Target</td>
+<td>Gross Sales ÷ Target</td>
+</tr>
+</tbody>
+</table></div>
+<p>Agree which date drives each measure (order date for sales, return date for refunds). This is the kind of decision interviewers love to discuss.</p>
+<h2 id="milestone-2-power-query-and-the-model-5-hours">Milestone 2: Power Query and the model (5 hours)</h2>
+<ol>
+<li>Reuse the parameterised queries from the <a href="../projects/sales-performance.html">Sales Performance project</a>.</li>
+<li>Load <code>Returns</code> and <code>Marketing</code>. In <code>Returns</code>, bring in the <code>ProductKey</code>, <code>StoreKey</code> and <code>Channel</code> of the original order line with a <strong>merge</strong> on OrderID and OrderLine, so returns can be analysed by product, store and channel directly. (Alternatively, add a composite <code>OrderLineKey</code> to both tables.)</li>
+<li>Model: four fact tables (<code>Sales</code>, <code>Returns</code>, <code>Targets</code>, <code>Marketing</code>) sharing conformed dimensions:</li>
+</ol>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Table 3 (scrolls sideways on small screens)"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Sales</th>
+<th>Returns</th>
+<th>Targets</th>
+<th>Marketing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Date</td>
+<td>OrderDate</td>
+<td>ReturnDate</td>
+<td>MonthStart</td>
+<td>MonthStart</td>
+</tr>
+<tr>
+<td>Product</td>
+<td>✓</td>
+<td>✓ (merged key)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Store</td>
+<td>✓</td>
+<td>✓ (merged key)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Region</td>
+<td>via Store</td>
+<td>via Store</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Channel</td>
+<td>Sales[Channel]</td>
+<td>Returns[Channel]</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Marketing Channel</td>
+<td></td>
+<td></td>
+<td></td>
+<td>✓</td>
+</tr>
+</tbody>
+</table></div>
+<ol start="4">
+<li>Create small <code>Channel</code> (Store, Online) and <code>MarketingChannel</code> dimensions so slicers work across facts.</li>
+<li>Hide all keys, set formats, sort orders, display folders and <strong>descriptions on every measure</strong> (this also makes the model Copilot-ready).</li>
+</ol>
+<h2 id="milestone-3-dax-5-hours">Milestone 3: DAX (5 hours)</h2>
+<div class="code-block"><span class="code-lang" aria-hidden="true">DAX</span><pre tabindex="0"><code class="language-dax" translate="no">Gross Sales = <span class="tok-fn">SUM</span> ( <span class="tok-tbl">Sales</span><span class="tok-col">[SalesAmount]</span> )
+Refunds = <span class="tok-fn">SUM</span> ( <span class="tok-tbl">Returns</span><span class="tok-col">[RefundAmount]</span> )
+Net Sales = <span class="tok-col">[Gross Sales]</span> - <span class="tok-col">[Refunds]</span>
+<span class="tok-kw">Return</span> Rate = <span class="tok-fn">DIVIDE</span> ( <span class="tok-col">[Refunds]</span>, <span class="tok-col">[Gross Sales]</span> )
+Returned Units = <span class="tok-fn">SUM</span> ( <span class="tok-tbl">Returns</span><span class="tok-col">[ReturnQty]</span> )
+<span class="tok-kw">Return</span> Lines = <span class="tok-fn">COUNTROWS</span> ( Returns )
+
+Marketing Spend = <span class="tok-fn">SUM</span> ( <span class="tok-tbl">Marketing</span><span class="tok-col">[Spend]</span> )
+Marketing ROI = <span class="tok-fn">DIVIDE</span> ( <span class="tok-col">[Gross Sales]</span>, <span class="tok-col">[Marketing Spend]</span> )
+Spend per <span class="tok-kw">Order</span> = <span class="tok-fn">DIVIDE</span> ( <span class="tok-col">[Marketing Spend]</span>, <span class="tok-fn">DISTINCTCOUNT</span> ( <span class="tok-tbl">Sales</span><span class="tok-col">[OrderID]</span> ) )
+
+Target Amount = <span class="tok-fn">SUM</span> ( <span class="tok-tbl">Targets</span><span class="tok-col">[TargetAmount]</span> )
+% of Target = <span class="tok-fn">DIVIDE</span> ( <span class="tok-col">[Gross Sales]</span>, <span class="tok-col">[Target Amount]</span> )
+
+Top <span class="tok-kw">Return</span> Reason =
+<span class="tok-kw">VAR</span> T =
+    <span class="tok-fn">ADDCOLUMNS</span> ( <span class="tok-fn">VALUES</span> ( <span class="tok-tbl">Returns</span><span class="tok-col">[ReturnReason]</span> ), <span class="tok-str">&quot;@n&quot;</span>, <span class="tok-fn">CALCULATE</span> ( <span class="tok-fn">COUNTROWS</span> ( Returns ) ) )
+<span class="tok-kw">RETURN</span>
+    <span class="tok-fn">MAXX</span> ( <span class="tok-fn">TOPN</span> ( <span class="tok-num">1</span>, T, <span class="tok-col">[@n]</span>, <span class="tok-kw">DESC</span> ), <span class="tok-tbl">Returns</span><span class="tok-col">[ReturnReason]</span> )
+
+Executive Headline =
+<span class="tok-str">&quot;Net sales &quot;</span> &amp; <span class="tok-fn">FORMAT</span> ( <span class="tok-col">[Net Sales]</span>, <span class="tok-str">&quot;₹#,0&quot;</span> )
+    &amp; <span class="tok-str">&quot; (&quot;</span> &amp; <span class="tok-fn">FORMAT</span> ( <span class="tok-fn">DIVIDE</span> ( <span class="tok-col">[Net Sales]</span> - <span class="tok-fn">CALCULATE</span> ( <span class="tok-col">[Net Sales]</span>, <span class="tok-fn">SAMEPERIODLASTYEAR</span> ( <span class="tok-tbl">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> ) ),
+        <span class="tok-fn">CALCULATE</span> ( <span class="tok-col">[Net Sales]</span>, <span class="tok-fn">SAMEPERIODLASTYEAR</span> ( <span class="tok-tbl">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> ) ) ), <span class="tok-str">&quot;+0.0%;-0.0%&quot;</span> )
+    &amp; <span class="tok-str">&quot; vs last year). Return rate &quot;</span> &amp; <span class="tok-fn">FORMAT</span> ( <span class="tok-col">[Return Rate]</span>, <span class="tok-str">&quot;0.0%&quot;</span> ) &amp; <span class="tok-str">&quot;.&quot;</span></code></pre></div>
+<p>Then add:</p>
+<ul>
+<li>A <strong>calculation group</strong> <em>Time Calc</em> with Current, YTD, PY, YoY and YoY % (module 6), applied to Gross Sales, Net Sales, Refunds and Marketing Spend.</li>
+<li>A <strong>field parameter</strong> to switch the main trend chart between Net Sales, Return Rate and Marketing ROI.</li>
+</ul>
+<h2 id="milestone-4-report-5-hours">Milestone 4: Report (5 hours)</h2>
+<ol>
+<li><strong>Executive summary:</strong> headline measure as a dynamic text, KPIs, net sales trend with PY, % of target by region (colour-coded), ROI by region.</li>
+<li><strong>Returns deep-dive:</strong> return rate by channel and category, reasons (bar), returns trend, decomposition tree from Return Rate to Channel → Category → Reason.</li>
+<li><strong>Marketing:</strong> spend by channel and month, ROI by region, scatter of spend versus sales by region-month.</li>
+<li><strong>Region detail</strong> (drill-through on Region) and a <strong>tooltip</strong> page.</li>
+<li>Apply a custom <strong>theme JSON</strong>, add alt text, set tab order, and build a <strong>mobile layout</strong> for the executive summary.</li>
+</ol>
+<figure class="dash report" aria-label="Dashboard mock-up: Capstone: Retail 360 Executive Analytics">
+<div class="report-bar"><span class="file">Capstone: Retail 360 Executive Analytics</span><span>Overview page, built from the sample data</span></div>
+<div class="report-body">
+<div class="tile"><p class="tile-title">Net sales 2025</p><div class="kpi-value">₹88.4 L</div></div><div class="tile"><p class="tile-title">Return rate (value)</p><div class="kpi-value">4.6%</div></div><div class="tile"><p class="tile-title">Marketing ROI (sales ÷ spend)</p><div class="kpi-value">4.1×</div></div><div class="tile"><p class="tile-title">Orders 2025</p><div class="kpi-value">1,594</div></div>
+<div class="tile tile-wide"><p class="tile-title">Monthly gross sales (₹)</p><div class="chart" data-chart="{&quot;title&quot;: &quot;Monthly gross sales (₹)&quot;, &quot;labels&quot;: [&quot;2023-01&quot;, &quot;2023-02&quot;, &quot;2023-03&quot;, &quot;2023-04&quot;, &quot;2023-05&quot;, &quot;2023-06&quot;, &quot;2023-07&quot;, &quot;2023-08&quot;, &quot;2023-09&quot;, &quot;2023-10&quot;, &quot;2023-11&quot;, &quot;2023-12&quot;, &quot;2024-01&quot;, &quot;2024-02&quot;, &quot;2024-03&quot;, &quot;2024-04&quot;, &quot;2024-05&quot;, &quot;2024-06&quot;, &quot;2024-07&quot;, &quot;2024-08&quot;, &quot;2024-09&quot;, &quot;2024-10&quot;, &quot;2024-11&quot;, &quot;2024-12&quot;, &quot;2025-01&quot;, &quot;2025-02&quot;, &quot;2025-03&quot;, &quot;2025-04&quot;, &quot;2025-05&quot;, &quot;2025-06&quot;, &quot;2025-07&quot;, &quot;2025-08&quot;, &quot;2025-09&quot;, &quot;2025-10&quot;, &quot;2025-11&quot;, &quot;2025-12&quot;], &quot;values&quot;: [616266, 571079, 424383, 553777, 483662, 530021, 529828, 376078, 532212, 708438, 711284, 650117, 546016, 678349, 854465, 703636, 474180, 587193, 427596, 778802, 650991, 851111, 944394, 638178, 984860, 805988, 639714, 631815, 801342, 663824, 724226, 724908, 773900, 1065583, 839135, 610148], &quot;type&quot;: &quot;line&quot;, &quot;fmt&quot;: &quot;inr&quot;}"></div></div>
+<div class="tile tile-half"><p class="tile-title">2025 sales vs target by region (%)</p><div class="chart" data-chart="{&quot;title&quot;: &quot;2025 sales vs target by region (%)&quot;, &quot;labels&quot;: [&quot;North&quot;, &quot;South&quot;, &quot;East&quot;, &quot;West&quot;, &quot;Online&quot;], &quot;values&quot;: [38.9, 13.1, 1.5, 2.8, -15.8], &quot;fmt&quot;: &quot;pct1&quot;, &quot;type&quot;: &quot;bar&quot;}"></div></div>
+<div class="tile tile-half"><p class="tile-title">2025 marketing spend by channel</p><div class="chart" data-chart="{&quot;title&quot;: &quot;2025 marketing spend by channel&quot;, &quot;labels&quot;: [&quot;Search Ads&quot;, &quot;Social Ads&quot;, &quot;Print &amp; Outdoor&quot;, &quot;Email &amp; CRM&quot;], &quot;values&quot;: [968200, 741800, 390300, 171700], &quot;type&quot;: &quot;donut&quot;, &quot;fmt&quot;: &quot;inr&quot;}"></div></div>
+<div class="tile tile-wide"><p class="tile-title">Returns by reason (count)</p><div class="chart" data-chart="{&quot;title&quot;: &quot;Returns by reason (count)&quot;, &quot;labels&quot;: [&quot;Changed mind&quot;, &quot;Not as described&quot;, &quot;Defective&quot;, &quot;Wrong item&quot;, &quot;Damaged in transit&quot;, &quot;Late delivery&quot;], &quot;values&quot;: [99, 87, 62, 48, 42, 30], &quot;type&quot;: &quot;bar&quot;, &quot;fmt&quot;: &quot;inr&quot;}"></div></div>
+</div>
+<figcaption class="dash-cap">Every number above is computed from the downloadable CSVs, so your finished report should match it.</figcaption>
+</figure>
+<h2 id="milestone-5-security-version-control-and-deployment-4-hours">Milestone 5: Security, version control and deployment (4 hours)</h2>
+<ol>
+<li><strong>RLS:</strong> a <code>RegionAccess</code> table (UserEmail, Region) and a dynamic role filtering <code>Region</code> with <code>USERPRINCIPALNAME()</code>; an <em>Executives</em> role with no filter. Test with <strong>View as</strong>.</li>
+<li>Save as <strong>PBIP</strong>, initialise a Git repository, commit with meaningful messages, and push to GitHub. Include a <code>.gitignore</code> and a <code>docs/measures.md</code> generated from your model (the DAX query view&rsquo;s <code>INFO.VIEW.MEASURES()</code> function can list measures with their expressions).</li>
+<li>If you have access to a Fabric or PPU workspace: connect the Dev workspace to Git, create a <strong>deployment pipeline</strong> Dev → Test → Prod with a deployment rule for the data source, and publish an <strong>app</strong> with an Executives audience and a Regional managers audience.</li>
+<li>Configure <strong>scheduled refresh</strong>, and describe in your README how incremental refresh would be configured on Sales at scale.</li>
+</ol>
+<h2 id="insights-to-present">Insights to present</h2>
+<ul>
+<li><strong>2025 net sales</strong> of about <strong>₹88 lakh</strong> after about 4.6% of gross sales was refunded.</li>
+<li><strong>Returns are an online problem:</strong> online return rate is about <strong>8.3%</strong> of value versus <strong>3.0%</strong> in stores; online Fashion is worst at about <strong>10%</strong>.</li>
+<li><strong>Top return reasons:</strong> <em>Changed mind</em> and <em>Not as described</em>, which point to product information and sizing, not logistics.</li>
+<li><strong>Marketing ROI</strong> is about <strong>4.1×</strong> gross sales per rupee of spend in 2025; Online achieves the best ROI (about 5.5×) and East and West the lowest (about 3.4×).</li>
+<li><strong>Targets:</strong> North beat its 2025 target by a wide margin while Online fell about 16% short.</li>
+</ul>
+<p><strong>Executive recommendation:</strong> improve online product content and size guidance for Fashion to cut avoidable returns; rebalance marketing budget towards higher-ROI channels and regions; investigate Online&rsquo;s decline against target.</p>
+<h2 id="what-to-show-in-interviews">What to show in interviews</h2>
+<p>Prepare a 10-minute walkthrough: the business problem, your KPI definitions (especially which date drives refunds), the model diagram, two DAX measures you are proud of, RLS, the Git history, and three insights with a recommendation. This single project covers most of what PL-300 and real hiring managers test.</p>
+</article>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<div><strong>Power BI Analyst Course</strong><br>A free, self-paced path from first click to job-ready Power BI analyst. Code under MIT, lessons under CC BY 4.0. Not affiliated with or endorsed by Microsoft; Power BI and Microsoft Fabric are Microsoft trademarks.</div>
+<nav aria-label="Footer"><ul>
+<li><a href="../course/">Curriculum</a></li><li><a href="../projects/">Portfolio projects</a></li><li><a href="../exam/">PL-300 mock exam</a></li>
+<li><a href="../certificate/">Certificate</a></li><li><a href="../reference/study-plan.html">Study plan</a></li><li><a href="../reference/glossary.html">Glossary</a></li>
+<li><a href="../reference/dax-cheatsheet.html">DAX cheat sheet</a></li><li><a href="../reference/resources.html">Resources</a></li>
+<li><a href="https://github.com/aicodedecode/powerbi-analyst-course">Source on GitHub</a></li>
+</ul></nav>
+</div>
+</footer>
+<div id="live-region" class="sr-only" aria-live="polite"></div>
+<script src="../assets/js/course-data.js"></script>
+<script src="../assets/js/charts.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/learn.js"></script>
+</body>
+</html>

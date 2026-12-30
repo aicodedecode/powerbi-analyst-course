@@ -1,0 +1,16 @@
+SupplierID,SupplierName,Country,StandardLeadTimeDays
+S001,Supplier A Ltd,China,13
+S002,Supplier B Ltd,Vietnam,13
+S003,Supplier C Ltd,Vietnam,27
+S004,Supplier D Ltd,Germany,14
+S005,Supplier E Ltd,USA,30
+S006,Supplier F Ltd,USA,25
+S007,Supplier G Ltd,Vietnam,6
+S008,Supplier H Ltd,Germany,24
+S009,Supplier I Ltd,Germany,23
+S010,Supplier J Ltd,USA,25
+S011,Supplier K Ltd,India,28
+S012,Supplier L Ltd,Vietnam,22
+S013,Supplier M Ltd,Germany,12
+S014,Supplier N Ltd,India,5
+S015,Supplier O Ltd,Vietnam,13

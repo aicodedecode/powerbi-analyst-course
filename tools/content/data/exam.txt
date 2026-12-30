@@ -1,0 +1,471 @@
+Q: You connect to a SQL Server database that holds 3 years of orders. Reports must show changes within 5 minutes of them happening, and the database team agrees to support the query load. Which storage mode should you use for the orders table?
+D: Prepare the data
+- Import with scheduled refresh every 5 minutes
+* DirectQuery
+- Import with incremental refresh
+- Dual
+E: Scheduled refresh cannot run every 5 minutes, and incremental refresh still depends on refresh schedules. DirectQuery queries the source at view time, giving near real-time data.
+
+Q: Gold-layer Delta tables in a Fabric lakehouse are updated hourly. Reports need in-memory query speed without copying the data at each refresh. Which storage mode should the semantic model use?
+D: Prepare the data
+- DirectQuery
+- Import
+* Direct Lake
+- Live connection
+E: Direct Lake reads Delta tables from OneLake into memory on demand and picks up changes by reframing, avoiding full import refreshes.
+
+Q: A query combines an on-premises SQL Server table with a public web API. Refresh fails with a message about privacy levels. What should you configure?
+D: Prepare the data
+- Query folding
+* The privacy levels of both data sources
+- Incremental refresh
+- Row-level security
+E: Power Query enforces privacy levels when combining sources. Setting appropriate levels (for example Organizational for both, if allowed) lets the combination run.
+
+Q: You must point a published semantic model at a test database in the Test stage and a production database in Production, without editing the PBIX. What should you create in Power BI Desktop?
+D: Prepare the data
+- A calculated table
+* Parameters for the server and database names
+- A bookmark
+- A role
+E: Parameters can be changed in the Service and used by deployment rules to switch data sources per stage.
+
+Q: A column of product codes such as 000731 loses its leading zeros after import. What should you do?
+D: Prepare the data
+- Set the column's summarization to Don't summarize
+* Set the column's data type to Text in Power Query before any numeric conversion
+- Format the column with a custom number format
+- Use a calculated column with FORMAT
+E: Codes are identifiers, not numbers. Typing them as text keeps leading zeros; formatting cannot restore zeros already lost.
+
+Q: Column profiling shows that a CustomerID column has 10,000 rows, 9,987 distinct values and 9,975 unique values. What does this tell you?
+D: Prepare the data
+* Some CustomerID values appear more than once, so the column is not a valid key for the one side of a relationship
+- The column has 13 blank values
+- The column has errors
+- The column is a valid primary key
+E: Distinct counts each value once; unique counts values that appear exactly once. Distinct lower than row count means duplicates exist.
+
+Q: A monthly report has the columns Region, Jan, Feb, Mar … and gains a new month column every month. You need a table with Region, Month and Amount. What should you do?
+D: Prepare the data
+- Select the month columns and select Unpivot columns
+* Select the Region column and select Unpivot other columns
+- Transpose the table
+- Pivot the Region column
+E: Unpivot other columns keeps Region fixed and unpivots every other column, including columns added later.
+
+Q: You need to list the orders whose CustomerID does not exist in the Customer table. Which merge join kind should you use?
+D: Prepare the data
+- Inner
+- Full outer
+* Left anti (Orders as the first table)
+- Right outer
+E: A left anti join returns rows of the first table with no matching row in the second.
+
+Q: You import Sales_2024.xlsx and Sales_2025.xlsx, which have identical columns, and need one Sales table. What should you use?
+D: Prepare the data
+- Merge queries
+* Append queries
+- A relationship
+- A calculated table with CROSSJOIN
+E: Append stacks rows from tables with the same columns.
+
+Q: A staging query cleans a raw file and three queries reference it to create dimension tables. The staging table must not be loaded into the model. What should you do?
+D: Prepare the data
+- Hide the table in Model view
+* Clear Enable load for the staging query
+- Clear Include in report refresh for the staging query
+- Delete the staging query and duplicate its steps
+E: Disabling load stops the query from creating a model table while it still runs for referencing queries.
+
+Q: Which two Power Query steps are most likely to prevent query folding against SQL Server? Select two.
+D: Prepare the data
+* Adding an index column
+- Filtering rows on a date column
+* Using Table.Buffer
+- Removing columns
+E: Index columns and Table.Buffer generally have no SQL translation, so folding stops. Filters and column removal fold.
+
+Q: An API returns JSON with an array of orders, each containing a nested customer record. What is the correct order of operations to get a flat table?
+D: Prepare the data
+* Convert the list to a table, expand the record column, then expand the nested customer record
+- Unpivot the JSON, then pivot it
+- Transpose the JSON, then promote headers
+- Merge the JSON with itself
+E: Semi-structured data is flattened by converting lists to tables and expanding record (and list) columns level by level.
+
+Q: You need to create a Region dimension from the Store query so that both Store and Targets can relate to it. Which approach keeps a single source of truth for store data?
+D: Prepare the data
+- Duplicate the Store query and remove all columns except Region
+* Reference the Store query, keep the Region column and remove duplicates
+- Type the regions with Enter data
+- Create a calculated column in Targets
+E: Referencing keeps the Region table dependent on the Store query, so changes to Store's cleaning steps flow through.
+
+Q: A numeric column contains the text "N/A" in a few rows and causes errors after changing the type. Missing values should become blank. What should you do?
+D: Prepare the data
+- Remove rows with errors
+* Replace errors with null (or replace "N/A" with null before changing the type)
+- Change the type to Text
+- Use Keep errors
+E: Replacing the bad values with null keeps the rows and treats the values as missing, which matches the requirement.
+
+Q: Which data type should you choose for monetary columns to avoid floating-point rounding issues?
+D: Prepare the data
+- Decimal number
+* Fixed decimal number
+- Whole number
+- Text
+E: Fixed decimal number (Currency) stores four decimal places exactly, avoiding small floating-point errors in totals.
+
+Q: Sales has OrderDate and ShipDate, both related to the Date table. The OrderDate relationship is active. Which measure returns sales by ship date?
+D: Model the data
+- CALCULATE([Total Sales], 'Date'[Date] = Sales[ShipDate])
+* CALCULATE([Total Sales], USERELATIONSHIP(Sales[ShipDate], 'Date'[Date]))
+- CALCULATE([Total Sales], RELATED(Sales[ShipDate]))
+- CALCULATE([Total Sales], CROSSFILTER(Sales[ShipDate], 'Date'[Date], Both))
+E: USERELATIONSHIP activates the existing inactive relationship within the calculation.
+
+Q: A matrix shows months in alphabetical order (Apr, Aug, Dec…). What should you configure?
+D: Model the data
+- Change the Month column's data type to Date
+* Set Sort by column on Month to Month Number
+- Sort the visual by the measure
+- Create a hierarchy
+E: Sort by column orders the text column by a numeric column across all visuals.
+
+Q: You need to show the percentage each product category contributes to the total, ignoring the category filter from the visual but respecting slicers on other columns. Which expression is correct?
+D: Model the data
+* DIVIDE([Total Sales], CALCULATE([Total Sales], REMOVEFILTERS(Product[Category])))
+- DIVIDE([Total Sales], CALCULATE([Total Sales], ALL()))
+- DIVIDE([Total Sales], SUM(Sales[SalesAmount]))
+- DIVIDE([Total Sales], CALCULATE([Total Sales], KEEPFILTERS(Product[Category])))
+E: Removing only the category filter makes the denominator the total across categories while keeping other filters.
+
+Q: Which DAX expression returns fiscal year-to-date sales for a year ending 30 June?
+D: Model the data
+- TOTALYTD([Total Sales], 'Date'[Date], "7-1")
+* TOTALYTD([Total Sales], 'Date'[Date], "6-30")
+- DATESYTD('Date'[Date], 6)
+- CALCULATE([Total Sales], PARALLELPERIOD('Date'[Date], 6, MONTH))
+E: The year-end argument is the last day of the fiscal year as "month-day".
+
+Q: Inventory snapshots are stored at each month end. A card must show the stock for the selected year. Which approach is correct?
+D: Model the data
+- SUM of OnHandQty for the year
+- AVERAGE of OnHandQty
+* The sum of OnHandQty at the last date with data in the selected period (for example with LASTNONBLANK)
+- MAX of OnHandQty
+E: Stock is semi-additive: across time, report the closing balance rather than summing snapshots.
+
+Q: You have 12 base measures and need Current, YTD, PY and YoY % versions of each, while keeping the model small. What should you create?
+D: Model the data
+- 48 new measures
+* A calculation group with four calculation items
+- A field parameter
+- A calculated table
+E: Calculation items apply to whichever measure is in context through SELECTEDMEASURE, avoiding measure explosion.
+
+Q: Inside a calculation item, which function refers to the measure being evaluated?
+D: Model the data
+- SELECTEDVALUE()
+* SELECTEDMEASURE()
+- ISINSCOPE()
+- NAMEOF()
+E: SELECTEDMEASURE returns the measure the calculation item is applied to.
+
+Q: A calculated column on Product uses SUM(Sales[SalesAmount]) and shows the same value for every product. How do you fix it?
+D: Model the data
+- Use SUMX(Sales, Sales[SalesAmount])
+* Wrap it in CALCULATE so context transition filters Sales by the current product
+- Change the relationship to bidirectional
+- Use RELATED(Sales[SalesAmount])
+E: Row context does not filter related tables. CALCULATE turns the row context into a filter context.
+
+Q: Targets are stored by month and region; sales by day and store. How should you model targets?
+D: Model the data
+- Add a Target column to the Sales table
+* Keep a separate Targets fact related to the Date table and a Region dimension shared with Store
+- Relate Targets directly to Sales
+- Use a many-to-many relationship between Targets and Sales
+E: Facts at different grains belong in separate tables connected through shared dimensions.
+
+Q: A semantic model has a 2 GB table with a TransactionGUID column that is not used in any report. Removing which column most reduces model size?
+D: Model the data
+* TransactionGUID
+- Region
+- Year
+- Channel
+E: Unique, high-cardinality columns compress poorly and use the most memory.
+
+Q: You want to identify which visual on a page is slow and how much time is spent on the DAX query. Which tool should you use first in Power BI Desktop?
+D: Model the data
+- Quick measures
+* Performance Analyzer
+- Q&A
+- The Selection pane
+E: Performance Analyzer records query, display and other time per visual and lets you copy the query.
+
+Q: You want to test a new measure definition against the model without adding it, and see the results in a table. Where should you do this?
+D: Model the data
+* In the DAX query view using DEFINE MEASURE and EVALUATE
+- In Power Query
+- In the Selection pane
+- In a calculated column
+E: The DAX query view runs queries with query-scoped measures and can add them to the model afterwards.
+
+Q: Which two scenarios require a calculated column rather than a measure? Select two.
+D: Model the data
+* Grouping customers into age bands to use in a slicer
+- Calculating year-over-year growth
+* Creating a relationship key that combines two columns
+- Calculating % of total
+E: Slicer values and relationship keys must be stored columns. Growth and % of total respond to filters, so they are measures.
+
+Q: When is a one-to-one relationship between two tables most likely to indicate a modeling problem?
+D: Model the data
+* When both tables describe the same entity and could be merged into one table
+- When one table is a fact and the other a dimension
+- When the relationship is inactive
+- When both tables are in Import mode
+E: One-to-one relationships usually mean the attributes belong in one table, which is simpler and faster.
+
+Q: Which DAX function returns the median value of an expression evaluated over a table?
+D: Model the data
+- MEDIAN
+* MEDIANX
+- PERCENTILE.EXC
+- AVERAGEX
+E: MEDIANX iterates a table and returns the median of an expression; MEDIAN works on a column.
+
+Q: A measure must count products whose sales exceed ₹1,00,000 in the current filter context. Which expression is correct?
+D: Model the data
+- CALCULATE(COUNTROWS(Product), [Total Sales] > 100000)
+* COUNTROWS(FILTER(VALUES(Product[ProductKey]), [Total Sales] > 100000))
+- COUNTROWS(Product) WHERE [Total Sales] > 100000
+- COUNTX(Product, [Total Sales] > 100000)
+E: Conditions on measures need FILTER over a table; the measure is evaluated per product through context transition.
+
+Q: What is the effect of setting a relationship's cross-filter direction to Both?
+D: Model the data
+- Filters flow only from the many side to the one side
+* Filters flow in both directions, which can create ambiguity and slow queries
+- The relationship becomes many-to-many
+- Row-level security stops working
+E: Bidirectional relationships propagate filters both ways; use them deliberately.
+
+Q: A sales manager wants a single visual that can switch between showing Sales, Profit and Units with a slicer, keeping each measure's formatting. What should you use?
+D: Visualize and analyze the data
+- Bookmarks with three visuals
+* A field parameter
+- A calculation group
+- Drill-through
+E: Field parameters switch the fields used by a visual while keeping each measure's own format.
+
+Q: Users must right-click a customer in any visual and open a page that shows only that customer's orders. What should you configure?
+D: Visualize and analyze the data
+- A report-page tooltip
+* A drill-through page with Customer in the drill-through field well
+- A bookmark
+- Sync slicers
+E: Drill-through pages are filtered to the selected item and available from the context menu.
+
+Q: When users hover over a column in a chart, they should see a small chart of the monthly trend for that category. What should you create?
+D: Visualize and analyze the data
+* A report page enabled as a tooltip, set as the visual's tooltip
+- A drill-through page
+- A bookmark navigator
+- A mobile layout
+E: Report-page tooltips show a custom page, filtered to the hovered data point.
+
+Q: A button must switch between a chart and a table without changing the user's slicer selections. How should you configure the bookmarks?
+D: Visualize and analyze the data
+- Capture Data only
+* Capture Display only (turn off Data), applied to the selected visuals
+- Capture Current page only
+- Use a page navigator instead
+E: Turning off Data stops bookmarks from resetting slicers; Display controls visibility.
+
+Q: A card visual must always show the company total and not change when users select a bar in another visual on the page. What should you do?
+D: Visualize and analyze the data
+- Add a page-level filter
+* Use Edit interactions and set the card to None for that bar chart
+- Lock the card in the Filters pane
+- Group the card with the chart
+E: Edit interactions controls whether a visual reacts to selections in another visual.
+
+Q: A region slicer on the Overview page must apply to the Details page too. What should you use?
+D: Visualize and analyze the data
+- Bookmarks
+* The Sync slicers pane
+- Drill-through
+- A report-level filter
+E: Sync slicers applies a slicer's selection across chosen pages, and can show or hide the slicer on each.
+
+Q: You need bar colours to be red when a region is below target and green otherwise, using logic stored in the model. What should you use?
+D: Visualize and analyze the data
+- A theme JSON file
+* Conditional formatting with Field value based on a measure that returns a colour
+- A bookmark per region
+- Gradient conditional formatting on Sales
+E: A measure returning colour codes can drive Field value formatting for bars and many other properties.
+
+Q: Which visual best explains how actual net income moved from budgeted net income through revenue, cost and expense variances?
+D: Visualize and analyze the data
+- Pie chart
+* Waterfall chart
+- Gauge
+- Scatter chart
+E: A waterfall chart shows positive and negative contributions between a starting and ending value.
+
+Q: An HR analyst wants to find which factors are most associated with employees leaving, without writing code. Which visual should they use?
+D: Visualize and analyze the data
+* Key influencers
+- Decomposition tree
+- Smart narrative
+- Line chart with forecast
+E: Key influencers analyses which factors are associated with an outcome.
+
+Q: Which two features help users of screen readers? Select two.
+D: Visualize and analyze the data
+* Alt text on visuals
+* A logical tab order set in the Selection pane
+- Drop shadows on visuals
+- Gradient backgrounds
+E: Alt text describes visuals and tab order controls keyboard navigation; decoration does not help.
+
+Q: A finance team needs a 50-page printable list of all invoices with page headers and exact layout, exported to PDF monthly. What should you build?
+D: Visualize and analyze the data
+- A Power BI report with a table visual
+* A paginated report
+- A dashboard
+- A report with bookmarks
+E: Paginated reports are designed for pixel-perfect, multi-page output.
+
+Q: You want Power BI to add a forecast of the next six months to a monthly sales line chart. Where do you configure it?
+D: Visualize and analyze the data
+- The Format pane
+* The Analytics pane of the line chart
+- The Filters pane
+- The Selection pane
+E: Forecasts, trend lines and reference lines are added from the Analytics pane.
+
+Q: You need a short text summary of a report page that updates with filters, generated by AI. What should you add?
+D: Visualize and analyze the data
+* A narrative visual with Copilot
+- A text box
+- A tooltip page
+- A Q&A visual
+E: The narrative visual with Copilot generates a summary of the page or report that responds to filters.
+
+Q: In a table visual, users need a running total of sales down the rows, defined only for that visual. Which feature is designed for this?
+D: Visualize and analyze the data
+- A calculated column
+* A visual calculation using RUNNINGSUM
+- A calculation group
+- A quick measure in Power Query
+E: Visual calculations operate on the visual's own data, with helper functions such as RUNNINGSUM.
+
+Q: A report must be usable on phones in portrait orientation. What should you do?
+D: Visualize and analyze the data
+- Change the page size to 4:3
+* Create a mobile layout for the pages
+- Publish to web
+- Use a paginated report
+E: The mobile layout arranges visuals for portrait viewing in the Power BI mobile apps.
+
+Q: A team uses a theme so that all reports share colours and fonts. Where are default colours for data series defined?
+D: Visualize and analyze the data
+- In each visual's Format pane only
+* In the dataColors array of the theme JSON file
+- In the semantic model
+- In the Selection pane
+E: The theme's dataColors set the default palette for series in every visual.
+
+Q: A data analyst must create and publish reports in a workspace but must not be able to share content or manage permissions. Which role should they have?
+D: Manage and secure Power BI
+- Admin
+- Member
+* Contributor
+- Viewer
+E: Contributors can create, edit and publish but cannot share or manage access.
+
+Q: A semantic model uses dynamic RLS. A sales manager who is a workspace Member reports that she can see all regions. What is the reason?
+D: Manage and secure Power BI
+* RLS does not apply to workspace Admins, Members or Contributors
+- USERPRINCIPALNAME() returns blank in the Service
+- She needs a Pro licence
+- RLS only works with static roles
+E: RLS restricts users with view-only access. Give her the Viewer role or app access to apply it.
+
+Q: Which DAX expression should a dynamic RLS role use to filter a security table by the signed-in user?
+D: Manage and secure Power BI
+- [Email] = USERNAME()
+* [Email] = USERPRINCIPALNAME()
+- [Email] = SELECTEDVALUE(User[Email])
+- [Email] = CURRENTUSER()
+E: USERPRINCIPALNAME returns the user's UPN (usually the email) in the Service.
+
+Q: A semantic model imports data from an Azure SQL Database and a SharePoint Online list. Which statement about gateways is true?
+D: Manage and secure Power BI
+* No gateway is needed because both sources are cloud services reachable from the Service
+- A personal gateway is required for SharePoint
+- A standard gateway is required for Azure SQL
+- Gateways are required for all scheduled refreshes
+E: Cloud sources are reached directly. Gateways are for private-network data.
+
+Q: What is the maximum number of scheduled refreshes per day for a semantic model in a workspace using a Pro licence?
+D: Manage and secure Power BI
+- 4
+* 8
+- 24
+- 48
+E: Pro allows 8 per day; capacities allow up to 48.
+
+Q: Executives and regional managers should see different reports from the same workspace, packaged as one app. What should you configure?
+D: Manage and secure Power BI
+- Two workspaces
+* App audiences
+- Bookmarks
+- RLS only
+E: App audiences show different content to different groups within one app.
+
+Q: Users must receive an email when the value on a dashboard KPI tile drops below a threshold. What should you configure?
+D: Manage and secure Power BI
+* A data alert on the dashboard tile
+- A subscription to the report page
+- Row-level security
+- A deployment rule
+E: Data alerts on dashboard tiles notify users when a value crosses a threshold.
+
+Q: An organisation wants analysts to build their own reports on a certified semantic model without being able to edit it. Which permission should be granted?
+D: Manage and secure Power BI
+- Workspace Member
+* Build permission on the semantic model
+- Write permission
+- Reshare permission
+E: Build allows creating reports on the model without editing it.
+
+Q: Which two items can have Microsoft Purview sensitivity labels applied in Power BI? Select two.
+D: Manage and secure Power BI
+* Reports
+* Semantic models
+- Bookmarks
+- Slicers
+E: Labels apply to items such as semantic models, reports, dashboards and dataflows, not to objects within a report.
+
+Q: You need to mark a semantic model as reviewed and approved by the data governance team so it appears as trusted. What should you do?
+D: Manage and secure Power BI
+- Promote it
+* Certify it (by an authorised reviewer)
+- Add it to an app
+- Apply RLS
+E: Certification indicates content meets organisational standards and is limited to authorised users.
+
+Q: A company with an F64 capacity wants employees with free licences to view a report. What must be true?
+D: Manage and secure Power BI
+* The workspace containing the report must be assigned to the F64 capacity
+- Each viewer needs PPU
+- The report must be published to web
+- The report must use DirectQuery
+E: Content in F64 or larger capacities can be viewed by free users.

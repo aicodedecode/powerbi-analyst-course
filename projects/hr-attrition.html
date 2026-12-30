@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HR Attrition Analysis | Power BI Analyst Course</title>
+<meta name="description" content="Find out who is leaving, when and why: headcount, hires, leavers, attrition rate and the factors most associated with attrition.">
+<link rel="canonical" href="https://aicodedecode.github.io/powerbi-analyst-course/projects/hr-attrition.html">
+<meta name="theme-color" content="#1f2430">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Power BI Analyst Course">
+<meta property="og:title" content="HR Attrition Analysis | Power BI Analyst Course">
+<meta property="og:description" content="Find out who is leaving, when and why: headcount, hires, leavers, attrition rate and the factors most associated with attrition.">
+<meta property="og:url" content="https://aicodedecode.github.io/powerbi-analyst-course/projects/hr-attrition.html">
+<meta property="og:image" content="https://aicodedecode.github.io/powerbi-analyst-course/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem("pbi-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}d.setAttribute("data-theme",t);}catch(e){d.setAttribute("data-theme","light");}var r=false;try{var p=JSON.parse(localStorage.getItem("pbi-course-v1")||"{}"),l=JSON.parse(localStorage.getItem("pbi-learn-v1")||"{}");r=!!((p.done&&Object.keys(p.done).length)||(p.quiz&&Object.keys(p.quiz).length)||l.plan||(l.review&&Object.keys(l.review).length));}catch(e){}d.setAttribute("data-learner",r?"returning":"new");})();</script>
+</head>
+<body data-track data-path="projects/hr-attrition.html" data-title="HR Attrition Analysis">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="../"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="17" width="6" height="12" rx="1.2" fill="#f2f3f6"/><rect x="12" y="10" width="6" height="19" rx="1.2" fill="#f2f3f6"/><rect x="21" y="3" width="6" height="26" rx="1.2" fill="#f2c811"/></svg><span class="brand-name">Power BI Analyst<span>Beginner to job-ready</span></span></a>
+<nav class="main-nav" aria-label="Main"><ul><li><a href="../course/">Course</a></li><li><a href="../projects/" aria-current="true">Projects</a></li><li><a href="../exam/">Mock exam</a></li><li><a href="../course/11-job-readiness/">Career</a></li><li><a href="../reference/">Reference</a></li></ul></nav>
+<div class="header-tools">
+<form class="search-form" role="search" aria-label="Site search" action="../search.html" method="get">
+<label class="sr-only" for="site-search">Search the course</label>
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="site-search" type="search" name="q" placeholder="Search…" autocomplete="off" spellcheck="false">
+</form>
+<button type="button" class="icon-btn theme-toggle" aria-label="Dark theme" aria-pressed="false"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+<button type="button" class="icon-btn nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</div>
+</header>
+<nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>
+<form class="mobile-search" role="search" aria-label="Mobile site search" action="../search.html" method="get">
+<label class="sr-only" for="mobile-search-input">Search the course</label>
+<input id="mobile-search-input" type="search" name="q" placeholder="Search lessons…" autocomplete="off" spellcheck="false">
+<button class="btn btn-primary" type="submit">Search</button>
+</form>
+<ul><li><a href="../course/">Course</a></li><li><a href="../projects/">Projects</a></li><li><a href="../exam/">Mock exam</a></li><li><a href="../course/11-job-readiness/">Career</a></li><li><a href="../reference/">Reference</a></li><li><a href="../certificate/">Certificate</a></li><li><a href="../reference/study-plan.html">12-week study plan</a></li></ul>
+</nav>
+<main id="main" tabindex="-1" class="page-narrow" style="max-width:1040px">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../projects/">Projects</a></li><li><span aria-current="page">HR Attrition Analysis</span></li></ol></nav>
+<div class="lesson-head" style="max-width:none">
+<span class="level level-beginner">Beginner</span>
+<h1 style="margin-top:10px">HR Attrition Analysis</h1>
+<p class="lede">Find out who is leaving, when and why: headcount, hires, leavers, attrition rate and the factors most associated with attrition.</p>
+<div class="lesson-meta"><span>About 8–10 hours</span><span>Skills: Role-playing dates, semi-additive headcount, USERELATIONSHIP, key influencers, OLS</span></div>
+</div>
+<article class="prose" style="max-width:none">
+<h2 id="business-problem">Business problem</h2>
+<p>The CHRO of a 1,100-person services company says attrition “feels high”, especially in support teams. She wants to know:</p>
+<ol>
+<li>What is our headcount and attrition rate, and how have they moved over time?</li>
+<li>Which departments, levels and groups have the highest attrition?</li>
+<li>What factors are most associated with people leaving, and what should we do?</li>
+</ol>
+<p>Salary data is sensitive: only HR may see it. <strong>Prerequisites:</strong> modules 3–6, and module 8 for security.</p>
+<h2 id="the-data">The data</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Dataset files"><table><thead><tr><th scope="col">File (CSV, UTF-8)</th><th scope="col" class="num">Rows</th><th scope="col" class="num">Size</th><th scope="col">Columns</th></tr></thead><tbody><tr><td><a href="../data/hr_employees.csv" download>hr_employees.csv</a></td><td class="num">2,200</td><td class="num">225 KB</td><td>EmployeeID, FullName, Gender, Age, DepartmentID, JobRole, JobLevel, HireDate, TerminationDate, TerminationReason, MonthlySalaryINR, PerformanceRating, JobSatisfaction, OverTime, DistanceFromHomeKm, Education</td></tr><tr><td><a href="../data/hr_departments.csv" download>hr_departments.csv</a></td><td class="num">7</td><td class="num">0 KB</td><td>DepartmentID, DepartmentName, PrimaryLocation</td></tr></tbody></table></div>
+<h3 id="data-dictionary">Data dictionary</h3>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Table 1 (scrolls sideways on small screens)"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EmployeeID</td>
+<td>Unique ID (E00001…)</td>
+</tr>
+<tr>
+<td>FullName, Gender, Age</td>
+<td>Demographics (synthetic)</td>
+</tr>
+<tr>
+<td>DepartmentID</td>
+<td>Key to hr_departments</td>
+</tr>
+<tr>
+<td>JobRole, JobLevel</td>
+<td>Role title and level 1 (junior) to 4 (manager)</td>
+</tr>
+<tr>
+<td>HireDate</td>
+<td>Start date</td>
+</tr>
+<tr>
+<td>TerminationDate</td>
+<td>Leaving date, blank for active employees</td>
+</tr>
+<tr>
+<td>TerminationReason</td>
+<td>Reason recorded at exit, blank for active employees</td>
+</tr>
+<tr>
+<td>MonthlySalaryINR</td>
+<td>Monthly salary (₹), sensitive</td>
+</tr>
+<tr>
+<td>PerformanceRating</td>
+<td>2 to 5</td>
+</tr>
+<tr>
+<td>JobSatisfaction</td>
+<td>Survey score 1 (low) to 4 (high)</td>
+</tr>
+<tr>
+<td>OverTime</td>
+<td>Yes / No: regularly works overtime</td>
+</tr>
+<tr>
+<td>DistanceFromHomeKm</td>
+<td>Commute distance</td>
+</tr>
+<tr>
+<td>Education</td>
+<td>Highest qualification</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="step-1-power-query">Step 1: Power Query</h2>
+<ol>
+<li>Load both files; rename to <code>Employee</code> and <code>Department</code>.</li>
+<li>Types: dates as Date, <code>Age</code>, <code>JobLevel</code>, <code>PerformanceRating</code>, <code>JobSatisfaction</code>, <code>DistanceFromHomeKm</code> as whole numbers, salary as fixed decimal.</li>
+<li><code>TerminationDate</code> has blanks for active staff; make sure they are <strong>null</strong>, not empty text (set the type to Date; empty strings become null).</li>
+<li>Add columns:</li>
+</ol>
+<div class="code-block"><span class="code-lang" aria-hidden="true">Power Query M</span><pre tabindex="0"><code class="language-m" translate="no">AddStatus = <span class="tok-fn">Table.AddColumn</span>(Typed, <span class="tok-str">&quot;Status&quot;</span>, <span class="tok-kw">each</span> <span class="tok-kw">if</span> <span class="tok-col">[TerminationDate]</span> = <span class="tok-kw">null</span> <span class="tok-kw">then</span> <span class="tok-str">&quot;Active&quot;</span> <span class="tok-kw">else</span> <span class="tok-str">&quot;Left&quot;</span>, <span class="tok-kw">type</span> text),
+AddAgeBand = <span class="tok-fn">Table.AddColumn</span>(AddStatus, <span class="tok-str">&quot;Age Band&quot;</span>, <span class="tok-kw">each</span>
+    <span class="tok-kw">if</span> <span class="tok-col">[Age]</span> &lt; <span class="tok-num">25</span> <span class="tok-kw">then</span> <span class="tok-str">&quot;Under 25&quot;</span>
+    <span class="tok-kw">else</span> <span class="tok-kw">if</span> <span class="tok-col">[Age]</span> &lt; <span class="tok-num">35</span> <span class="tok-kw">then</span> <span class="tok-str">&quot;25–34&quot;</span>
+    <span class="tok-kw">else</span> <span class="tok-kw">if</span> <span class="tok-col">[Age]</span> &lt; <span class="tok-num">45</span> <span class="tok-kw">then</span> <span class="tok-str">&quot;35–44&quot;</span>
+    <span class="tok-kw">else</span> <span class="tok-str">&quot;45+&quot;</span>, <span class="tok-kw">type</span> text),
+AddTenure = <span class="tok-fn">Table.AddColumn</span>(AddAgeBand, <span class="tok-str">&quot;Tenure Years&quot;</span>, <span class="tok-kw">each</span>
+    <span class="tok-fn">Number.Round</span>(<span class="tok-fn">Duration.Days</span>((<span class="tok-kw">if</span> <span class="tok-col">[TerminationDate]</span> = <span class="tok-kw">null</span> <span class="tok-kw">then</span> <span class="tok-fn">#date</span>(<span class="tok-num">2025</span>, <span class="tok-num">12</span>, <span class="tok-num">31</span>) <span class="tok-kw">else</span> <span class="tok-col">[TerminationDate]</span>) - <span class="tok-col">[HireDate]</span>) / <span class="tok-num">365.25</span>, <span class="tok-num">1</span>), <span class="tok-kw">type</span> number)</code></pre></div>
+<ol start="5">
+<li>Create a <strong>Date</strong> table covering 2016-01-01 to 2025-12-31 (hire dates start in 2016).</li>
+</ol>
+<h2 id="step-2-model">Step 2: Model</h2>
+<ul>
+<li><code>Department[DepartmentID]</code> 1 → * <code>Employee[DepartmentID]</code>.</li>
+<li><code>Date[Date]</code> 1 → * <code>Employee[HireDate]</code> (<strong>active</strong>).</li>
+<li><code>Date[Date]</code> 1 → * <code>Employee[TerminationDate]</code> (<strong>inactive</strong>).</li>
+</ul>
+<p>Sort <code>Age Band</code> with a helper column, and hide <code>MonthlySalaryINR</code> from non-HR roles using object-level security (stretch goal).</p>
+<h2 id="step-3-dax-measures">Step 3: DAX measures</h2>
+<div class="code-block"><span class="code-lang" aria-hidden="true">DAX</span><pre tabindex="0"><code class="language-dax" translate="no">Employees = <span class="tok-fn">COUNTROWS</span> ( Employee )
+
+Hires = <span class="tok-fn">COUNTROWS</span> ( Employee )   <span class="tok-com">// uses the active HireDate relationship</span>
+
+Leavers =
+<span class="tok-fn">CALCULATE</span> (
+    <span class="tok-fn">COUNTROWS</span> ( Employee ),
+    <span class="tok-fn">USERELATIONSHIP</span> ( <span class="tok-tbl">Employee</span><span class="tok-col">[TerminationDate]</span>, <span class="tok-tbl">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> )
+)
+
+Headcount =
+<span class="tok-kw">VAR</span> AsOf = <span class="tok-fn">MAX</span> ( <span class="tok-tbl">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> )
+<span class="tok-kw">RETURN</span>
+    <span class="tok-fn">CALCULATE</span> (
+        <span class="tok-fn">COUNTROWS</span> ( Employee ),
+        <span class="tok-fn">REMOVEFILTERS</span> ( <span class="tok-tbl">&#x27;Date&#x27;</span> ),
+        <span class="tok-tbl">Employee</span><span class="tok-col">[HireDate]</span> &lt;= AsOf,
+        <span class="tok-fn">OR</span> ( <span class="tok-fn">ISBLANK</span> ( <span class="tok-tbl">Employee</span><span class="tok-col">[TerminationDate]</span> ), <span class="tok-tbl">Employee</span><span class="tok-col">[TerminationDate]</span> &gt; AsOf )
+    )
+
+Headcount <span class="tok-kw">Start</span> of Period =
+<span class="tok-kw">VAR</span> StartDate = <span class="tok-fn">MIN</span> ( <span class="tok-tbl">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> ) - <span class="tok-num">1</span>
+<span class="tok-kw">RETURN</span>
+    <span class="tok-fn">CALCULATE</span> (
+        <span class="tok-fn">COUNTROWS</span> ( Employee ),
+        <span class="tok-fn">REMOVEFILTERS</span> ( <span class="tok-tbl">&#x27;Date&#x27;</span> ),
+        <span class="tok-tbl">Employee</span><span class="tok-col">[HireDate]</span> &lt;= StartDate,
+        <span class="tok-fn">OR</span> ( <span class="tok-fn">ISBLANK</span> ( <span class="tok-tbl">Employee</span><span class="tok-col">[TerminationDate]</span> ), <span class="tok-tbl">Employee</span><span class="tok-col">[TerminationDate]</span> &gt; StartDate )
+    )
+
+Avg Headcount = <span class="tok-fn">DIVIDE</span> ( <span class="tok-col">[Headcount Start of Period]</span> + <span class="tok-col">[Headcount]</span>, <span class="tok-num">2</span> )
+
+Attrition Rate = <span class="tok-fn">DIVIDE</span> ( <span class="tok-col">[Leavers]</span>, <span class="tok-col">[Avg Headcount]</span> )
+
+Active Employees =
+<span class="tok-fn">CALCULATE</span> ( <span class="tok-fn">COUNTROWS</span> ( Employee ), <span class="tok-tbl">Employee</span><span class="tok-col">[Status]</span> = <span class="tok-str">&quot;Active&quot;</span>, <span class="tok-fn">REMOVEFILTERS</span> ( <span class="tok-tbl">&#x27;Date&#x27;</span> ) )
+
+Avg <span class="tok-fn">Tenure</span> (Active) =
+<span class="tok-fn">CALCULATE</span> ( <span class="tok-fn">AVERAGE</span> ( <span class="tok-tbl">Employee</span><span class="tok-col">[Tenure Years]</span> ), <span class="tok-tbl">Employee</span><span class="tok-col">[Status]</span> = <span class="tok-str">&quot;Active&quot;</span>, <span class="tok-fn">REMOVEFILTERS</span> ( <span class="tok-tbl">&#x27;Date&#x27;</span> ) )
+
+Early Leavers % =
+<span class="tok-fn">DIVIDE</span> (
+    <span class="tok-fn">CALCULATE</span> ( <span class="tok-col">[Leavers]</span>, <span class="tok-tbl">Employee</span><span class="tok-col">[Tenure Years]</span> &lt; <span class="tok-num">1</span> ),
+    <span class="tok-col">[Leavers]</span>
+)
+
+Median Salary = <span class="tok-fn">MEDIAN</span> ( <span class="tok-tbl">Employee</span><span class="tok-col">[MonthlySalaryINR]</span> )</code></pre></div>
+<p><code>Attrition Rate</code> divides leavers in the period by the average of opening and closing headcount, the standard HR definition. For a year, this gives an annual rate; for a month, a monthly rate (multiply by 12 only if you clearly label it as annualised).</p>
+<h2 id="step-4-report">Step 4: Report</h2>
+<p><strong>Overview:</strong> KPIs (Active headcount, Leavers 2025, Attrition rate 2025, Avg tenure), headcount trend by month (line), leavers by quarter (column), attrition rate by department (bar, sorted), termination reasons (bar or donut).</p>
+<p><strong>Drivers page:</strong> a <strong>Key influencers</strong> visual analysing <code>Status</code> = <em>Left</em> by OverTime, JobSatisfaction, JobLevel, Age Band, Department, DistanceFromHomeKm and PerformanceRating. Add a <strong>decomposition tree</strong> of Leavers by Department → JobRole → OverTime.</p>
+<p><strong>Employee list:</strong> a table with conditional formatting, accessible only through drill-through.</p>
+<figure class="dash report" aria-label="Dashboard mock-up: HR Attrition Analysis">
+<div class="report-bar"><span class="file">HR Attrition Analysis</span><span>Overview page, built from the sample data</span></div>
+<div class="report-body">
+<div class="tile"><p class="tile-title">Active headcount</p><div class="kpi-value">1,116</div></div><div class="tile"><p class="tile-title">Leavers in 2025</p><div class="kpi-value">145</div></div><div class="tile"><p class="tile-title">Attrition rate 2025</p><div class="kpi-value">13.2%</div></div><div class="tile"><p class="tile-title">Avg tenure (yrs, active)</p><div class="kpi-value">3.8</div></div>
+<div class="tile tile-wide"><p class="tile-title">Leavers per quarter</p><div class="chart" data-chart="{&quot;title&quot;: &quot;Leavers per quarter&quot;, &quot;labels&quot;: [&quot;2023 Q1&quot;, &quot;2023 Q2&quot;, &quot;2023 Q3&quot;, &quot;2023 Q4&quot;, &quot;2024 Q1&quot;, &quot;2024 Q2&quot;, &quot;2024 Q3&quot;, &quot;2024 Q4&quot;, &quot;2025 Q1&quot;, &quot;2025 Q2&quot;, &quot;2025 Q3&quot;, &quot;2025 Q4&quot;], &quot;values&quot;: [38, 40, 35, 35, 37, 42, 50, 36, 38, 40, 36, 31], &quot;type&quot;: &quot;line&quot;}"></div></div>
+<div class="tile tile-half"><p class="tile-title">Attrition rate by department, 2025</p><div class="chart" data-chart="{&quot;title&quot;: &quot;Attrition rate by department, 2025&quot;, &quot;labels&quot;: [&quot;Customer Support&quot;, &quot;Human Resources&quot;, &quot;Finance&quot;, &quot;Operations&quot;, &quot;Engineering&quot;, &quot;Sales&quot;, &quot;Marketing&quot;], &quot;values&quot;: [25.8, 14.2, 12.0, 11.7, 11.5, 10.3, 5.9], &quot;fmt&quot;: &quot;pct1&quot;, &quot;type&quot;: &quot;bar&quot;}"></div></div>
+<div class="tile tile-half"><p class="tile-title">Why people leave (all time)</p><div class="chart" data-chart="{&quot;title&quot;: &quot;Why people leave (all time)&quot;, &quot;labels&quot;: [&quot;Better opportunity&quot;, &quot;Compensation&quot;, &quot;Work-life balance&quot;, &quot;Manager relationship&quot;, &quot;Relocation&quot;, &quot;Career change&quot;, &quot;Retirement&quot;], &quot;values&quot;: [321, 237, 166, 125, 110, 105, 20], &quot;type&quot;: &quot;donut&quot;}"></div></div>
+<div class="tile tile-wide"><p class="tile-title">2025 attrition: overtime vs none (%)</p><div class="chart" data-chart="{&quot;title&quot;: &quot;2025 attrition: overtime vs none (%)&quot;, &quot;labels&quot;: [&quot;Overtime&quot;, &quot;No overtime&quot;], &quot;values&quot;: [25.7, 10.3], &quot;fmt&quot;: &quot;pct1&quot;, &quot;type&quot;: &quot;bar&quot;}"></div></div>
+</div>
+<figcaption class="dash-cap">Every number above is computed from the downloadable CSVs, so your finished report should match it.</figcaption>
+</figure>
+<h2 id="insights-to-present">Insights to present</h2>
+<p>Measured for 2025 using average headcount (people employed at some point in the year):</p>
+<ul>
+<li><strong>Overall attrition</strong> was about <strong>12–13%</strong>, with 145 leavers.</li>
+<li><strong>Customer Support</strong> is the outlier at about <strong>24%</strong>, nearly double the company rate.</li>
+<li><strong>Overtime:</strong> employees who regularly work overtime left at about <strong>23%</strong> versus <strong>10%</strong> for those who do not.</li>
+<li><strong>Satisfaction:</strong> attrition is about <strong>21%</strong> for satisfaction score 1 versus <strong>10%</strong> for score 4.</li>
+<li><strong>Early exits:</strong> around <strong>31%</strong> of all leavers left within their first year, and <strong>53%</strong> within two years, which points to onboarding and early career support.</li>
+<li><strong>Reasons:</strong> <em>Better opportunity</em> and <em>Compensation</em> are the top recorded reasons.</li>
+</ul>
+<p><strong>Recommendation:</strong> focus on Customer Support workload (overtime) and first-year experience: workload balancing, a structured onboarding programme and a 6-month check-in. Track the effect on overtime share and 12-month retention.</p>
+<div class="callout callout-warning">
+<p class="callout-title">Talk about associations, not causes</p>
+<p>Overtime and low satisfaction are associated with leaving. They may share causes (difficult roles, specific managers). Present them as priorities to investigate and test.</p>
+</div>
+<h2 id="publish-it-to-your-portfolio">Publish it to your portfolio</h2>
+<p>Use the <a href="../course/11-job-readiness/github-portfolio.html">README template</a> with these sections: problem, insights (the five bullets above), model (Employee with role-playing dates), measures (Headcount, Leavers, Attrition Rate), features (key influencers, decomposition tree, OLS on salary), and screenshots. Mention that the data is synthetic.</p>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ul>
+<li><strong>Object-level security:</strong> create a role <em>Managers</em> where <code>Employee[MonthlySalaryINR]</code> has no access (Tabular Editor or TMDL), and test it.</li>
+<li><strong>Dynamic RLS</strong> so each department head sees only their department.</li>
+<li>A <strong>what-if parameter</strong> for “reduce overtime share by X%” estimating avoided leavers, clearly labelled as a scenario.</li>
+</ul>
+</article>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<div><strong>Power BI Analyst Course</strong><br>A free, self-paced path from first click to job-ready Power BI analyst. Code under MIT, lessons under CC BY 4.0. Not affiliated with or endorsed by Microsoft; Power BI and Microsoft Fabric are Microsoft trademarks.</div>
+<nav aria-label="Footer"><ul>
+<li><a href="../course/">Curriculum</a></li><li><a href="../projects/">Portfolio projects</a></li><li><a href="../exam/">PL-300 mock exam</a></li>
+<li><a href="../certificate/">Certificate</a></li><li><a href="../reference/study-plan.html">Study plan</a></li><li><a href="../reference/glossary.html">Glossary</a></li>
+<li><a href="../reference/dax-cheatsheet.html">DAX cheat sheet</a></li><li><a href="../reference/resources.html">Resources</a></li>
+<li><a href="https://github.com/aicodedecode/powerbi-analyst-course">Source on GitHub</a></li>
+</ul></nav>
+</div>
+</footer>
+<div id="live-region" class="sr-only" aria-live="polite"></div>
+<script src="../assets/js/course-data.js"></script>
+<script src="../assets/js/charts.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/learn.js"></script>
+</body>
+</html>

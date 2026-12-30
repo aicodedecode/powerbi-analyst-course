@@ -1,0 +1,24 @@
+{
+ "pages": 125,
+ "modules": 12,
+ "lessons": 80,
+ "quiz_questions": 105,
+ "exam_questions": 59,
+ "interview_questions": 115,
+ "self_check_questions": 163,
+ "interview_by_category": {
+  "Power BI fundamentals": 15,
+  "Power Query": 15,
+  "Data modeling": 15,
+  "DAX": 25,
+  "Power BI Service and security": 12,
+  "SQL": 15,
+  "Scenario-based": 12,
+  "Behavioural": 6
+ },
+ "projects": 7,
+ "dax_functions": 131,
+ "m_functions": 78,
+ "glossary_terms": 109,
+ "words": 36286
+}

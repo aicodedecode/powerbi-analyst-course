@@ -1,0 +1,415 @@
+## Power BI fundamentals
+Q: What is Power BI and what are its main components?
+A: Power BI is Microsoft's business intelligence platform for connecting to data, modeling it and sharing interactive reports. The main components are **Power BI Desktop** (build models and reports), the **Power BI Service** (publish, share, refresh, secure; part of Microsoft Fabric), **Power BI mobile apps**, **Power BI Report Builder** for paginated reports, and the **on-premises data gateway**. Inside Desktop the key engines are Power Query (data preparation), the VertiPaq/Analysis Services engine (the semantic model) and DAX (calculations).
+
+Q: What is a semantic model, and why was "dataset" renamed?
+A: A semantic model is the layer of tables, relationships, measures, hierarchies and security that reports query. Microsoft renamed datasets to semantic models in 2023 to reflect that the model adds business meaning on top of raw data and is reused by many reports, Excel and other tools, not just one report.
+
+Q: What is the difference between a report and a dashboard?
+A: A **report** has one or more interactive pages built on a single semantic model, created in Desktop or the Service. A **dashboard** is a single canvas in the Service with tiles pinned from one or more reports; it supports data alerts and Q&A but is less interactive. Most modern solutions focus on reports and use dashboards for at-a-glance monitoring or alerts.
+
+Q: Explain Import, DirectQuery, Direct Lake and Live connection.
+A: **Import** copies data into the in-memory model: fastest and full-featured, but only as fresh as the last refresh. **DirectQuery** sends queries to the source at view time: near real-time, slower, with some limitations. **Direct Lake** (Fabric) loads Delta tables from OneLake into memory on demand: near Import speed without a copy-on-refresh. A **Live connection** connects a report to an existing published semantic model or Analysis Services model, with no local model.
+
+Q: What are the main licence types in Power BI?
+A: **Free** (author in Desktop, personal use in My workspace), **Pro** (publish to shared workspaces and share; viewers also need Pro unless content is in capacity), **Premium Per User** (Pro plus capacity features per user), and **capacity** licences: Fabric F SKUs and legacy Premium P SKUs. Content in F64 or larger capacities can be viewed by free users.
+
+Q: What are implicit and explicit measures? Which should you use?
+A: An implicit measure is created automatically when you drag a numeric column into a visual (Sum of SalesAmount). An explicit measure is written in DAX with a name and format. Use explicit measures: they are reusable, documented, consistent, required by calculation groups, and make the model understandable for others and for Copilot.
+
+Q: What is the difference between Power BI Desktop and the Power BI Service?
+A: Desktop is a free Windows application for data preparation, modeling and report design. The Service is the cloud platform for publishing, sharing, apps, scheduled refresh, security (RLS assignment), governance, dashboards, subscriptions and collaboration. You can do some authoring in the Service, but complex modeling usually happens in Desktop.
+
+Q: What is a PBIP file and why would you use it?
+A: A Power BI Project saves the report and semantic model as folders of text files (TMDL for the model, PBIR JSON for the report) instead of one binary PBIX. It enables Git version control, readable diffs, code review, branching, and CI/CD with Fabric Git integration and deployment pipelines.
+
+Q: What are custom visuals and what are the risks?
+A: Custom visuals are additional visuals from AppSource or files (.pbiviz). They add chart types such as Gantt charts or box plots. Risks: uncertified visuals may send data externally, may break with updates, may not be accessible, and some organisations block them. Prefer built-in or certified visuals.
+
+Q: What are bookmarks used for?
+A: Bookmarks capture a page's state: filters, slicers, visual visibility, sort and drill state. With buttons they create toggles (chart versus table), guided stories, reset-filters buttons and custom navigation. You choose whether a bookmark captures data, display and current page, and whether it applies to all or selected visuals.
+
+Q: What is drill-through and how is it different from drill-down?
+A: **Drill-down** moves through levels of a hierarchy within the same visual (Year → Quarter → Month). **Drill-through** navigates to a different page filtered to the selected item, for example right-clicking a product to open a product detail page.
+
+Q: How do you make a report accessible?
+A: Add alt text to visuals, set a logical tab order in the Selection pane, ensure text contrast of at least 4.5:1, avoid relying only on colour (add labels, icons or markers), give every visual a clear title, use accessible themes, and test with keyboard navigation and Show as a table.
+
+Q: What is Q&A in Power BI?
+A: Q&A lets users type natural-language questions ("total sales by region last year") and get a visual. It relies on good table and column names and synonyms. Copilot extends this with generative AI for summaries, report pages and DAX.
+
+Q: What is the difference between a slicer and a filter in the filter pane?
+A: Both filter visuals. Slicers sit on the canvas, are obvious to users and can be synced across pages; the filter pane is tidier, supports Top N and advanced filters at visual, page and report level, and can be locked or hidden. Use slicers for the few filters users change often.
+
+Q: What is the role of the on-premises data gateway?
+A: It is a bridge that lets the Power BI Service and Fabric reach data on a private network (on-premises SQL Server, file shares) for scheduled refresh, DirectQuery and live connections. Standard mode is shared and centrally managed; personal mode is for one user's Import refresh. Cloud sources do not need a gateway.
+
+## Power Query
+Q: What is Power Query and where is it used?
+A: Power Query is the data connection and transformation engine used in Power BI Desktop, Excel, Dataflows Gen2 in Fabric and other Microsoft products. You record transformations as steps in the M language, and they are replayed on every refresh.
+
+Q: What is query folding and why does it matter?
+A: Query folding is when Power Query translates steps into a native query (usually SQL) so the source does the work. It makes refresh faster and lighter, is required for DirectQuery, and is required for incremental refresh to filter efficiently. You check it with View Native Query or the folding indicators. Steps like adding an index column or Table.Buffer often break folding, so do foldable steps first.
+
+Q: What is the difference between Merge and Append?
+A: **Merge** joins tables side by side on matching keys, adding columns (like SQL JOIN). **Append** stacks tables with the same columns, adding rows (like SQL UNION ALL).
+
+Q: Name the join kinds available in Merge Queries.
+A: Left outer, right outer, full outer, inner, left anti and right anti. Left anti is especially useful for finding orphan keys, for example sales rows with a ProductKey that does not exist in the product table.
+
+Q: What is the difference between Reference and Duplicate?
+A: **Duplicate** copies all steps into a new independent query. **Reference** creates a new query that starts from the output of the original, so changes to the original flow through. Reference is used for staging patterns: one query cleans the source, several others reference it.
+
+Q: When would you unpivot data?
+A: When values are spread across columns that represent one variable, such as months, years or metrics in column headers. Unpivoting creates attribute and value columns, giving a tidy table that relates to a date table and works with one measure. Use Unpivot Other Columns so new columns are handled automatically.
+
+Q: How do you handle errors in Power Query?
+A: First find out why they happen (Keep Errors, column quality). Fix the cause where possible, for example by changing type with the correct locale. Otherwise replace errors with null or a default, or use `try … otherwise` in a custom column. Remove error rows only when you are sure they are invalid, and document it.
+
+Q: What are parameters in Power Query used for?
+A: Parameters store values such as file paths, server names, environment names or dates. They make queries reusable, can be changed in the Service, drive deployment rules between environments, and are required for incremental refresh (RangeStart and RangeEnd).
+
+Q: How do you combine all files in a folder?
+A: Use Get data > Folder and Combine & Transform. Power Query creates a sample file, a transform-sample query, a function and a combined query. You edit the transform-sample query once and the function applies it to every file. Filter out temporary or differently structured files before combining.
+
+Q: What does "Enable load" do?
+A: It controls whether a query creates a table in the model. Disable it for staging and helper queries that other queries reference, to keep the model lean.
+
+Q: What is the difference between Table.Buffer and normal evaluation?
+A: Power Query evaluates lazily and may re-read sources. Table.Buffer loads a table into memory once, which can stabilise results (for example the order before removing duplicates) or speed up repeated lookups, but it breaks query folding and uses memory, so use it sparingly.
+
+Q: What are privacy levels?
+A: Settings (Private, Organizational, Public) on data sources that control whether Power Query may send data from one source to another when combining them. Incorrect levels can block merges or prevent folding; correctly set levels prevent data leaking between sources.
+
+Q: How do you create a custom function in M?
+A: Write a function expression such as `(price as number, discount as number) => price * (1 - discount)` as a query, or right-click a parameterised query and choose Create Function. Invoke it with Add Column > Invoke Custom Function or in a custom column.
+
+Q: What does the "each" keyword mean in M?
+A: `each` is shorthand for a single-parameter function whose parameter is `_`. `each [Quantity] > 2` is the same as `(_) => _[Quantity] > 2`; field access like `[Quantity]` refers to the current row's field.
+
+Q: How would you convert JSON from an API into a table?
+A: Use Web.Contents with Json.Document, convert the top-level list to a table, then expand record columns and nested lists step by step. For paginated APIs, use a function per page and List.Generate to loop until no more pages are returned.
+
+## Data modeling
+Q: What is a star schema and why is it recommended for Power BI?
+A: A star schema has a central fact table (events with keys and numbers) surrounded by dimension tables (descriptive attributes), related one-to-many. It suits the VertiPaq engine, keeps DAX simple, filters predictably, compresses well and is easy for users to understand.
+
+Q: What is the difference between a fact table and a dimension table?
+A: Fact tables store events or measurements at a defined grain (sales lines, calls), with foreign keys and numeric columns, and grow over time. Dimension tables store descriptive attributes (product, customer, date) with one row per item and a unique key, used for filtering and grouping.
+
+Q: Explain relationship cardinality options.
+A: One-to-many (the standard dimension-to-fact relationship), one-to-one (usually a sign tables should be merged), and many-to-many (both sides have duplicates; creates a limited relationship and needs care). Many-to-one is the same as one-to-many seen from the other side.
+
+Q: When would you use bidirectional cross-filtering?
+A: Rarely: for example a bridge table in a many-to-many pattern, or when dimension slicers must filter each other through a fact. It can create ambiguous paths and slow performance. Prefer single direction plus CROSSFILTER in specific measures, or measure-based slicer filters.
+
+Q: What is a role-playing dimension and how do you implement it?
+A: A dimension used for several roles in one fact, such as order date and ship date. Either create one date table with one active and other inactive relationships and use USERELATIONSHIP in measures, or duplicate the dimension (for example a Ship Date table) when users need to slice by both roles independently.
+
+Q: Why do you need a date table and what are its requirements?
+A: Time intelligence functions need a continuous date column. Requirements: one row per day, no gaps, unique dates, covering the whole range (usually full years), a Date-type column, and the table marked as a date table. It also provides consistent attributes like month, quarter and fiscal year.
+
+Q: How do you handle a many-to-many relationship?
+A: Prefer a shared dimension or a bridge table: for example Customer → CustomerSegment (bridge) ← Segment. For facts at different grains (targets by region-month), relate both to common dimensions at the appropriate level. Use TREATAS for virtual relationships when a physical one is not suitable.
+
+Q: What is the difference between a calculated column and a measure?
+A: A calculated column is computed per row at refresh, stored in memory and used for slicing, filtering or grouping. A measure is computed at query time in the current filter context and used for aggregations. Rule: if you need it on an axis or slicer, make a column; if you aggregate it, make a measure.
+
+Q: What is a snowflake schema and should you use it?
+A: A snowflake normalises dimensions into several tables (Product → Subcategory → Category). Power BI can handle it, but it adds relationships and complexity. Usually flatten into one dimension in Power Query, unless the hierarchy tables are very large or shared.
+
+Q: How do you reduce the size of a Power BI model?
+A: Remove unused columns and rows, especially high-cardinality ones; split date/time into date and time; reduce numeric precision; aggregate to a coarser grain if detail is not needed; turn off Auto date/time; use integer keys; avoid calculated columns on large facts; use incremental refresh. Measure with VertiPaq Analyzer.
+
+Q: What is a surrogate key and when do you create one?
+A: A meaningless integer key that identifies a dimension row. Create one when the natural key is text, composite, or unstable, for example combining City and State, or when tracking history in slowly changing dimensions. Integers compress better and make relationships faster.
+
+Q: What are slowly changing dimensions?
+A: Dimensions whose attributes change over time. Type 1 overwrites the old value (no history); Type 2 adds a new row with validity dates and a new surrogate key, preserving history so past sales stay attributed to the old attribute (for example the region a customer belonged to at the time).
+
+Q: What does "Assume referential integrity" do?
+A: In DirectQuery, it lets Power BI use inner joins instead of outer joins between tables, which is faster. Only enable it when every fact key is guaranteed to exist in the dimension; otherwise rows silently disappear.
+
+Q: What is a limited relationship?
+A: A relationship where the engine cannot guarantee a unique one side: many-to-many relationships, or relationships across source groups in composite models. It uses inner-join semantics, does not add a blank row for unmatched values, and some functions behave differently across it.
+
+Q: What is the blank row in a dimension and why does it appear?
+A: When fact rows contain keys that do not exist in the dimension, Power BI adds a virtual blank row to the dimension so totals still match. Visuals show "(Blank)". Fix the data (orphan keys) or map unknowns to an explicit "Unknown" member.
+
+## DAX
+Q: What is the difference between row context and filter context?
+A: **Filter context** is the set of filters applied when a measure is evaluated (from visuals, slicers, filters and CALCULATE). **Row context** is the current row during a calculated column or an iterator; it does not filter other tables by itself. CALCULATE converts row context to filter context (context transition).
+
+Q: What does CALCULATE do?
+A: CALCULATE evaluates an expression in a modified filter context. Filter arguments add or replace filters on columns; modifiers like REMOVEFILTERS, KEEPFILTERS, USERELATIONSHIP and CROSSFILTER change how filters behave; and when called in a row context it performs context transition.
+
+Q: Explain context transition with an example.
+A: When CALCULATE runs inside a row context, the current row becomes a filter. In a calculated column on Product, `SUM ( Sales[SalesAmount] )` returns total sales on every row, but `CALCULATE ( SUM ( Sales[SalesAmount] ) )` returns each product's sales. Every measure reference is implicitly wrapped in CALCULATE, so `SUMX ( Customer, [Total Sales] )` evaluates each customer's sales.
+
+Q: What is the difference between SUM and SUMX?
+A: SUM adds a single column. SUMX iterates a table, evaluates an expression per row, then sums the results, so it handles row-level calculations such as quantity × price. SUM(col) is equivalent to SUMX(table, col).
+
+Q: What is the difference between ALL, ALLEXCEPT, ALLSELECTED and REMOVEFILTERS?
+A: **ALL** returns all rows or values ignoring filters (and removes filters as a CALCULATE modifier). **REMOVEFILTERS** is the clearer modifier-only version. **ALLEXCEPT** removes filters from all columns of a table except the listed ones. **ALLSELECTED** removes filters coming from inside the visual but keeps outer filters such as slicers, for percentage-of-selected calculations.
+
+Q: Why use DIVIDE instead of the / operator?
+A: DIVIDE handles division by zero or blank by returning blank (or an alternate result), avoiding errors and infinity, and is optimised for this. The / operator is fine when the denominator can never be zero, such as a constant.
+
+Q: What are variables in DAX and why use them?
+A: VAR defines a named value or table evaluated once in the context where it is defined; RETURN outputs the result. Variables improve readability, avoid repeated calculations and help debugging. Note they are not re-evaluated inside a later CALCULATE.
+
+Q: Write a measure for year-to-date sales and prior-year sales.
+A: Assuming a marked date table:
+
+```dax
+Sales YTD = TOTALYTD ( [Total Sales], 'Date'[Date] )
+Sales PY = CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+Sales YoY % = DIVIDE ( [Total Sales] - [Sales PY], [Sales PY] )
+```
+
+Q: How do you calculate a fiscal year-to-date ending 31 March?
+A: Use the year-end argument: `CALCULATE ( [Total Sales], DATESYTD ( 'Date'[Date], "3-31" ) )` or `TOTALYTD ( [Total Sales], 'Date'[Date], "3-31" )`.
+
+Q: How do you calculate a rolling 3-month average?
+A: Sum the last three months and divide by the number of months in the window:
+
+```dax
+Sales R3M Avg =
+DIVIDE (
+    CALCULATE ( [Total Sales], DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -3, MONTH ) ),
+    CALCULATE ( DISTINCTCOUNT ( 'Date'[Year Month] ), DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -3, MONTH ) )
+)
+```
+
+Q: How do you calculate a percentage of the grand total?
+A: Divide the measure by the same measure with filters removed:
+
+```dax
+% of Total = DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], REMOVEFILTERS ( Product ) ) )
+```
+
+Use ALLSELECTED instead to make it a percentage of what the user has selected.
+
+Q: How do you rank products by sales?
+A: Use RANKX over the products, and hide the total row:
+
+```dax
+Product Rank =
+IF ( ISINSCOPE ( Product[ProductName] ),
+     RANKX ( ALLSELECTED ( Product[ProductName] ), [Total Sales], , DESC, Dense ) )
+```
+
+Q: What is the difference between VALUES and DISTINCT?
+A: Both return distinct values in context. VALUES can include the blank row added when a relationship has unmatched keys; DISTINCT does not. VALUES can also be used with a table argument to return rows including the blank row.
+
+Q: What does USERELATIONSHIP do?
+A: It activates an existing inactive relationship for the duration of a CALCULATE, for example to calculate sales by ship date when the active relationship uses order date.
+
+Q: What does TREATAS do?
+A: It applies the values of a table expression as filters on columns of another table, creating a virtual relationship. Common for budget versus actual where facts are at different grains, or when a physical relationship would be ambiguous.
+
+Q: What are semi-additive measures? Give an example.
+A: Measures that add across some dimensions but not time, such as inventory or account balances. Across time, use the closing (or opening, or average) value: `CALCULATE ( SUM ( Inventory[Qty] ), LASTNONBLANK ( 'Date'[Date], CALCULATE ( SUM ( Inventory[Qty] ) ) ) )`.
+
+Q: What are calculation groups and why use them?
+A: A calculation group contains calculation items (YTD, PY, YoY %) that apply to whichever measure is in context through SELECTEDMEASURE(). They eliminate measure explosion (one item instead of one measure per base measure), support dynamic format strings, and can be created in Desktop's model view or Tabular Editor.
+
+Q: What are field parameters?
+A: A feature that creates a table listing measures or columns so a slicer can switch which fields a visual uses, for example toggling a chart between Sales, Margin and Orders, or between Region and Category on the axis.
+
+Q: What is the difference between FILTER and a simple CALCULATE filter argument?
+A: `CALCULATE ( [M], Sales[Channel] = "Online" )` filters a column and replaces existing filters on it; it is efficient. `FILTER ( Sales, … )` iterates a whole table and keeps existing filters; it is flexible (measures, OR across columns) but slower. Filter columns, not tables, where possible.
+
+Q: What does KEEPFILTERS do?
+A: It makes a CALCULATE filter intersect with existing filters on the same column instead of replacing them. For example, in a matrix by category, `CALCULATE ( [Sales], KEEPFILTERS ( Product[Category] = "Electronics" ) )` returns blank for other categories rather than Electronics sales on every row.
+
+Q: How do you count customers who bought in both 2024 and 2025?
+A: Intersect the customer lists:
+
+```dax
+Retained Customers =
+COUNTROWS (
+    INTERSECT (
+        CALCULATETABLE ( VALUES ( Sales[CustomerKey] ), 'Date'[Year] = 2024 ),
+        CALCULATETABLE ( VALUES ( Sales[CustomerKey] ), 'Date'[Year] = 2025 )
+    )
+)
+```
+
+Q: What are window functions in DAX?
+A: OFFSET, WINDOW, INDEX, RANK and ROWNUMBER work on rows relative to the current one within an ordered, optionally partitioned set, like SQL window functions. They make previous-period, moving-average and first/last calculations easy, including for custom orderings.
+
+Q: What is SELECTEDVALUE used for?
+A: It returns the single value of a column in the current context, or an alternate result if there are several or none. Common uses: dynamic titles, disconnected parameter tables, and SWITCH-based measure selection.
+
+Q: How do you debug a DAX measure that returns the wrong number?
+A: Reproduce the cell's filter context in the DAX query view or DAX Studio with CALCULATETABLE and ROW; break the measure into variables and return each in turn; check relationships, blanks and data types; use Performance Analyzer's copied query; compare with a manual calculation on a small filtered dataset.
+
+Q: How do you show "Top 5 and Others" in a chart?
+A: Create a table of product names plus an "Others" row (not related to the model), compute the top N set with TOPN, return each top product's value for its row, and for "Others" calculate the measure over all products EXCEPT the top N. Combine with a numeric parameter to make N dynamic.
+
+## Power BI Service and security
+Q: What are the workspace roles and their permissions?
+A: **Admin** (everything including access management), **Member** (edit, share, publish and update apps, add lower roles), **Contributor** (create and edit content, cannot share or manage access) and **Viewer** (view only). RLS applies only to Viewers.
+
+Q: How do you implement row-level security?
+A: Create roles in Desktop with DAX filters (Modeling > Manage roles), for example `[Region] = "South"` for static RLS or a mapping table filtered by `USERPRINCIPALNAME()` for dynamic RLS. Test with View as. Publish, then assign users or security groups to roles on the semantic model's Security page.
+
+Q: What is the difference between static and dynamic RLS?
+A: Static RLS hard-codes values in each role (one role per region). Dynamic RLS uses one role that filters based on the signed-in user, typically through a security mapping table and USERPRINCIPALNAME(). Dynamic RLS scales and is easier to maintain.
+
+Q: What is object-level security?
+A: OLS hides tables or columns (for example salary) from specific roles so their users cannot see or query them. It is configured on roles with Tabular Editor or TMDL and enforced by the Service.
+
+Q: How does scheduled refresh work and what are the limits?
+A: In semantic model settings you set times and frequency; Pro allows up to 8 refreshes per day, Premium/PPU/Fabric up to 48. Valid credentials are required and a gateway for on-premises sources. Refresh history shows failures; owners get failure emails.
+
+Q: What is incremental refresh and how do you configure it?
+A: It refreshes only recent partitions of large tables. Create RangeStart and RangeEnd DateTime parameters, filter the table on them (the filter must fold), define the policy (archive N years, refresh last N days, optional real-time DirectQuery and change detection) and publish. The Service manages partitions.
+
+Q: What is a deployment pipeline?
+A: A Fabric/Power BI feature that connects workspaces as Development, Test and Production stages, compares them and deploys changed items, with deployment rules to change data sources or parameters per stage. It enables controlled releases.
+
+Q: How do you distribute content to a large audience?
+A: Publish a workspace app with audiences assigned to security groups; use RLS for row-level restrictions; put the workspace in a capacity if viewers have free licences; optionally embed in Teams or SharePoint. Avoid sharing individual reports to many people.
+
+Q: What are sensitivity labels?
+A: Microsoft Purview Information Protection labels (for example Confidential) applied to Power BI items. They show how content should be handled and can travel with exports to Excel, PowerPoint and PDF, applying protection. Admins can enforce mandatory labels and inheritance.
+
+Q: What is the difference between Promoted and Certified content?
+A: Promoted means the owner considers it ready to share; anyone with write permission can promote. Certified means an authorised reviewer has confirmed it meets organisational standards; only people allowed by admins can certify.
+
+Q: What is Build permission?
+A: Permission on a semantic model that lets users create new reports and analyses on it (in Desktop, the Service or Excel) without being able to edit the model. Essential for self-service on certified models.
+
+Q: What is Microsoft Fabric and how does Power BI fit in?
+A: Fabric is Microsoft's unified analytics platform covering data integration, engineering, warehousing, data science, real-time analytics and Power BI, all on OneLake storage and shared capacity. Power BI is the visualization and semantic modeling experience; Direct Lake models read lakehouse and warehouse Delta tables directly.
+
+## SQL
+Q: What is the difference between WHERE and HAVING?
+A: WHERE filters rows before grouping; HAVING filters groups after aggregation, so it can use aggregate functions such as `HAVING SUM(SalesAmount) > 100000`.
+
+Q: Explain the different types of JOIN.
+A: INNER JOIN returns matching rows; LEFT JOIN returns all left rows with matches or NULLs; RIGHT JOIN the reverse; FULL OUTER JOIN all rows from both; CROSS JOIN every combination. A LEFT JOIN with `WHERE right.key IS NULL` finds rows without a match.
+
+Q: What is the difference between UNION and UNION ALL?
+A: UNION combines result sets and removes duplicates (requiring a sort or hash step); UNION ALL keeps all rows and is faster. Use UNION ALL unless you need de-duplication.
+
+Q: What is the difference between ROW_NUMBER, RANK and DENSE_RANK?
+A: For values 100, 90, 90, 80: ROW_NUMBER gives 1, 2, 3, 4 (unique, ties broken arbitrarily), RANK gives 1, 2, 2, 4 (gaps after ties), DENSE_RANK gives 1, 2, 2, 3 (no gaps).
+
+Q: Write a query to find the second highest salary.
+A: Using DENSE_RANK handles ties:
+
+```sql
+SELECT DISTINCT MonthlySalaryINR
+FROM (
+    SELECT MonthlySalaryINR,
+           DENSE_RANK() OVER (ORDER BY MonthlySalaryINR DESC) AS rnk
+    FROM hr_employees
+) AS t
+WHERE rnk = 2;
+```
+
+Q: How do you find duplicate records?
+A: Group by the columns that should be unique and keep groups with more than one row:
+
+```sql
+SELECT CustomerKey, COUNT(*) AS Cnt
+FROM sales_customers
+GROUP BY CustomerKey
+HAVING COUNT(*) > 1;
+```
+
+Q: Write a query for the top 3 products per category.
+A: Rank within each category in a CTE, then filter:
+
+```sql
+WITH r AS (
+    SELECT p.Category, p.ProductName, SUM(o.SalesAmount) AS Revenue,
+           ROW_NUMBER() OVER (PARTITION BY p.Category ORDER BY SUM(o.SalesAmount) DESC) AS rn
+    FROM sales_orders o JOIN sales_products p ON p.ProductKey = o.ProductKey
+    GROUP BY p.Category, p.ProductName
+)
+SELECT Category, ProductName, Revenue FROM r WHERE rn <= 3;
+```
+
+Q: How do you calculate a running total in SQL?
+A: With a window function: `SUM(Revenue) OVER (ORDER BY MonthStart ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)`. Add `PARTITION BY` to restart, for example per year.
+
+Q: What are LAG and LEAD?
+A: Window functions that return a value from a previous (LAG) or following (LEAD) row in an ordered set, for period-over-period comparisons: `LAG(Revenue, 1) OVER (ORDER BY MonthStart)`.
+
+Q: What is a CTE and when do you use it?
+A: A common table expression (`WITH name AS (…)`) names a subquery for readability and reuse within one statement. It is useful for multi-step logic, filtering on window function results and recursive queries such as hierarchies.
+
+Q: What is the difference between a view and a table?
+A: A table stores data. A view stores a query and returns its result when queried; it encapsulates logic, can simplify and secure access, and is a good source for Power BI because it folds and keeps transformations upstream.
+
+Q: How do NULLs behave in SQL?
+A: NULL means unknown: comparisons with NULL are unknown, so use IS NULL / IS NOT NULL; aggregates like SUM and AVG ignore NULLs; COUNT(*) counts rows but COUNT(col) skips NULLs; COALESCE replaces NULL with a value.
+
+Q: What is the difference between COUNT(*), COUNT(column) and COUNT(DISTINCT column)?
+A: COUNT(*) counts rows; COUNT(column) counts non-NULL values in the column; COUNT(DISTINCT column) counts unique non-NULL values.
+
+Q: What is an index and how does it help?
+A: An index is a data structure that speeds up lookups and joins on columns, at the cost of storage and slower writes. Clustered indexes define row order; nonclustered indexes are separate structures; columnstore indexes compress columns and suit analytical queries, including DirectQuery from Power BI.
+
+Q: How would you calculate month-over-month growth in SQL?
+A: Aggregate by month in a CTE, then use LAG: `(Revenue - LAG(Revenue) OVER (ORDER BY MonthStart)) * 1.0 / NULLIF(LAG(Revenue) OVER (ORDER BY MonthStart), 0)`.
+
+## Scenario-based
+Q: A report is slow. How do you troubleshoot it?
+A: Use Performance Analyzer to find slow visuals and whether time is in DAX query, visual display or other. For DAX, copy the query to DAX Studio and check server timings (storage versus formula engine). Check model size with VertiPaq Analyzer. Fix the model first (remove columns, reduce cardinality, star schema, single-direction relationships), then DAX (filter columns not tables, variables, avoid iterating facts with measures), then visuals (fewer visuals per page, fewer data points).
+
+Q: Your total does not equal the sum of the rows. Why?
+A: Measures are recalculated at the total level in the total's filter context, not summed. Ratios, distinct counts and measures with IF logic behave this way by design. If the business wants the sum of row values, use SUMX over the row items: `SUMX ( VALUES ( Product[ProductName] ), [Measure] )`.
+
+Q: A stakeholder says your numbers do not match their Excel report. What do you do?
+A: Stay neutral and investigate: agree on definitions (gross or net, order date or invoice date, which statuses count), filters, time zones and refresh timing; reconcile a small sample row by row; check for duplicates, missing rows or join fan-out. Document the agreed definition and add it to measure descriptions.
+
+Q: How would you design a dashboard for a CEO?
+A: Clarify the decisions it supports and the 5–7 KPIs that matter; show KPIs against target and prior year at the top, one or two trends, and exceptions (what is off track and why); keep it to one page with drill-through for detail; use plain titles that state insights; make it mobile-friendly and fast; refresh on a cadence that matches their decisions.
+
+Q: Data arrives in a new Excel file each month with the same layout. How do you automate it?
+A: Store files in a SharePoint or OneDrive folder, use the Folder or SharePoint Folder connector with Combine & Transform, build the transformation on the sample file, and schedule refresh in the Service (no gateway needed for SharePoint). Filter out non-matching files and add error handling for schema changes.
+
+Q: Regional managers must only see their region, executives see all. How?
+A: Dynamic RLS: a mapping table of user emails and regions, a role filtering the Region dimension with USERPRINCIPALNAME(), and a separate role with no filter for executives (or include executives with an "All" flag). Assign security groups in the Service, distribute through an app, and test with View as and Test as role.
+
+Q: The source table has 500 million rows. How do you model it?
+A: Consider Direct Lake if the data is in Fabric; otherwise Import with incremental refresh, removing unneeded columns and reducing granularity; or DirectQuery for detail with Import aggregation tables and dual-mode dimensions. Choose based on freshness needs, query patterns and capacity size.
+
+Q: Users want to compare sales against a target that only exists by month and region. How?
+A: Load targets as a separate fact at month × region grain, relate it to the Date table (via a month-start date) and a Region dimension shared with sales, and compute % of target with measures. Avoid showing targets at day or store level, or allocate them explicitly with a documented rule.
+
+Q: How do you handle a requirement to show the "last refresh time" on a report?
+A: Add a query in Power Query that returns `DateTimeZone.UtcNow()` (or local time) as a one-row table, load it, and show it in a card with a measure, labelled with the time zone. It updates on every refresh.
+
+Q: A DAX measure works in a card but gives wrong results in a matrix by month. What might be wrong?
+A: The measure may ignore or overwrite the month filter (for example CALCULATE with ALL on the date table), rely on a missing or unmarked date table, use the wrong date relationship, or compute at the wrong grain. Reproduce one cell in the DAX query view and check the filter context step by step.
+
+Q: How do you make a slicer show only items that have data?
+A: Add a visual-level filter on the slicer: a measure such as Total Sales is not blank. This respects other slicers without making relationships bidirectional.
+
+Q: You inherit a model with 200 measures and no documentation. What do you do first?
+A: Export measures with INFO.VIEW.MEASURES() or Tabular Editor, check which are used by reports (usage metrics, report-level analysis), organise into display folders, add descriptions, remove duplicates and dead measures after confirming with owners, and move the model to PBIP and Git so future changes are tracked.
+
+## Behavioural
+Q: Tell me about a time you turned data into a business decision.
+A: Use STAR. Situation: for example, support satisfaction was falling. Task: find the cause. Action: built a Power BI analysis linking CSAT to wait times, first-contact resolution and hour of day; found midday queues and unresolved technical calls drove low scores. Result: shift patterns changed, abandonment fell and CSAT rose. Quantify the result and your personal contribution.
+
+Q: How do you handle conflicting requests from two stakeholders?
+A: Clarify each request's goal and urgency, look for a shared solution (one report with two views, or a common definition), make trade-offs visible with effort and impact, and escalate to the person who owns priorities when needed. Confirm the decision in writing.
+
+Q: Describe a mistake you made in a report and how you handled it.
+A: Choose a real, small example: a measure double-counted because of a join fan-out. Explain how you noticed (a reconciliation), how you informed users quickly and transparently, how you fixed it, and what you changed to prevent it (validation checks, peer review, a reconciliation page).
+
+Q: How do you explain a technical concept to a non-technical audience?
+A: Start from their decision and use their language; use one simple analogy; show the answer before the method; use a clear visual; check understanding and invite questions. For example, explaining filter context as "every number on the page is calculated with the filters that apply to that exact spot".
+
+Q: How do you keep your Power BI skills up to date?
+A: Follow the monthly Power BI feature updates and the Fabric blog, Microsoft Learn, community experts and user groups; practise new features in personal projects; renew the PL-300 certification annually; and share what I learn with colleagues.
+
+Q: Why do you want to work as a Power BI analyst?
+A: Give a specific, honest answer that links your background to the work: you enjoy turning messy data into clear answers, you have built projects that show it, and you want to have an impact on decisions in this company's domain. Mention something specific about the company and the role.

@@ -1,0 +1,132 @@
+# NAME | Category | Syntax | Description
+SUM | Aggregation | SUM ( Sales[SalesAmount] ) | Adds all numbers in a column in the current filter context.
+AVERAGE | Aggregation | AVERAGE ( Sales[SalesAmount] ) | Arithmetic mean of a column, ignoring blanks.
+MIN | Aggregation | MIN ( Sales[OrderDate] ) | Smallest value in a column (or of two values).
+MAX | Aggregation | MAX ( Sales[OrderDate] ) | Largest value in a column (or of two values).
+COUNT | Aggregation | COUNT ( Sales[OrderID] ) | Counts non-blank values in a column.
+COUNTA | Aggregation | COUNTA ( Customer[Segment] ) | Counts non-blank values of any type.
+COUNTROWS | Aggregation | COUNTROWS ( Sales ) | Counts rows in a table. Preferred way to count records.
+COUNTBLANK | Aggregation | COUNTBLANK ( Calls[CSAT] ) | Counts blank values in a column.
+DISTINCTCOUNT | Aggregation | DISTINCTCOUNT ( Sales[CustomerKey] ) | Number of distinct values, for example unique customers.
+DISTINCTCOUNTNOBLANK | Aggregation | DISTINCTCOUNTNOBLANK ( Sales[CustomerKey] ) | Distinct count excluding blank.
+SUMX | Iterator | SUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] ) | Evaluates an expression for each row of a table and sums the results.
+AVERAGEX | Iterator | AVERAGEX ( VALUES ( Customer[CustomerKey] ), [Total Sales] ) | Average of an expression evaluated per row, for example per customer.
+MINX | Iterator | MINX ( VALUES ( 'Date'[Year Month] ), [Total Sales] ) | Minimum of an expression over a table.
+MAXX | Iterator | MAXX ( VALUES ( 'Date'[Year Month] ), [Total Sales] ) | Maximum of an expression over a table; for example the best month.
+COUNTX | Iterator | COUNTX ( Sales, Sales[Discount] ) | Counts rows where the expression is not blank.
+CONCATENATEX | Iterator | CONCATENATEX ( VALUES ( Product[Category] ), Product[Category], ", " ) | Joins text from each row with a delimiter; great for dynamic titles.
+RANKX | Iterator | RANKX ( ALL ( Product[ProductName] ), [Total Sales], , DESC, Dense ) | Rank of the current item against a table by an expression.
+PRODUCTX | Iterator | PRODUCTX ( Returns, 1 + Returns[Rate] ) | Multiplies an expression over rows; used for compounding.
+CALCULATE | Filter | CALCULATE ( [Total Sales], Store[Region] = "South" ) | Evaluates an expression in a modified filter context. Triggers context transition.
+CALCULATETABLE | Filter | CALCULATETABLE ( VALUES ( Product[ProductName] ), Product[Category] = "Fashion" ) | Table version of CALCULATE.
+FILTER | Filter | FILTER ( VALUES ( Product[ProductKey] ), [Total Sales] > 100000 ) | Returns rows of a table that meet a condition; iterates row by row.
+ALL | Filter | ALL ( Product[Category] ) | Returns all values ignoring filters; as a CALCULATE modifier, removes filters.
+ALLEXCEPT | Filter | ALLEXCEPT ( Store, Store[Region] ) | Removes filters from all columns of a table except the listed ones.
+ALLSELECTED | Filter | ALLSELECTED ( Product[Category] ) | Removes filters from inside the visual, keeps filters from outside it (slicers).
+ALLNOBLANKROW | Filter | ALLNOBLANKROW ( Product ) | Like ALL but excludes the blank row added for invalid relationships.
+REMOVEFILTERS | Filter | REMOVEFILTERS ( Product[Category] ) | CALCULATE modifier that removes filters; clearer alias of ALL as a modifier.
+KEEPFILTERS | Filter | KEEPFILTERS ( Product[Category] = "Electronics" ) | Intersects a filter with existing filters instead of replacing them.
+VALUES | Filter | VALUES ( Product[Category] ) | Distinct values visible in the current context (may include the blank row).
+DISTINCT | Filter | DISTINCT ( Product[Category] ) | Distinct values, excluding the blank row added by invalid relationships.
+SELECTEDVALUE | Filter | SELECTEDVALUE ( Store[Region], "All regions" ) | The single value in context, or an alternate result when there are several.
+HASONEVALUE | Filter | HASONEVALUE ( Store[Region] ) | TRUE when exactly one value of the column is in context.
+ISFILTERED | Filter | ISFILTERED ( Product[Category] ) | TRUE when the column is directly filtered.
+ISCROSSFILTERED | Filter | ISCROSSFILTERED ( Product ) | TRUE when the column or table is filtered directly or through relationships.
+ISINSCOPE | Filter | ISINSCOPE ( Product[ProductName] ) | TRUE when the column is the current level of a hierarchy in a visual; hides totals in ranking measures.
+USERELATIONSHIP | Relationship | USERELATIONSHIP ( Sales[ShipDate], 'Date'[Date] ) | Activates an inactive relationship inside CALCULATE.
+CROSSFILTER | Relationship | CROSSFILTER ( Sales[ProductKey], Product[ProductKey], Both ) | Changes the cross-filter direction of a relationship inside CALCULATE.
+RELATED | Relationship | RELATED ( Product[Category] ) | Fetches a value from the one side of a relationship in a row context.
+RELATEDTABLE | Relationship | RELATEDTABLE ( Sales ) | Returns the related rows on the many side for the current row.
+TREATAS | Relationship | TREATAS ( VALUES ( Store[Region] ), Targets[Region] ) | Applies the values of one column as filters on another column: a virtual relationship.
+LOOKUPVALUE | Relationship | LOOKUPVALUE ( Product[UnitCost], Product[ProductKey], Sales[ProductKey] ) | Looks up a value by matching columns, without a relationship.
+TOTALYTD | Time intelligence | TOTALYTD ( [Total Sales], 'Date'[Date], "3-31" ) | Year-to-date value; optional fiscal year-end date.
+TOTALQTD | Time intelligence | TOTALQTD ( [Total Sales], 'Date'[Date] ) | Quarter-to-date value.
+TOTALMTD | Time intelligence | TOTALMTD ( [Total Sales], 'Date'[Date] ) | Month-to-date value.
+DATESYTD | Time intelligence | DATESYTD ( 'Date'[Date], "3-31" ) | Dates from the start of the (fiscal) year to the last date in context.
+DATESQTD | Time intelligence | DATESQTD ( 'Date'[Date] ) | Dates from the start of the quarter to the last date in context.
+DATESMTD | Time intelligence | DATESMTD ( 'Date'[Date] ) | Dates from the start of the month to the last date in context.
+SAMEPERIODLASTYEAR | Time intelligence | SAMEPERIODLASTYEAR ( 'Date'[Date] ) | The dates in context shifted back one year; for prior-year comparisons.
+DATEADD | Time intelligence | DATEADD ( 'Date'[Date], -1, MONTH ) | Shifts the dates in context by a number of days, months, quarters or years.
+PARALLELPERIOD | Time intelligence | PARALLELPERIOD ( 'Date'[Date], -1, YEAR ) | Returns whole periods shifted, for example all of last year.
+DATESINPERIOD | Time intelligence | DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -3, MONTH ) | A contiguous range of dates of a given length; rolling windows.
+DATESBETWEEN | Time intelligence | DATESBETWEEN ( 'Date'[Date], DATE ( 2025, 1, 1 ), MAX ( 'Date'[Date] ) ) | Dates between two dates, inclusive.
+PREVIOUSMONTH | Time intelligence | PREVIOUSMONTH ( 'Date'[Date] ) | All dates in the previous month relative to the first date in context.
+PREVIOUSYEAR | Time intelligence | PREVIOUSYEAR ( 'Date'[Date] ) | All dates in the previous year.
+NEXTMONTH | Time intelligence | NEXTMONTH ( 'Date'[Date] ) | All dates in the next month.
+FIRSTDATE | Time intelligence | FIRSTDATE ( 'Date'[Date] ) | The first date in context, as a table.
+LASTDATE | Time intelligence | LASTDATE ( 'Date'[Date] ) | The last date in context, as a table.
+LASTNONBLANK | Time intelligence | LASTNONBLANK ( 'Date'[Date], [On Hand (sum)] ) | Last date for which the expression is not blank; closing balances.
+FIRSTNONBLANK | Time intelligence | FIRSTNONBLANK ( 'Date'[Date], [On Hand (sum)] ) | First date for which the expression is not blank; opening balances.
+CLOSINGBALANCEMONTH | Time intelligence | CLOSINGBALANCEMONTH ( [Stock], 'Date'[Date] ) | Value at the last date of the month in context.
+OPENINGBALANCEYEAR | Time intelligence | OPENINGBALANCEYEAR ( [Stock], 'Date'[Date] ) | Value at the end of the previous year.
+DATE | Date and time | DATE ( 2025, 3, 31 ) | Creates a date from year, month and day.
+TODAY | Date and time | TODAY () | Current date (refreshes with each query).
+YEAR | Date and time | YEAR ( 'Date'[Date] ) | Year of a date.
+MONTH | Date and time | MONTH ( 'Date'[Date] ) | Month number 1 to 12.
+QUARTER | Date and time | QUARTER ( 'Date'[Date] ) | Quarter number 1 to 4.
+WEEKDAY | Date and time | WEEKDAY ( 'Date'[Date], 2 ) | Day of week; return type 2 makes Monday = 1.
+WEEKNUM | Date and time | WEEKNUM ( 'Date'[Date], 21 ) | Week number; type 21 follows ISO 8601.
+EOMONTH | Date and time | EOMONTH ( 'Date'[Date], 0 ) | Last day of the month, offset by a number of months.
+EDATE | Date and time | EDATE ( 'Date'[Date], -12 ) | Same day a number of months before or after.
+DATEDIFF | Date and time | DATEDIFF ( Sales[OrderDate], Sales[ShipDate], DAY ) | Difference between two dates in the given interval.
+CALENDAR | Date and time | CALENDAR ( DATE ( 2023, 1, 1 ), DATE ( 2025, 12, 31 ) ) | Table with one row per date between two dates.
+CALENDARAUTO | Date and time | CALENDARAUTO ( 3 ) | Date table covering all dates in the model, optional fiscal year-end month.
+IF | Logical | IF ( [Total Sales] > [Target Amount], "Ahead", "Behind" ) | Returns one value if a condition is true, another if false.
+SWITCH | Logical | SWITCH ( TRUE (), [M] >= 0.4, "High", [M] >= 0.2, "Mid", "Low" ) | Multi-branch logic; with TRUE() evaluates conditions in order.
+AND | Logical | AND ( [A] > 0, [B] > 0 ) | TRUE if both are true; the && operator does the same.
+OR | Logical | OR ( [A] > 0, [B] > 0 ) | TRUE if either is true; the double-pipe operator does the same.
+NOT | Logical | NOT ( ISBLANK ( [Total Sales] ) ) | Reverses a logical value.
+COALESCE | Logical | COALESCE ( [Total Sales], 0 ) | First argument that is not blank.
+IFERROR | Logical | IFERROR ( [A] / [B], BLANK () ) | Returns an alternative if an expression errors. Prefer DIVIDE for division.
+ISBLANK | Information | ISBLANK ( [Total Sales] ) | TRUE if a value is blank.
+USERPRINCIPALNAME | Information | USERPRINCIPALNAME () | Signed-in user's UPN (usually email); dynamic row-level security.
+USERNAME | Information | USERNAME () | Domain and user name of the current user.
+SELECTEDMEASURE | Information | SELECTEDMEASURE () | The measure being evaluated, inside a calculation item.
+SELECTEDMEASURENAME | Information | SELECTEDMEASURENAME () | Name of the measure being evaluated, inside a calculation item.
+NAMEOF | Information | NAMEOF ( [Total Sales] ) | Name of a column or measure as text; used by field parameters.
+DIVIDE | Math | DIVIDE ( [Profit], [Sales], 0 ) | Safe division that returns blank or an alternate result on zero.
+ROUND | Math | ROUND ( [Margin %], 3 ) | Rounds to a number of digits.
+INT | Math | INT ( 3.7 ) | Rounds down to an integer.
+ABS | Math | ABS ( [Variance] ) | Absolute value.
+MOD | Math | MOD ( 10, 3 ) | Remainder after division.
+MEDIAN | Statistical | MEDIAN ( Employee[MonthlySalaryINR] ) | Middle value of a column.
+MEDIANX | Statistical | MEDIANX ( VALUES ( Customer[CustomerKey] ), [Total Sales] ) | Median of an expression over a table.
+PERCENTILE.INC | Statistical | PERCENTILE.INC ( Calls[WaitSeconds], 0.9 ) | Percentile of a column, inclusive.
+PERCENTILEX.INC | Statistical | PERCENTILEX.INC ( Calls, Calls[WaitSeconds], 0.9 ) | Percentile of an expression over a table.
+STDEV.S | Statistical | STDEV.S ( Demand[UnitsDemanded] ) | Sample standard deviation.
+STDEV.P | Statistical | STDEV.P ( Demand[UnitsDemanded] ) | Population standard deviation.
+VAR.S | Statistical | VAR.S ( Demand[UnitsDemanded] ) | Sample variance.
+FORMAT | Text | FORMAT ( [Total Sales], "₹#,0" ) | Converts a value to formatted text. Returns text: use for labels and titles only.
+CONCATENATE | Text | CONCATENATE ( "FY", 'Date'[Year] ) | Joins two text values; the & operator is more flexible.
+LEFT | Text | LEFT ( Product[ProductName], 3 ) | First characters of a text.
+RIGHT | Text | RIGHT ( 'Date'[Year], 2 ) | Last characters of a text.
+MID | Text | MID ( Sales[OrderID], 3, 6 ) | Characters from the middle of a text.
+LEN | Text | LEN ( Customer[CustomerName] ) | Number of characters.
+UPPER | Text | UPPER ( Store[City] ) | Converts text to upper case.
+SEARCH | Text | SEARCH ( "Pro", Product[ProductName], 1, 0 ) | Position of text (case-insensitive), with a not-found value.
+SUBSTITUTE | Text | SUBSTITUTE ( Store[StoreName], " Central", "" ) | Replaces text.
+TRIM | Text | TRIM ( Customer[CustomerName] ) | Removes extra spaces.
+ADDCOLUMNS | Table | ADDCOLUMNS ( VALUES ( Customer[CustomerKey] ), "@Sales", [Total Sales] ) | Adds calculated columns to a table expression.
+SELECTCOLUMNS | Table | SELECTCOLUMNS ( Product, "Name", Product[ProductName] ) | Returns only chosen and renamed columns.
+SUMMARIZE | Table | SUMMARIZE ( Sales, Product[Category], 'Date'[Year] ) | Distinct combinations of grouping columns. Add values with ADDCOLUMNS.
+SUMMARIZECOLUMNS | Table | SUMMARIZECOLUMNS ( 'Date'[Year], "Sales", [Total Sales] ) | Grouped table with measures; what visuals generate. Best for queries.
+GROUPBY | Table | GROUPBY ( T, T[Group], "@Max", MAXX ( CURRENTGROUP (), T[Value] ) ) | Groups a table and aggregates with CURRENTGROUP; useful on virtual tables.
+TOPN | Table | TOPN ( 5, ALL ( Product[ProductName] ), [Total Sales], DESC ) | Top N rows of a table by an expression.
+CROSSJOIN | Table | CROSSJOIN ( VALUES ( Store[Region] ), VALUES ( 'Date'[Year] ) ) | Every combination of rows from tables.
+UNION | Table | UNION ( T1, T2 ) | Stacks tables with the same columns.
+EXCEPT | Table | EXCEPT ( ALL ( Product[ProductName] ), TopProducts ) | Rows in the first table that are not in the second.
+INTERSECT | Table | INTERSECT ( T1, T2 ) | Rows present in both tables.
+GENERATE | Table | GENERATE ( VALUES ( Product[Category] ), TOPN ( 3, … ) ) | For each row of the first table, evaluates the second and combines them.
+GENERATESERIES | Table | GENERATESERIES ( 0, 0.5, 0.05 ) | Table of numbers in a series; what-if parameters.
+DATATABLE | Table | DATATABLE ( "Band", STRING, { { "Low" }, { "High" } } ) | Inline static table.
+ROW | Table | ROW ( "Sales", [Total Sales] ) | A one-row table; handy in DAX queries.
+OFFSET | Window | OFFSET ( -1, ALLSELECTED ( 'Date'[Year Month] ), ORDERBY ( 'Date'[Year Month] ) ) | A row a number of positions before or after the current one.
+WINDOW | Window | WINDOW ( -2, REL, 0, REL, ALLSELECTED ( 'Date'[Year Month] ), ORDERBY ( 'Date'[Year Month] ) ) | A range of rows relative to the current one; moving windows.
+INDEX | Window | INDEX ( 1, ALLSELECTED ( Product[ProductName] ), ORDERBY ( [Total Sales], DESC ) ) | The row at an absolute position, for example the top product.
+RANK | Window | RANK ( DENSE, ALLSELECTED ( Product[ProductName] ), ORDERBY ( [Total Sales], DESC ) ) | Rank of the current row, with tie handling over several columns.
+ROWNUMBER | Window | ROWNUMBER ( ALLSELECTED ( Product[ProductName] ), ORDERBY ( [Total Sales], DESC ) ) | Unique sequential number of the current row.
+RUNNINGSUM | Visual calculation | RUNNINGSUM ( [Total Sales] ) | Running total along the visual's axis (visual calculations only).
+MOVINGAVERAGE | Visual calculation | MOVINGAVERAGE ( [Total Sales], 3 ) | Moving average over a number of rows in the visual.
+PREVIOUS | Visual calculation | PREVIOUS ( [Total Sales] ) | Value from the previous row of the visual.
+COLLAPSE | Visual calculation | COLLAPSE ( [Total Sales], ROWS ) | Value at the parent level of the visual's hierarchy; percent of parent.
+INFO.VIEW.MEASURES | Information | EVALUATE INFO.VIEW.MEASURES () | Lists the model's measures with expressions; documentation in DAX query view.

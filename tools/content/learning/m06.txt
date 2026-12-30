@@ -1,0 +1,285 @@
+@@ time-intelligence
+why: "How are we doing versus last year?" is the question every manager asks. YTD and year-over-year measures appear in almost every real report and in most interview tasks.
+goals: Write YTD, QTD and MTD measures, including a fiscal year | Compare with the prior year using SAMEPERIODLASTYEAR or DATEADD | Avoid the incomplete-period trap in growth figures
+hint: If a time intelligence measure returns blank or the same value everywhere, check that the date table is marked and related to the fact table.
+mistake: Comparing a part year with a full year :: In March, "2026 sales versus 2025 sales" compares three months with twelve, so growth looks like -75%. Compare to the same dates last year (year to date versus prior year to date), up to the last date that has data.
+faded: Finish the fiscal year-to-date measure for an Indian fiscal year that ends on 31 March.
+```dax
+Sales FYTD =
+CALCULATE ( [Total Sales], DATESYTD ( 'Date'[Date], ___ ) )
+```
+answer: The second argument of `DATESYTD` is the year-end date as text, "3-31" for 31 March.
+```dax
+Sales FYTD =
+CALCULATE ( [Total Sales], DATESYTD ( 'Date'[Date], "3-31" ) )
+```
+Q: Which measure returns sales for the same period one year earlier?
+* `CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )`
+- `CALCULATE ( [Total Sales], 'Date'[Year] = YEAR ( TODAY () ) - 1 )`
+- `[Total Sales] - 1`
+- `TOTALYTD ( [Total Sales], 'Date'[Date] )`
+E: SAMEPERIODLASTYEAR shifts the dates in the current context back one year, so it works for any month, quarter or year in the visual.
+Q: Your time intelligence measures return blank. What should you check first?
+- The visual type
+* That a proper date table exists, is marked as a date table and is related to the fact
+- That the measure is in a display folder
+- The report theme
+E: Time intelligence functions work on a continuous date column. Without a proper date table they cannot shift or accumulate dates.
+
+@@ rolling-periods
+why: Monthly figures are noisy. Rolling averages and running totals show the real trend, and "last 30 days" views are common on operational dashboards.
+goals: Build a rolling 3-month total and average | Calculate last 30 days relative to the latest data | Write a running (cumulative) total
+hint: For "rolling", the anchor is `MAX ( 'Date'[Date] )` in the current context, and DATESINPERIOD goes back from there.
+mistake: Anchoring "last 30 days" on TODAY() :: If the data was last refreshed a week ago, the last seven of your 30 days are empty and the number drops. Anchor on the last date that has sales, unless the business really wants calendar days.
+faded: Finish the rolling 3-month total.
+```dax
+Sales Rolling 3M =
+CALCULATE (
+    [Total Sales],
+    DATESINPERIOD ( 'Date'[Date], ___ ( 'Date'[Date] ), ___, MONTH )
+)
+```
+answer: `DATESINPERIOD` starts at the last visible date and goes back three months (-3).
+```dax
+Sales Rolling 3M =
+CALCULATE (
+    [Total Sales],
+    DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -3, MONTH )
+)
+```
+Q: What is a running total?
+- The total for the selected month only
+* The sum of all values from the first date up to the current date
+- The average of the last three months
+- The total divided by the number of months
+E: A running (cumulative) total keeps adding as time moves forward, for example sales from 1 January to each day.
+Q: Why might a rolling 3-month average divide by 3 incorrectly in the first months of the data?
+* There may be fewer than three months of data before them, so dividing by 3 understates the average
+- DATESINPERIOD does not work in January
+- The date table is too long
+- AVERAGE always divides by 3
+E: In the first months, fewer than three months exist. Averaging over the months that have data (for example with AVERAGEX over months) avoids this.
+
+@@ semi-additive
+why: Bank balances, stock on hand and headcount cannot be added across time. Getting them right is a classic finance and supply-chain requirement and a known PL-300 topic.
+goals: Explain why balances are semi-additive | Return the closing and opening balance for any period | Count headcount from start and end dates
+hint: Ask what the total for a month should mean: the last day's value (closing), the first day's (opening) or an average. Then write that.
+mistake: Summing stock snapshots across days :: Adding daily stock levels for a month gives 30 times the real stock. Sum across warehouses and products, but take the last (or average) snapshot across dates.
+faded: Finish the closing stock measure so it returns the stock on the last date that has data.
+```dax
+Closing Stock =
+CALCULATE (
+    [On Hand (sum)],
+    ___ ( 'Date'[Date], [On Hand (sum)] )
+)
+```
+answer: `LASTNONBLANK` finds the last date in context where the measure is not blank, so missing weekend snapshots do not return blank.
+```dax
+Closing Stock =
+CALCULATE (
+    [On Hand (sum)],
+    LASTNONBLANK ( 'Date'[Date], [On Hand (sum)] )
+)
+```
+Q: Which measure is semi-additive?
+- Sales amount
+- Number of orders
+* Inventory on hand
+- Units sold
+E: Inventory can be added across products and warehouses but not across time. Sales and units add up across every dimension.
+Q: Why use LASTNONBLANK instead of LASTDATE for closing stock?
+* LASTDATE returns the last calendar date even if no snapshot exists that day, which can give blank
+- LASTNONBLANK is faster on every model
+- LASTDATE does not exist in DAX
+- LASTNONBLANK sums all dates
+E: Snapshots may be missing for some days (weekends, the current month). LASTNONBLANK finds the last date that actually has a value.
+
+@@ ranking-topn
+why: "Top 10 products", "rank stores by growth" and "show the rest as Others" are among the most requested report features. They also show interviewers you understand context.
+goals: Rank items with RANKX and RANK | Show the top N with TOPN or a visual filter | Make N dynamic with a parameter
+hint: If every row ranks 1, the table you rank over is filtered to one row. Use ALL or ALLSELECTED on the column you rank by.
+mistake: Ranking over a filtered table :: `RANKX ( VALUES ( Product[ProductName] ), [Total Sales] )` in a matrix by product sees only the current product, so every row is rank 1. Rank over `ALLSELECTED ( Product[ProductName] )` or `ALL ( ... )`.
+faded: Finish the rank so it compares each product with all products the user can see, and stays blank on total rows.
+```dax
+Product Rank =
+IF (
+    ___ ( Product[ProductName] ),
+    RANKX ( ___ ( Product[ProductName] ), [Total Sales], , DESC, Dense )
+)
+```
+answer: `ISINSCOPE` is true only on product rows, so totals stay blank; `ALLSELECTED` ranks against all selected products.
+```dax
+Product Rank =
+IF (
+    ISINSCOPE ( Product[ProductName] ),
+    RANKX ( ALLSELECTED ( Product[ProductName] ), [Total Sales], , DESC, Dense )
+)
+```
+Q: What does the Dense option in RANKX do with ties?
+* Ties share a rank and the next rank is the next number (1, 2, 2, 3)
+- Ties get different ranks at random
+- Ties are skipped
+- The next rank skips numbers (1, 2, 2, 4)
+E: Dense ranking leaves no gaps after ties. The default (Skip) gives 1, 2, 2, 4.
+Q: What is the simplest way to show only the top 5 products in one visual?
+- Write a calculated table
+* Use a Top N filter on the product field in the Filters pane, by Total Sales
+- Delete the other products
+- Use a slicer with five items
+E: The visual-level Top N filter is quick and needs no DAX. Use DAX when you need Top N plus Others or a dynamic N.
+
+@@ calculation-groups
+why: Without calculation groups, ten base measures times six time variants means sixty measures to maintain. Calculation groups are how professional models stay small, and they are on the PL-300 skills list.
+goals: Create a calculation group with YTD, PY and YoY items | Use SELECTEDMEASURE in calculation items | Set format strings per item
+hint: Build it with one measure first (Total Sales). When it works, the same items apply to every measure automatically.
+mistake: Forgetting the format string of a percentage item :: A YoY % item inherits the measure's format, so 0.12 shows as ₹0. Set a format string expression such as "0.0%" on percentage items.
+faded: Finish the YTD calculation item so it works for whatever measure is in the visual.
+```dax
+CALCULATE ( ___ (), DATESYTD ( 'Date'[Date] ) )
+```
+answer: `SELECTEDMEASURE ()` stands for the measure in the visual, so this one item gives YTD for every measure.
+```dax
+CALCULATE ( SELECTEDMEASURE (), DATESYTD ( 'Date'[Date] ) )
+```
+Q: What problem do calculation groups solve?
+* The explosion of near-identical measures (Sales YTD, Margin YTD, Orders YTD...)
+- Slow data refresh
+- Row-level security
+- Missing relationships
+E: One calculation item applies a pattern (such as YTD) to any measure, so you do not write a copy for each.
+Q: Inside a calculation item, what does SELECTEDMEASURE() return?
+- The first measure in the model
+* The measure currently being evaluated in the visual
+- The measure selected in a slicer of measure names
+- A list of all measures
+E: SELECTEDMEASURE() is a placeholder for whichever measure the calculation item is applied to.
+
+@@ field-parameters
+why: Users love "pick a metric" and "pick a dimension" buttons, and they replace many near-duplicate pages. Field parameters make this a five-minute job.
+goals: Create a measure switcher with field parameters | Create a dimension switcher | Add a dynamic title that names the current choice
+hint: Create field parameters from Modeling > New parameter > Fields; Power BI writes the table and adds a slicer for you.
+mistake: Leaving the default title on a switched visual :: When users switch the metric, the title still says "Total Sales by Category". Add a dynamic title measure with SELECTEDVALUE so the title always matches the choice.
+Q: What does a field parameter let report users do?
+* Switch which measures or columns a visual uses, with a slicer
+- Edit the model in the Service
+- Change data types
+- Write DAX
+E: A field parameter is a small table of fields; selecting one in a slicer swaps the field in the visual.
+Q: Before field parameters, how was a measure switcher usually built?
+- With a calculated column
+* With a disconnected table of names and a SWITCH ( SELECTEDVALUE ( ... ) ) measure
+- With a bookmark per measure only
+- It was not possible
+E: The SWITCH pattern still works and is useful when you need custom logic, but field parameters need no DAX for the basic case.
+
+@@ window-functions
+why: Previous-row comparisons, moving averages and "best month" used to need complex DAX. Window functions and visual calculations make them shorter, and newer interview tasks expect you to know they exist.
+goals: Use OFFSET to compare with the previous row | Use WINDOW for a moving average | Know when a visual calculation is simpler than a model measure
+hint: Window functions need a sorted relation: always give ORDERBY, and include the sort column in the table you pass.
+mistake: Forgetting ORDERBY or using a column that sorts wrongly :: Ordering by Year Month text sorts "2025-10" before "2025-2" if the format is not padded. Order by a numeric Year Month Number column.
+Q: Which function returns a value from a row a fixed number of positions before or after the current one?
+* OFFSET
+- INDEX
+- RANKX
+- TOPN
+E: OFFSET ( -1, ... ) moves one row back in the sorted relation, for example the previous month.
+Q: When is a visual calculation a good choice?
+- When many reports must reuse the same calculation
+* For a quick calculation on what one visual shows, such as a running sum of its rows
+- For row-level security
+- For data cleaning
+E: Visual calculations live in one visual and work on its data. Reusable logic belongs in model measures.
+
+@@ virtual-tables
+why: Questions like "how many repeat customers?" or "how many new customers this month?" need tables built inside a measure. This is where intermediate DAX becomes advanced.
+goals: Build a virtual table with ADDCOLUMNS and VALUES | Count repeat and new customers | Use SUMMARIZECOLUMNS and GENERATESERIES where they fit
+hint: Build the virtual table first and test it in the DAX query view with EVALUATE, then wrap it in COUNTROWS or SUMX.
+mistake: Forgetting CALCULATE inside ADDCOLUMNS :: Inside ADDCOLUMNS there is a row context, not a filter context. `"@Orders", DISTINCTCOUNT ( Sales[OrderID] )` counts all orders for every customer. Wrap it in CALCULATE so each row becomes a filter.
+faded: Finish the measure that counts customers with more than one order.
+```dax
+Repeat Customers =
+VAR CustOrders =
+    ADDCOLUMNS (
+        VALUES ( Customer[CustomerKey] ),
+        "@Orders", ___ ( DISTINCTCOUNT ( Sales[OrderID] ) )
+    )
+RETURN
+    COUNTROWS ( FILTER ( CustOrders, [@Orders] ___ 1 ) )
+```
+answer: CALCULATE performs context transition so each customer gets their own order count; then keep customers with more than one.
+```dax
+Repeat Customers =
+VAR CustOrders =
+    ADDCOLUMNS (
+        VALUES ( Customer[CustomerKey] ),
+        "@Orders", CALCULATE ( DISTINCTCOUNT ( Sales[OrderID] ) )
+    )
+RETURN
+    COUNTROWS ( FILTER ( CustOrders, [@Orders] > 1 ) )
+```
+Q: What is a virtual table?
+* A table created inside a DAX expression that exists only while the measure is calculated
+- A table hidden in Model view
+- A table loaded with DirectQuery
+- A table in Power Query that is not loaded
+E: Virtual tables are built on the fly (with VALUES, FILTER, ADDCOLUMNS and so on) and are not stored in the model.
+Q: Which function creates a table of numbers for a what-if parameter?
+- CALENDAR
+* GENERATESERIES
+- SELECTCOLUMNS
+- ROW
+E: GENERATESERIES ( start, end, step ) returns a one-column table of values, which is what a numeric what-if parameter uses.
+
+@@ dax-query-view
+why: Testing a measure in a query before adding it to the model saves time and catches mistakes early. It is also how experienced developers debug numbers that "look wrong".
+goals: Write an EVALUATE query with SUMMARIZECOLUMNS | Test a new measure with DEFINE MEASURE | Debug a measure by returning its parts
+hint: Start every query with EVALUATE and a table expression. To see a single value, wrap it in ROW ( "Name", [Measure] ).
+mistake: Using EVALUATE with a scalar :: `EVALUATE [Total Sales]` fails because EVALUATE needs a table. Use `EVALUATE ROW ( "Sales", [Total Sales] )` or `EVALUATE { [Total Sales] }`.
+faded: Finish the query so it shows sales by year and category.
+```dax
+___
+SUMMARIZECOLUMNS (
+    'Date'[Year],
+    Product[Category],
+    "Sales", [Total Sales]
+)
+```
+answer: Every DAX query starts with EVALUATE followed by a table expression.
+```dax
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Date'[Year],
+    Product[Category],
+    "Sales", [Total Sales]
+)
+```
+Q: What does DEFINE MEASURE do in a DAX query?
+* Creates a measure only for that query, so you can test it before adding it to the model
+- Adds the measure to the model permanently
+- Deletes an existing measure
+- Formats a measure
+E: Query-scoped measures are a safe way to try ideas. The DAX query view can also update the model with them when you are ready.
+Q: What must follow EVALUATE?
+- A measure name
+* A table expression
+- A column reference only
+- A number
+E: EVALUATE returns a table, so it needs a table expression such as SUMMARIZECOLUMNS, FILTER or ROW.
+
+@@ performance-tuning
+why: "The report is slow" is a common ticket. Being able to find whether the visual, the DAX or the model is the problem, and fix it, is a senior skill that sets you apart in interviews.
+goals: Find the slowest visual with Performance Analyzer | Read storage engine and formula engine timings in DAX Studio | Find the largest columns with VertiPaq Analyzer
+hint: Measure first. Copy the slowest visual's query from Performance Analyzer into DAX Studio and run it with Server Timings on.
+mistake: Optimising before measuring :: Rewriting DAX at random wastes hours. Performance Analyzer often shows the real problem is one visual with too many data points, or a model column, not the measure you suspected.
+Q: Which tool shows how long each visual takes to render, split into DAX query, visual display and other?
+* Performance Analyzer
+- VertiPaq Analyzer
+- Tabular Editor
+- Power Query editor
+E: Performance Analyzer (in Desktop, Optimize ribbon) records timings for each visual on the page.
+Q: VertiPaq Analyzer shows one column uses 60% of the model size. It is an order datetime with seconds. What is the best fix?
+- Hide the column
+* Split it into a Date column and a lower-precision time column, or remove the time if not needed
+- Add an index to it
+- Convert it to text
+E: High cardinality causes poor compression. Reducing unique values shrinks the model and speeds up queries.

@@ -1,0 +1,8 @@
+DepartmentID,DepartmentName,PrimaryLocation
+D01,Engineering,Bengaluru
+D02,Sales,Mumbai
+D03,Customer Support,Hyderabad
+D04,Finance,Mumbai
+D05,Human Resources,Pune
+D06,Marketing,Delhi
+D07,Operations,Chennai

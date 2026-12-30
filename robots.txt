@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /powerbi-analyst-course/tests/
+Disallow: /powerbi-analyst-course/tools/
+
+Sitemap: https://aicodedecode.github.io/powerbi-analyst-course/sitemap.xml

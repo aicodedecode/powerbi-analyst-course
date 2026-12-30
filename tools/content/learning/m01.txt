@@ -1,0 +1,105 @@
+@@ data-types
+why: Wrong data types cause the most common "my numbers look wrong" problems at work: totals that will not sum, dates that sort as text, and keys that do not match. Checking types first saves hours.
+goals: Name the data types Power BI uses | Explain how a wrong type breaks sorting, sums and relationships | Classify columns as categorical, numeric or temporal
+hint: For each column ask: will I add it up, count it, filter by it or put it on a time axis? The answer usually tells you the type.
+Q: A column of PIN codes like 560001 is stored as Whole number. What is the best type?
+- Decimal number, for precision
+* Text, because you never add or average PIN codes, and leading zeros must stay
+- Date
+- Whole number is correct
+E: Codes that look numeric (PIN codes, phone numbers, IDs with leading zeros) are labels, not quantities. Store them as text.
+Q: Order dates were loaded as text. What is a likely symptom?
+- The file will not load at all
+* Dates sort alphabetically (for example 10-Jan before 2-Jan) and time intelligence does not work
+- Totals become larger
+- Nothing changes
+E: Text sorts character by character, and date functions need a real Date type. Convert the column to Date in Power Query.
+
+@@ tidy-data
+why: Most Excel files you receive at work are built for reading, not analysis: months across columns, merged headers, totals in rows. Recognising untidy data and fixing its shape is a daily task.
+goals: Spot the three signs of untidy data | Explain why a wide month-by-column table should be unpivoted | State the grain of a table in one sentence
+hint: Say the grain out loud: "one row per ___ per ___". If you cannot finish the sentence, the table is probably not tidy yet.
+mistake: Keeping a "Total" row inside the data :: Files from finance often include subtotal and grand total rows. If you load them, every sum counts some values twice. Filter those rows out in Power Query and let Power BI calculate totals.
+Q: A budget sheet has columns Region, Jan, Feb, Mar ... Dec. What should you do before analysis?
+- Nothing, it is ready
+* Unpivot the month columns into two columns: Month and Budget
+- Pivot the Region column
+- Delete the months you do not need
+E: Each month is a value of one variable (Month), not a separate variable. Unpivoting gives one row per region per month, which Power BI filters and sums easily.
+Q: What does "grain" mean?
+- The file size of a table
+* What one row of a table represents, for example one row per order line
+- The number of columns
+- How often the data refreshes
+E: The grain is the level of detail of one row. Mixing grains in one table (orders and monthly targets together) leads to wrong totals.
+
+@@ star-schema-intuition
+why: Interviewers often ask "what is a star schema and why use it?". It is also the single design choice that makes DAX simpler and reports faster.
+goals: Tell a fact table from a dimension table | Draw a simple star for sales data | Explain why the star works well in Power BI
+hint: Facts are events you count or add up (sales, calls). Dimensions describe them (who, what, where, when).
+mistake: One giant flat table :: Putting customer, product and date details on every sales row feels simple, but the model grows larger, measures get harder and you cannot add a second fact table (like targets) cleanly. Split it into facts and dimensions.
+Q: Which of these is a dimension table?
+- Sales order lines
+- Daily website visits
+* Product, with category, brand and colour
+- Call records with duration
+E: Dimensions describe the who, what, where and when. Product describes what was sold; the others are events (facts).
+Q: In a star schema, how do dimensions usually relate to the fact table?
+* One-to-many: one product row relates to many sales rows
+- Many-to-many, always
+- One-to-one
+- They are not related; you use VLOOKUP
+E: Each dimension has one row per key (one row per product), and the fact table has many rows for that key. Filters flow from the "one" side to the "many" side.
+
+@@ basic-stats
+why: Managers ask "what is a typical order?" or "how long do customers usually wait?". Picking median or percentiles instead of the mean for skewed data is the difference between a useful answer and a misleading one.
+goals: Choose between mean, median and mode | Describe spread with percentiles | Explain why correlation does not prove causation
+hint: Plot a histogram first. If it has a long tail to the right, report the median and a percentile, not just the mean.
+faded: Complete this measure so it returns the median wait time of answered calls (the 50th percentile).
+```dax
+Wait Time Median (sec) =
+PERCENTILEX.INC (
+    FILTER ( Calls, Calls[Abandoned] = "No" ),
+    Calls[WaitSeconds],
+    ___
+)
+```
+answer: The median is the 50th percentile, so the last argument is 0.5. `MEDIANX ( FILTER ( Calls, Calls[Abandoned] = "No" ), Calls[WaitSeconds] )` gives the same result.
+```dax
+Wait Time Median (sec) =
+PERCENTILEX.INC (
+    FILTER ( Calls, Calls[Abandoned] = "No" ),
+    Calls[WaitSeconds],
+    0.5
+)
+```
+Q: Order values are mostly ₹500 to ₹2,000, with a few orders of ₹2 lakh. Which number best describes a typical order?
+- The mean
+* The median
+- The maximum
+- The range
+E: A few very large orders pull the mean up. The median is the middle value and is not affected by extreme values.
+Q: Stores with more staff have higher sales. What can you conclude?
+- More staff causes more sales
+- Sales cause stores to hire staff
+* The two are correlated; you need more evidence to say why
+- Staff numbers have no effect
+E: Bigger stores may simply have both more staff and more customers. Correlation shows a pattern, not a cause.
+
+@@ excel-skills
+why: Most companies still run on Excel, and many Power BI jobs start with "we have this spreadsheet". Knowing what transfers lets you move fast and explain Power BI in terms your colleagues already understand.
+goals: Map pivot tables, lookups and SUMIFS to their Power BI equivalents | Explain the shift from cell references to columns and measures | Pick the Excel skills worth practising
+hint: When stuck, ask "how would I do this with a pivot table?" The Power BI answer is usually a matrix visual plus a measure.
+mistake: Rebuilding VLOOKUP columns in the fact table :: Excel habit says "look up the category onto every sales row". In Power BI, a relationship between Sales and Product does this without copying data. Only merge columns in Power Query when you really need them in the fact table.
+Q: What replaces dozens of SUMIFS formulas in Power BI?
+- A calculated column for each condition
+* One measure, which recalculates for every cell of a visual based on its filters
+- Copying the data into many tables
+- A VLOOKUP in Power Query
+E: A measure such as `Total Sales = SUM ( Sales[SalesAmount] )` is evaluated in each cell's filter context, so one formula answers every region, month and product.
+Q: Which Excel feature uses the same engine and language as Power Query in Power BI?
+* Get & Transform (Power Query in Excel)
+- Conditional formatting
+- Goal Seek
+- Macros (VBA)
+E: Power Query in Excel and in Power BI is the same engine with the same M language, so the skills transfer directly.

@@ -1,0 +1,109 @@
+Aggregation :: Combining many values into one, such as a sum, average or count. Also a Power BI feature: a pre-summarised table that answers queries faster.
+ALLSELECTED :: A DAX function that removes filters coming from inside a visual while keeping filters from slicers and the filter pane. Used for "percentage of what is selected".
+Analyze in Excel :: A Power BI Service feature that opens an Excel pivot table connected live to a published semantic model.
+App (workspace app) :: A packaged, read-only collection of reports and dashboards from a workspace, distributed to audiences.
+Append :: A Power Query operation that stacks the rows of two or more tables with the same columns.
+Applied steps :: The list of transformations recorded for a Power Query query, replayed on every refresh.
+Audience (app) :: A group within a workspace app that sees a chosen subset of the app's content.
+Auto date/time :: A Power BI option that creates hidden date tables for every date column. Usually turned off in favour of one proper date table.
+Bidirectional filter :: A relationship whose filters flow both ways. Use sparingly; it can create ambiguity and slow queries.
+Bookmark :: A saved state of a report page (filters, slicers, visibility) that buttons can switch to.
+Bridge table :: A table that resolves a many-to-many relationship, such as customer-to-segment memberships.
+Build permission :: Permission to create new content on a semantic model without editing it.
+CALCULATE :: The DAX function that evaluates an expression in a modified filter context. The most important function in DAX.
+Calculated column :: A DAX column computed row by row at refresh time and stored in the model.
+Calculated table :: A table defined by a DAX expression and computed at refresh time.
+Calculation group :: A model object whose items (such as YTD or PY) apply to whichever measure is in a visual, using SELECTEDMEASURE().
+Capacity :: Dedicated compute and memory bought by an organisation (Fabric F SKUs or Power BI Premium P SKUs).
+Cardinality (relationship) :: Whether each side of a relationship has unique values: one-to-many, one-to-one or many-to-many.
+Cardinality (column) :: The number of distinct values in a column. High cardinality increases model size.
+Certified :: An endorsement showing content has been reviewed and meets organisational standards.
+Composite model :: A semantic model that combines storage modes, or extends a published model with local tables.
+Conditional formatting :: Formatting (colour, icons, data bars) that changes with the data.
+Context transition :: The conversion of a row context into an equivalent filter context, performed by CALCULATE and by every measure reference.
+Copilot :: Generative AI assistance in Power BI and Fabric for creating report pages, narratives, DAX and summaries.
+Cross-filter direction :: The direction filters flow across a relationship: single or both.
+Cross-highlighting :: The default interaction where selecting data in one visual highlights related data in others.
+Dashboard :: A single-page canvas of tiles pinned from reports in the Power BI Service, supporting alerts.
+Data category :: A column property (City, Country, URL, Latitude…) that tells Power BI how to interpret values.
+Data model :: See semantic model.
+Dataflow Gen2 :: Power Query Online in Microsoft Fabric that loads data to destinations such as lakehouses and warehouses.
+Data alert :: A Service notification when a dashboard tile value crosses a threshold.
+DAX :: Data Analysis Expressions, the formula language for measures, calculated columns and queries in Power BI.
+DAX query view :: A Power BI Desktop view for writing and running DAX queries with EVALUATE.
+DAX Studio :: A free tool for writing, testing and tuning DAX queries and inspecting model storage.
+Decomposition tree :: An AI visual that breaks a measure down across dimensions step by step.
+Deployment pipeline :: A Power BI and Fabric feature that promotes content between development, test and production workspaces.
+Dimension table :: A table describing the who, what, where and when (products, customers, dates) with one row per item.
+Direct Lake :: A Fabric storage mode that reads Delta tables from OneLake directly into memory without import refresh.
+DirectQuery :: A storage mode that leaves data in the source and sends queries to it at report time.
+Drill-through :: Navigating from a data point to a detail page filtered to that item.
+Dual mode :: A table storage mode that acts as Import or DirectQuery depending on the query.
+Dynamic format string :: A DAX expression that sets a measure's format depending on context.
+Dynamic RLS :: Row-level security that filters data based on the signed-in user, usually with USERPRINCIPALNAME().
+Endorsement :: Marking content as Promoted or Certified so people can find trusted items.
+Explicit measure :: A named DAX measure created by the author, as opposed to an implicit measure from dragging a column.
+Fabric :: Microsoft Fabric, the unified analytics platform that includes Power BI, data engineering, warehousing and real-time analytics.
+Fact table :: A table recording events or measurements (sales, calls, postings) with keys and numeric values.
+Field parameter :: A feature that lets report users switch the measures or columns used in a visual.
+Filter context :: The set of filters active when a measure is evaluated, from visuals, slicers, filters and CALCULATE.
+Fiscal year :: A financial year that does not match the calendar year, such as April to March.
+Gateway :: Software that lets the Power BI Service reach data sources on a private network for refresh or DirectQuery.
+Grain :: What one row of a table represents, such as one order line or one month per region.
+Hybrid table :: A table with Import partitions for history and a DirectQuery partition for the latest data.
+Implicit measure :: An automatic aggregation created by dragging a numeric column into a visual.
+Import mode :: The storage mode that copies data into the in-memory model at refresh.
+Incremental refresh :: Refreshing only recent partitions of a large table, using RangeStart and RangeEnd parameters.
+Iterator :: A DAX function that evaluates an expression row by row over a table, such as SUMX or FILTER.
+Key influencers :: An AI visual that finds factors associated with an outcome.
+KPI :: Key performance indicator: a metric tracked against a target. Also a Power BI visual.
+Lakehouse :: A Fabric item that stores files and Delta tables, with a SQL analytics endpoint.
+Limited relationship :: A relationship without a guaranteed one side (many-to-many, or across source groups) with inner-join behaviour.
+Lineage view :: A Service view showing how sources, semantic models, reports and dashboards connect.
+M :: The Power Query formula language.
+Measure :: A DAX calculation evaluated at query time in the current filter context.
+Medallion architecture :: Organising lakehouse data into bronze (raw), silver (cleaned) and gold (business-ready) layers.
+Merge :: A Power Query join that adds columns from another table based on matching keys.
+Mobile layout :: A portrait layout of a report page for the Power BI mobile apps.
+OLS :: Object-level security, which hides tables or columns from specific roles.
+OneLake :: The single, organisation-wide data lake for all Fabric items, storing data in Delta Parquet format.
+OTIF :: On time in full: the share of orders delivered by the promised date and in the full quantity.
+Paginated report :: A pixel-perfect, printable report built with Power BI Report Builder (RDL format).
+PBIP :: Power BI Project, a folder-based file format that stores report and model definitions as text for source control.
+PBIR :: The enhanced Power BI report format that stores each page and visual as separate JSON files.
+PBIX :: The single-file Power BI Desktop format containing report, model and data.
+Performance Analyzer :: A Desktop pane that records how long each visual takes to query and render.
+Personal mode gateway :: A gateway for a single user's Import refresh, as opposed to a shared standard gateway.
+PL-300 :: The Microsoft Power BI Data Analyst exam.
+Power Query :: The data connection and transformation engine in Power BI, Excel and Fabric.
+Privacy levels :: Settings (Private, Organizational, Public) that control which data sources Power Query may combine.
+Query folding :: Translating Power Query steps into a native source query, such as SQL, so the source does the work.
+Quick measure :: A Desktop feature that generates DAX for common calculations from a dialog.
+Reference query :: A query whose source is the output of another query.
+Relationship :: A link between two tables' columns that lets filters flow from one to the other.
+RFM :: Recency, frequency and monetary value: a method of segmenting customers by purchasing behaviour.
+RLS :: Row-level security, which restricts the rows a user can see through DAX role filters.
+Role-playing dimension :: A dimension used for several roles in one fact table, such as order date and ship date.
+Row context :: The "current row" during a calculated column or an iterator. It does not filter by itself.
+Scheduled refresh :: Automatic refresh of a semantic model in the Service at set times.
+Semantic model :: The model of tables, relationships, measures and security behind reports. Formerly called a dataset.
+Semi-additive measure :: A measure that can be summed across some dimensions but not across time, such as inventory or account balances.
+Sensitivity label :: A Microsoft Purview label (such as Confidential) applied to content, which can travel with exports.
+Slicer :: An on-canvas visual that filters other visuals.
+Snowflake schema :: A model where dimensions are normalised into several related tables.
+Sort by column :: A column property that orders a text column by another column, such as month names by month number.
+Star schema :: A model with a central fact table related to surrounding dimension tables.
+Surrogate key :: A meaningless integer key created to identify rows, often in dimensions.
+Sync slicers :: A feature that keeps slicer selections consistent across report pages.
+Time intelligence :: DAX functions that shift or extend date ranges, such as DATESYTD and SAMEPERIODLASTYEAR.
+TMDL :: Tabular Model Definition Language, the text format for semantic model definitions in PBIP projects.
+Tooltip page :: A small report page shown when hovering over a data point.
+TREATAS :: A DAX function that applies the values of one column as a filter on another, creating a virtual relationship.
+Unpivot :: Turning columns into rows, for example month columns into a Month column and a Value column.
+USERELATIONSHIP :: A DAX function that activates an inactive relationship inside CALCULATE.
+VertiPaq :: The in-memory columnar engine behind Import models.
+Visual calculation :: A DAX calculation defined on a visual and evaluated on its own data, such as RUNNINGSUM.
+Warehouse (Fabric) :: A Fabric item providing a full T-SQL data warehouse over Delta tables.
+Window function :: A function that calculates over rows relative to the current one, such as OFFSET and WINDOW in DAX or LAG in SQL.
+Workspace :: A container in the Power BI Service for related items and the people who work on them.
+XMLA endpoint :: An interface for connecting tools such as Tabular Editor and SSMS to semantic models in capacities.

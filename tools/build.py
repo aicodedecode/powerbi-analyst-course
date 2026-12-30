@@ -116,6 +116,7 @@ FENCE = re.compile(r"^(?P<indent>[ \t]*)```(?P<lang>[\w+-]*)[^\n]*\n(?P<code>.*?
 CALLOUT = re.compile(r"^:::(?P<kind>tip|note|warning|mistake|exam|example)(?:[ \t]+(?P<title>[^\n]*))?\n(?P<body>.*?)^:::[ \t]*$", re.S | re.M)
 SOLUTION = re.compile(r"^\+\+\+(?:[ \t]+(?P<title>[^\n]*))?\n(?P<body>.*?)^\+\+\+[ \t]*$", re.S | re.M)
 CALLOUT_TITLES = {"tip": "Tip", "note": "Note", "warning": "Watch out", "mistake": "Common mistake", "exam": "Exam focus", "example": "Worked example"}
+CALLOUT_ICON = {"tip": "→", "note": "i", "warning": "!", "mistake": "!", "exam": "◆", "example": "="}
 
 class Renderer:
     def __init__(self):
@@ -136,8 +137,13 @@ class Renderer:
         text = FENCE.sub(fence, text)
         def callout(m):
             kind = m.group("kind")
-            title = (m.group("title") or CALLOUT_TITLES[kind]).strip()
-            return f'<div class="callout callout-{kind}" markdown="1">\n<p class="callout-title">{esc(title)}</p>\n\n{m.group("body")}\n</div>\n'
+            label = CALLOUT_TITLES[kind]
+            title = (m.group("title") or "").strip()
+            if title.lower().startswith(label.lower()):
+                title = title[len(label):].lstrip(" :").strip()
+            extra = f'<span class="co-title">{esc(title)}</span>' if title else ""
+            head = f'<p class="callout-title co-head"><span class="co-icon" aria-hidden="true">{CALLOUT_ICON[kind]}</span><span class="co-kind">{esc(label)}</span>{extra}</p>'
+            return f'<div class="callout callout-{kind}" markdown="1">\n{head}\n\n{m.group("body")}\n</div>\n'
         text = CALLOUT.sub(callout, text)
         def sol(m):
             title = (m.group("title") or "Show solution").strip()
@@ -344,8 +350,8 @@ def stuck_html(rec, root):
 def brief_html(rec, root):
     goals = "".join(f"<li>{inline_md(g, root)}</li>" for g in rec["goals"])
     return f"""<section class="brief" aria-label="Lesson overview">
-<div class="brief-why"><h2 class="brief-h">Why it matters on the job</h2><p>{inline_md(rec["why"], root)}</p></div>
-<div class="brief-goals"><h2 class="brief-h">By the end you can</h2><ul>{goals}</ul></div>
+<div class="brief-why job"><h2 class="brief-h job-label">On the job</h2><p>{inline_md(rec["why"], root)}</p></div>
+<div class="brief-goals objectives"><h2 class="brief-h obj-h">By the end you can</h2><ul>{goals}</ul></div>
 </section>"""
 
 ONBOARD_QS = [
@@ -381,12 +387,13 @@ def review_html():
 </section>"""
 
 # =====================================================================  layout
-ICON_SEARCH = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'
-ICON_SUN = '<svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>'
-ICON_MOON = '<svg class="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>'
-ICON_MENU = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
-BRAND_MARK = ('<svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="17" width="6" height="12" rx="1.2" fill="#f2f3f6"/>'
-              '<rect x="12" y="10" width="6" height="19" rx="1.2" fill="#f2f3f6"/><rect x="21" y="3" width="6" height="26" rx="1.2" fill="#f2c811"/></svg>')
+ICON_SEARCH = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>'
+ICON_SUN = '<svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>'
+ICON_MOON = '<svg class="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>'
+ICON_MENU = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
+# Same chip as the SQL course's ">_" mark: a dark code-coloured tile; here three rising bars, the tallest in Power BI yellow.
+BRAND_MARK = ('<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="2" y="11" width="4" height="7" rx="1" fill="#e8e3d7"/>'
+              '<rect x="8" y="7" width="4" height="11" rx="1" fill="#e8e3d7"/><rect x="14" y="2" width="4" height="16" rx="1" fill="#f2c811"/></svg></span>')
 
 NAV = [("Course", "course/", "course"), ("Projects", "projects/", "projects"), ("Mock exam", "exam/", "exam"),
        ("Career", "course/11-job-readiness/", "career"), ("Reference", "reference/", "reference")]
@@ -402,7 +409,7 @@ def head(title, desc, path, root, extra=""):
 <title>{esc(full)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canon}">
-<meta name="theme-color" content="#1f2430">
+<meta name="theme-color" content="#11161c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{SITE_NAME}">
 <meta property="og:title" content="{esc(full)}">
@@ -415,8 +422,8 @@ def head(title, desc, path, root, extra=""):
 <link rel="icon" href="{root}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{root}favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="{root}assets/img/apple-touch-icon.png">
-<link rel="preload" href="{root}assets/fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{root}assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{root}assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{root}assets/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}assets/css/site.css">
 <script>(function(){{var d=document.documentElement;try{{var t=localStorage.getItem("pbi-theme");if(t!=="dark"&&t!=="light"){{t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}}d.setAttribute("data-theme",t);}}catch(e){{d.setAttribute("data-theme","dark");}}var r=false;try{{var p=JSON.parse(localStorage.getItem("pbi-course-v1")||"{{}}"),l=JSON.parse(localStorage.getItem("pbi-learn-v1")||"{{}}");r=!!((p.done&&Object.keys(p.done).length)||(p.quiz&&Object.keys(p.quiz).length)||l.plan||(l.review&&Object.keys(l.review).length));}}catch(e){{}}d.setAttribute("data-learner",r?"returning":"new");}})();</script>
 {extra}</head>"""
@@ -427,13 +434,14 @@ def header(root, active):
     return f"""<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="header-inner">
-<a class="brand" href="{root}">{BRAND_MARK}<span class="brand-name">Power BI Analyst<span>Beginner to job-ready</span></span></a>
+<a class="brand" href="{root}">{BRAND_MARK}<span class="brand-name">Power BI Analyst</span></a>
 <nav class="main-nav" aria-label="Main"><ul>{links}</ul></nav>
 <div class="header-tools">
 <form class="search-form" role="search" aria-label="Site search" action="{root}search.html" method="get">
 <label class="sr-only" for="site-search">Search the course</label>
 {ICON_SEARCH}<input id="site-search" type="search" name="q" placeholder="Search…" autocomplete="off" spellcheck="false">
 </form>
+<a class="icon-btn search-link" href="{root}search.html" aria-label="Search the course">{ICON_SEARCH}</a>
 <button type="button" class="icon-btn theme-toggle" aria-label="Dark theme" aria-pressed="false">{ICON_SUN}{ICON_MOON}</button>
 <button type="button" class="icon-btn nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav">{ICON_MENU}</button>
 </div>
@@ -451,7 +459,7 @@ def header(root, active):
 def footer(root):
     return f"""<footer class="site-footer">
 <div class="footer-inner">
-<div><strong>{SITE_NAME}</strong><br>A free, self-paced path from first click to job-ready Power BI analyst. Code under MIT, lessons under CC BY 4.0. Not affiliated with or endorsed by Microsoft; Power BI and Microsoft Fabric are Microsoft trademarks.</div>
+<div class="foot-about"><p><strong>{SITE_NAME}</strong>, a free, self-paced path from first click to job-ready Power BI analyst. Code under the MIT License, lessons under CC BY 4.0.</p><p>Not affiliated with or endorsed by Microsoft; Power BI and Microsoft Fabric are Microsoft trademarks. Your progress is stored only in this browser.</p></div>
 <nav aria-label="Footer"><ul>
 <li><a href="{root}course/">Curriculum</a></li><li><a href="{root}projects/">Portfolio projects</a></li><li><a href="{root}exam/">PL-300 mock exam</a></li>
 <li><a href="{root}certificate/">Certificate</a></li><li><a href="{root}reference/study-plan.html">Study plan</a></li><li><a href="{root}reference/glossary.html">Glossary</a></li>
@@ -499,28 +507,54 @@ def load_modules():
             assert l["learn"], f"no learning data for {l['id']}"
     return mods
 
-def sidebar(mods, root, cur_mod=None, cur_lesson=None, cur_quiz=False):
+def _lesson_items(m, root, cur_lesson=None, cur_quiz=False, track=True):
+    out = []
+    for i, l in enumerate(m["lessons"], 1):
+        cur = ' aria-current="page"' if l["id"] == cur_lesson else ""
+        lid = f' data-lesson-id="{l["id"]}"' if track else ""
+        out.append(f'<li><a href="{root}{l["url"]}"{lid}{cur}><span class="ls-n" aria-hidden="true">{i}</span><span>{esc(l["title"])}</span></a></li>')
+    cur = ' aria-current="page"' if cur_quiz else ""
+    out.append(f'<li><a href="{root}{m["quiz_url"]}" class="is-quiz"{cur}><span class="ls-n" aria-hidden="true">Q</span><span>Module quiz</span></a></li>')
+    return "".join(out)
+
+def sidebar(mods, root, cur_mod=None, cur_lesson=None, cur_quiz=False, toc=""):
+    """Left column, as in the SQL course: the current module's lessons first (kicker, title, numbered list),
+    then this page's contents, then every other module, folded away."""
+    cm = next((m for m in mods if m["slug"] == cur_mod), None)
+    head = ""
+    if cm:
+        head = f"""<div class="side-current">
+<p class="ln-kicker">Module {cm["num"]}</p>
+<a class="ln-title" href="{root}{cm["url"]}">{esc(cm["title"])}</a>
+<p class="ln-prog"><span data-module-pct="{cm["slug"]}">0%</span> of this module done</p>
+<ol class="side-lessons side-cur">{_lesson_items(cm, root, cur_lesson, cur_quiz)}</ol>
+</div>"""
     items = []
     for m in mods:
-        is_cur = cur_mod is not None and m["slug"] == cur_mod
-        ls = "".join(
-            f'<li><a href="{root}{l["url"]}" data-lesson-id="{l["id"]}"{" aria-current=\"page\"" if l["id"] == cur_lesson else ""}><span class="tick" aria-hidden="true"></span><span>{esc(l["title"])}</span></a></li>'
-            for l in m["lessons"])
-        ls += f'<li><a href="{root}{m["quiz_url"]}"{" aria-current=\"page\"" if (is_cur and cur_quiz) else ""}><span class="tick" aria-hidden="true" style="border-style:dashed"></span><span>Module quiz</span></a></li>'
-        items.append(f'<li class="side-module{" is-current" if is_cur else ""}"><details{" open" if is_cur else ""}><summary><span class="m-num">{m["num"]}</span><span>{esc(m["short"])}</span><span class="m-pct" data-module-pct="{m["slug"]}">0%</span></summary><ul class="side-lessons">{ls}</ul></details></li>')
+        if cm is not None and m["slug"] == cm["slug"]:
+            items.append(f'<li class="side-module is-current"><a class="side-mod-link" href="{root}{m["url"]}" aria-current="true"><span class="m-num">{m["num"]}</span><span>{esc(m["short"])}</span><span class="m-here">You are here</span></a></li>')
+            continue
+        items.append(f'<li class="side-module"><details><summary><span class="m-num">{m["num"]}</span><span>{esc(m["short"])}</span><span class="m-pct" data-module-pct="{m["slug"]}">0%</span></summary><ol class="side-lessons">{_lesson_items(m, root)}</ol></details></li>')
     return f"""<aside class="sidebar" aria-label="Course contents"><div class="side-inner">
-<div class="side-title"><a href="{root}course/">Course contents</a><span class="side-overall"><span data-overall-pct>0%</span> done</span></div>
-<div class="bar" style="margin:0 10px 12px" aria-hidden="true"><span data-overall-bar></span></div>
+{head}
+{toc}
+<details class="side-all"{"" if cm else " open"}>
+<summary class="side-title">All modules<span class="side-overall"><span data-overall-pct>0%</span> done</span></summary>
+<div class="bar side-bar" aria-hidden="true"><span data-overall-bar></span></div>
 <ul class="side-modules">{''.join(items)}</ul>
-<div class="side-extra"><ul class="side-lessons" style="padding-left:8px">
-<li><a href="{root}projects/"><span>Portfolio projects</span></a></li>
-<li><a href="{root}exam/"><span>PL-300 mock exam</span></a></li>
-<li><a href="{root}certificate/"><span>Certificate</span></a></li>
-<li><a href="{root}reference/"><span>Reference and cheat sheets</span></a></li>
-</ul></div>
+<ul class="side-extra">
+<li><a href="{root}course/">Curriculum overview</a></li>
+<li><a href="{root}projects/">Portfolio projects</a></li>
+<li><a href="{root}exam/">PL-300 mock exam</a></li>
+<li><a href="{root}certificate/">Certificate</a></li>
+<li><a href="{root}reference/">Reference and cheat sheets</a></li>
+</ul>
+</details>
 </div></aside>"""
 
-MENU_BTN = '<button type="button" class="course-menu-btn" aria-expanded="false">' + ICON_MENU.replace('viewBox', 'width="18" height="18" viewBox') + 'Course contents</button>'
+def menu_btn(m):
+    return (f'<button type="button" class="course-menu-btn" aria-expanded="false">' + ICON_MENU.replace('viewBox', 'width="18" height="18" viewBox')
+            + f'<span class="ln-kicker">Module {m["num"]}</span><span class="ln-title">{esc(m["short"])}</span></button>')
 
 def crumbs(items, root):
     lis = []
@@ -563,15 +597,15 @@ def build_course(mods, tokens):
         if prv:
             pager += f'<a class="prev" href="{root}{prv[2]}" rel="prev"><span class="pg-dir">{prv[0]}</span><span class="pg-title">{esc(prv[1])}</span></a>'
         pager += f'<a class="next" href="{root}{nxt[2]}" rel="next"><span class="pg-dir">{nxt[0]}</span><span class="pg-title">{esc(nxt[1])}</span></a></nav>'
-        main = f"""<div class="shell has-toc">
-{sidebar(mods, root, m["slug"], l["id"])}
+        main = f"""<div class="shell">
+{sidebar(mods, root, m["slug"], l["id"], toc=toc_html(toc))}
 <main id="main" tabindex="-1">
-{MENU_BTN}
+{menu_btn(m)}
 {crumbs([("Course", "course/"), (f"Module {m['num']}: {m['short']}", m["url"]), (l["title"], None)], root)}
 <div class="lesson-head">
+<p class="lesson-meta kicker"><span>Module {m["num"]}</span><span>Lesson {pos} of {len(m["lessons"])}</span><span>{l["minutes"]} min</span><span class="done-badge" hidden>Completed</span></p>
 <h1>{esc(l["title"])}</h1>
 <p class="lede">{esc(l["summary"])}</p>
-<div class="lesson-meta"><span>Module {m["num"]}, lesson {pos} of {len(m["lessons"])}</span><span>About {l["minutes"]} min, plus practice</span><span class="done-badge" hidden>Completed</span></div>
 </div>
 {brief_html(rec, root)}
 <article class="prose">
@@ -582,11 +616,10 @@ def build_course(mods, tokens):
 {stuck_html(rec, root)}
 </div>
 <div class="lesson-foot">
-<div class="complete-box"><p class="complete-msg">Done with the lesson and the checks? Mark it complete to update your progress.</p><button type="button" class="btn btn-secondary complete-btn" data-id="{l["id"]}" aria-pressed="false">Mark lesson complete</button></div>
+<div class="complete-box"><p class="complete-msg">Done with the lesson and the checks? Mark it complete to update your progress.</p><button type="button" class="btn btn-primary complete-btn" data-id="{l["id"]}" aria-pressed="false">Mark lesson complete</button></div>
 {pager}
 </div>
 </main>
-{toc_html(toc)}
 </div>"""
         page(path, l["title"], l["summary"] or m["summary"], main, "career" if m["slug"].startswith("11") else "course",
              body_attrs=f' data-lesson-id="{l["id"]}" data-path="{path}" data-title="{esc(l["title"])}"')
@@ -597,7 +630,7 @@ def build_course(mods, tokens):
         root = "../../"
         outcomes = "".join(f"<li>{inline_md(o.strip(), root)}</li>" for o in m.get("outcomes", "").split("|") if o.strip())
         lessons = "".join(
-            f'<li><a href="{root}{l["url"]}" data-lesson-id="{l["id"]}"><span class="tick" aria-hidden="true"></span><span><span class="ml-title">{i}. {esc(l["title"])}</span><span class="ml-sum">{esc(l["summary"])}</span></span><span class="ml-min">{l["minutes"]} min</span></a></li>'
+            f'<li><a href="{root}{l["url"]}" data-lesson-id="{l["id"]}"><span class="ls-n" aria-hidden="true">{i}</span><span class="ml-main"><span class="ml-title">{esc(l["title"])}</span><span class="ml-sum">{esc(l["summary"])}</span></span><span class="ml-min">{l["minutes"]} min</span></a></li>'
             for i, l in enumerate(m["lessons"], 1))
         mins = sum(l["minutes"] for l in m["lessons"])
         qs = parse_quiz(m["quiz_txt"], root)
@@ -612,12 +645,12 @@ def build_course(mods, tokens):
         main = f"""<div class="shell">
 {sidebar(mods, root, m["slug"])}
 <main id="main" tabindex="-1">
-{MENU_BTN}
+{menu_btn(m)}
 {crumbs([("Course", "course/"), (f"Module {m['num']}", None)], root)}
 <div class="lesson-head">
+<p class="lesson-meta kicker"><span>Module {m["num"]}</span><span>{len(m["lessons"])} lessons</span><span>About {round(mins / 60, 1)} hours</span><span>{len(qs)}-question quiz</span></p>
 <h1>Module {m["num"]}: {esc(m["title"])}</h1>
 <p class="lede">{esc(m["summary"])}</p>
-<div class="lesson-meta"><span>{len(m["lessons"])} lessons</span><span>About {round(mins / 60, 1)} hours</span><span>{len(qs)}-question quiz</span></div>
 </div>
 <div class="prose">
 <div class="bar-label"><span data-module-count="{m["slug"]}">0 of {len(m["lessons"])} lessons</span><span data-module-quiz="{m["slug"]}">Quiz not taken</span></div>
@@ -628,7 +661,7 @@ def build_course(mods, tokens):
 <h2 id="lessons">Lessons</h2>
 </div>
 <ol class="module-lessons">{lessons}</ol>
-<div class="btn-row"><a class="btn btn-primary" href="{root}{m["lessons"][0]["url"]}">Start the first lesson</a><a class="btn btn-secondary" href="{root}{m["quiz_url"]}">Take the module quiz</a></div>
+<div class="btn-row next-mod"><a class="btn btn-primary" href="{root}{m["lessons"][0]["url"]}">Start the first lesson</a><a class="btn btn-secondary" href="{root}{m["quiz_url"]}">Take the module quiz</a></div>
 </main>
 </div>"""
         page(m["url"] + "index.html", f"Module {m['num']}: {m['title']}", m["summary"], main, "career" if m["slug"].startswith("11") else "course")
@@ -642,9 +675,10 @@ def build_course(mods, tokens):
         main = f"""<div class="shell">
 {sidebar(mods, root, m["slug"], cur_quiz=True)}
 <main id="main" tabindex="-1">
-{MENU_BTN}
+{menu_btn(m)}
 {crumbs([("Course", "course/"), (f"Module {m['num']}: {m['short']}", m["url"]), ("Quiz", None)], root)}
 <div class="lesson-head">
+<p class="kicker">Module {m["num"]} · Quiz</p>
 <h1>Module {m["num"]} quiz</h1>
 <p class="lede">{len(qs)} questions on {esc(m["title"])}{", plus 3 mixed-review questions from earlier modules" if mi else ""}. Score 70% or more on this module's questions to pass. Every answer comes with an explanation, and each retake shows the questions in a new order.</p>
 <p class="muted" id="quiz-prior"></p>
@@ -660,23 +694,24 @@ def build_course(mods, tokens):
     root = "../"
     rows = []
     for m in mods:
-        rows.append(f'<li><a href="{root}{m["url"]}"><span class="p-num">{m["num"]}</span><span class="p-title">{esc(m["title"])}</span><span class="p-desc">{esc(m["summary"])}</span><span class="p-meta"><span>{len(m["lessons"])} lessons</span><span data-module-pct="{m["slug"]}">0%</span><span class="bar" aria-hidden="true"><span data-module-bar="{m["slug"]}"></span></span></span></a></li>')
+        mins = sum(l["minutes"] for l in m["lessons"])
+        rows.append(f'<li class="mod-card"><a href="{root}{m["url"]}"><span class="mc-n" aria-hidden="true">{m["slug"][:2]}</span><span class="mc-body"><span class="mc-t"><span class="sr-only">Module {m["num"]}: </span>{esc(m["title"])}</span><span class="mc-s">{esc(m["summary"])}</span><span class="mc-meta">{len(m["lessons"])} lessons · {round(mins / 60, 1)} h · <span data-module-pct="{m["slug"]}">0%</span> done</span></span><span class="mc-bar" aria-hidden="true"><span data-module-bar="{m["slug"]}"></span></span></a></li>')
     main = f"""<main id="main" tabindex="-1" class="page">
-<div class="section-head" style="max-width:74ch">
+<div class="page-head">
 <h1>The curriculum</h1>
 <p class="lede">{len(mods)} modules, {len(flat)} lessons and about {round(total_min / 60)} hours of reading and hands-on practice, ordered so each module builds on the last. Your progress is saved in this browser.</p>
 </div>
-<div style="max-width:560px;margin-bottom:28px">
+<div class="overall">
 <div class="bar-label"><span data-overall-count>0 of {len(flat)} lessons</span><span data-overall-pct>0%</span></div>
 <div class="bar" aria-hidden="true"><span data-overall-bar></span></div>
-<div class="btn-row" style="margin-top:14px"><a class="btn btn-primary" data-resume href="{root}{flat[0][1]['url']}"><span data-resume-label>Start with module 0</span></a>
+<div class="btn-row"><a class="btn btn-primary" data-resume href="{root}{flat[0][1]['url']}"><span data-resume-label>Start with module 0</span></a>
 <button type="button" class="btn btn-ghost" id="reset-progress">Reset my progress</button></div>
-<div id="reset-confirm" class="notice warn" hidden role="alertdialog" aria-labelledby="reset-msg" style="margin-top:12px"><p id="reset-msg">Clear every completed lesson, quiz and exam score, quick-check answer, review schedule and study plan saved in this browser? This cannot be undone.</p>
+<div id="reset-confirm" class="notice warn" hidden role="alertdialog" aria-labelledby="reset-msg"><p id="reset-msg">Clear every completed lesson, quiz and exam score, quick-check answer, review schedule and study plan saved in this browser? This cannot be undone.</p>
 <div class="btn-row"><button type="button" class="btn btn-primary" id="reset-yes">Clear my progress</button><button type="button" class="btn btn-secondary" id="reset-no">Keep my progress</button></div></div>
 </div>
 <div class="course-review">{review_html()}</div>
-<ol class="path">{''.join(rows)}</ol>
-<div class="section-head" style="margin-top:40px"><h2>After the modules</h2>
+<ol class="mod-grid">{''.join(rows)}</ol>
+<div class="section-head after-mods"><h2>After the modules</h2>
 <p>Build the <a href="{root}projects/">portfolio projects</a>, sit the <a href="{root}exam/">timed mock exam</a>, then claim your <a href="{root}certificate/">certificate of completion</a>. Prefer a schedule? Follow the <a href="{root}reference/study-plan.html">12-week study plan</a>.</p></div>
 </main>"""
     page("course/index.html", "Curriculum", f"All {len(mods)} modules and {len(flat)} lessons of the Power BI Data Analyst course, from Excel foundations to DAX, Fabric and job readiness.", main, "course")
@@ -765,15 +800,15 @@ def build_projects():
         tokens = {"dashboard": dashboard_html(p["dash"], p["title"]), "datasets": datasets_html(files, root)}
         body_html, toc = R.render(p["md"], root, tokens)
         path = f"projects/{p['slug']}.html"
-        main = f"""<main id="main" tabindex="-1" class="page-narrow" style="max-width:1040px">
+        main = f"""<main id="main" tabindex="-1" class="page-narrow page-project">
 {crumbs([("Projects", "projects/"), (p["title"], None)], root)}
-<div class="lesson-head" style="max-width:none">
-<span class="level level-{p["level"].lower()}">{esc(p["level"])}</span>
-<h1 style="margin-top:10px">{esc(p["title"])}</h1>
+<div class="lesson-head lesson-head-wide">
+<p class="kicker">Portfolio project</p>
+<h1>{esc(p["title"])}</h1>
 <p class="lede">{esc(p["summary"])}</p>
-<div class="lesson-meta"><span>About {p["hours"]} hours</span><span>Skills: {esc(p["skills"])}</span></div>
+<dl class="facts"><div><dt>Level</dt><dd>{esc(p["level"])}</dd></div><div><dt>Time</dt><dd>About {p["hours"]} hours</dd></div><div class="facts-wide"><dt>Skills</dt><dd>{esc(p["skills"])}</dd></div></dl>
 </div>
-<article class="prose" style="max-width:none">
+<article class="prose prose-wide">
 {body_html}
 </article>
 </main>"""
@@ -783,15 +818,15 @@ def build_projects():
     for p in projs:
         d = DASH[p["dash"]]["line"]
         spec = esc(json.dumps({"type": "line", "labels": d["labels"], "values": d["values"], "height": 104, "fmt": CUR_FMT[p["dash"]] or d.get("fmt")}, ensure_ascii=False))
-        cards.append(f'<article class="project-card"><div class="pc-visual" aria-hidden="true"><div class="chart" data-chart="{spec}"></div></div><div class="pc-body"><span class="level level-{p["level"].lower()}">{esc(p["level"])}</span><h2 class="pc-title"><a href="{root}projects/{p["slug"]}.html">{esc(p["title"])}</a></h2><p>{esc(p["summary"])}</p><p class="muted" style="font-size:.85rem">About {p["hours"]} hours · {esc(p["skills"])}</p></div></article>')
+        cards.append(f'<article class="project-card"><div class="pc-visual" aria-hidden="true"><div class="chart" data-chart="{spec}"></div></div><div class="pc-body"><span class="level level-{p["level"].lower()}">{esc(p["level"])}</span><h2 class="pc-title"><a href="{root}projects/{p["slug"]}.html">{esc(p["title"])}</a></h2><p>{esc(p["summary"])}</p><p class="pc-meta">About {p["hours"]} hours · {esc(p["skills"])}</p></div></article>')
     main = f"""<main id="main" tabindex="-1" class="page">
-<div class="section-head" style="max-width:74ch">
+<div class="page-head">
 <h1>Portfolio projects</h1>
 <p class="lede">{len(projs)} end-to-end projects with realistic, downloadable data. Each one gives you the business problem, a data dictionary, the Power Query steps, the model, every DAX measure, a dashboard to match, the insights to present and a README template for your GitHub portfolio.</p>
 <p>Work through them in order: each adds techniques on top of the last, and the capstone pulls everything together the way a real analytics job does.</p>
 </div>
 <div class="project-grid">{''.join(cards)}</div>
-<div class="section-head" style="margin-top:40px"><h2>All datasets</h2><p>Every CSV is generated by a deterministic script (<a href="https://github.com/aicodedecode/powerbi-analyst-course/blob/main/tools/gen_data.py">tools/gen_data.py</a>), so the numbers in each guide always match your results. The data is synthetic and contains no real people or companies.</p></div>
+<div class="section-head after-mods"><h2>All datasets</h2><p>Every CSV is generated by a deterministic script (<a href="https://github.com/aicodedecode/powerbi-analyst-course/blob/main/tools/gen_data.py">tools/gen_data.py</a>), so the numbers in each guide always match your results. The data is synthetic and contains no real people or companies.</p></div>
 {datasets_html(sorted(os.listdir(os.path.join(ROOT, "data"))), root)}
 </main>"""
     page("projects/index.html", "Portfolio projects", f"{len(projs)} end-to-end Power BI portfolio projects with datasets, DAX, dashboards and README templates.", main, "projects", extra_js=())
@@ -874,10 +909,10 @@ def build_pages(tokens):
         body_html, toc = R.render(md, root, tokens)
         wide = meta.get("wide") == "yes"
         crumb = crumbs([("Reference", "reference/"), (meta["title"], None)], root) if path.startswith("reference/") and not path.endswith("index.html") else ""
-        main = f"""<main id="main" tabindex="-1" class="page-narrow"{' style="max-width:1100px"' if wide else ''}>
+        main = f"""<main id="main" tabindex="-1" class="page-narrow{' page-wide' if wide else ''}">
 {crumb}
-<div class="lesson-head" style="max-width:none"><h1>{esc(meta["title"])}</h1><p class="lede">{esc(meta["lede"])}</p></div>
-<article class="prose"{' style="max-width:none"' if wide else ''}>
+<div class="lesson-head lesson-head-wide"><h1>{esc(meta["title"])}</h1><p class="lede">{esc(meta["lede"])}</p></div>
+<article class="prose{' prose-wide' if wide else ''}">
 {body_html}
 </article>
 </main>"""
@@ -887,7 +922,7 @@ def build_pages(tokens):
 # ---------------------------------------------------------------------  home, exam, cert, search, 404
 def build_home(mods, flat, projs, counts):
     root = "./"
-    path_rows = "".join(f'<li><a href="{root}{m["url"]}"><span class="p-num">{m["num"]}</span><span class="p-title">{esc(m["title"])}</span><span class="p-desc">{esc(m["summary"])}</span><span class="p-meta"><span>{len(m["lessons"])} lessons</span><span data-module-pct="{m["slug"]}">0%</span><span class="bar" aria-hidden="true"><span data-module-bar="{m["slug"]}"></span></span></span></a></li>' for m in mods)
+    path_rows = "".join(f'<li><a href="{root}{m["url"]}"><span class="hm-n" aria-hidden="true">{m["slug"][:2]}</span><span class="hm-t"><span class="sr-only">Module {m["num"]}: </span>{esc(m["title"])}</span><span class="hm-m">{len(m["lessons"])} lessons, <span data-module-pct="{m["slug"]}">0%</span> done</span></a></li>' for m in mods)
     prow = []
     for i, p in enumerate(projs, 1):
         prow.append(f'<li class="pl-{p["level"].lower()}"><a href="{root}projects/{p["slug"]}.html"><span class="pl-n">{i}</span><span class="pl-main"><span class="pl-title">{esc(p["title"])}</span><span class="pl-skills">{esc(p["skills"])}</span></span><span class="pl-meta"><span class="level level-{p["level"].lower()}">{esc(p["level"])}</span><span class="pl-hours">{esc(p["hours"])} h</span></span></a></li>')
@@ -899,13 +934,12 @@ def build_home(mods, flat, projs, counts):
     week = "".join(f'<span class="wk-day" data-day="{i}" title="{n}">{n[0]}</span>' for i, n in enumerate(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]))
     main = f"""<main id="main" tabindex="-1">
 <section class="hero" aria-labelledby="hero-title">
+<div class="hero-in">
 <div class="hero-copy">
+<p class="kicker">Free course · Beginner to job-ready</p>
 <h1 id="hero-title">Learn Power BI from your first click to your first analyst job.</h1>
 <p class="lede">A free, self-paced course in plain English. It covers what the PL-300 exam tests and what hiring managers ask: Power Query, data modeling, DAX, report design, the Power BI Service and Fabric, SQL, and a portfolio of real projects.</p>
-<div class="btn-row"><a class="btn btn-primary" data-resume href="{root}{flat[0][1]['url']}"><span data-resume-label>Start with module 0</span></a><a class="btn btn-secondary" href="{root}course/">See the curriculum</a></div>
-<ul class="hero-facts">
-<li><strong>{len(mods)}</strong> modules</li><li><strong>{len(flat)}</strong> lessons</li><li><strong>{len(projs)}</strong> portfolio projects</li><li><strong>{counts["exam"]}</strong>-question mock exam</li><li><strong>{counts["interview"]}</strong> interview questions</li>
-</ul>
+<div class="btn-row hero-cta"><a class="btn btn-primary btn-lg" data-resume href="{root}{flat[0][1]['url']}"><span data-resume-label>Start with module 0</span></a><a class="btn btn-secondary btn-lg" href="{root}course/">See the curriculum</a></div>
 </div>
 <div class="hero-panel">
 <div class="hero-onboard">{onboard_html("ob-home")}</div>
@@ -923,14 +957,19 @@ def build_home(mods, flat, projs, counts):
 <nav class="report-tabs" aria-label="Report pages"><span class="is-active">Overview</span><a href="{root}course/">Modules</a><a href="{root}projects/">Projects</a><a href="{root}exam/">Mock exam</a><a href="{root}certificate/">Certificate</a></nav>
 </div>
 </div>
+</div>
 </section>
+
+<section class="stats" aria-label="What the course includes"><ul>
+<li><strong>{len(mods)}</strong> modules</li><li><strong>{len(flat)}</strong> lessons</li><li><strong>{counts["checks"]}</strong> self-check questions</li><li><strong>{len(projs)}</strong> portfolio projects</li><li><strong>{counts["exam"]}</strong> mock exam questions</li><li><strong>{counts["interview"]}</strong> interview questions</li>
+</ul></section>
 
 <section class="section home-review" aria-label="Spaced review">{review_html()}</section>
 
 <section class="section" aria-labelledby="path-title">
 <div class="section-head"><h2 id="path-title">The path, in order</h2>
 <p>About {hours} hours of lessons, and about the same again for practice. Each lesson starts with why it matters at work and ends with quick checks; each module ends with a quiz that mixes in questions from earlier modules. Install Power BI Desktop in module 0 and keep it open as you read.</p></div>
-<ol class="path">{path_rows}</ol>
+<ol class="home-mods">{path_rows}</ol>
 </section>
 
 <section class="section" aria-labelledby="proj-title">
@@ -950,11 +989,11 @@ def build_home(mods, flat, projs, counts):
 
 <section class="section" aria-labelledby="ready-title">
 <div class="split">
-<div><h2 id="ready-title" style="margin-top:0">Prove it: the exam and the interview</h2>
+<div><h2 id="ready-title">Prove it: the exam and the interview</h2>
 <p>The <a href="{root}exam/">timed mock exam</a> has {counts["exam"]} PL-300 style questions weighted like the real skills outline, with a review of every answer, a score per skill area and the module to revise for each.</p>
 <p>Module 11 covers the job hunt: resume templates for freshers and experienced analysts, LinkedIn, a GitHub portfolio, a case-study interview walkthrough, salary ranges, a 30-60-90 day plan, and <a href="{root}course/11-job-readiness/interview-questions.html">{counts["interview"]} interview questions with answers</a>.</p>
 <p>Finish every module and pass the exam to get a printable <a href="{root}certificate/">certificate of completion</a>.</p></div>
-<div><h2 style="margin-top:0">Keep these open while you work</h2>
+<div><h2>Keep these open while you work</h2>
 <ul class="plain-list">
 <li><a href="{root}reference/dax-cheatsheet.html">DAX function cheat sheet</a><br><span class="muted">{counts["dax"]} functions, searchable, with syntax.</span></li>
 <li><a href="{root}reference/m-cheatsheet.html">Power Query M cheat sheet</a><br><span class="muted">{counts["m"]} functions and patterns.</span></li>
@@ -985,7 +1024,7 @@ def build_exam(mods):
         doms[q["domain"]] = doms.get(q["domain"], 0) + 1
     drows = "".join(f'<tr><td>{esc(k)}</td><td class="num">{v}</td></tr>' for k, v in doms.items())
     main = f"""<main id="main" tabindex="-1" class="page-narrow">
-<div class="lesson-head" style="max-width:none">
+<div class="lesson-head lesson-head-wide">
 <h1>PL-300 mock exam</h1>
 <p class="lede">A timed practice exam in the style of Microsoft’s PL-300: Microsoft Power BI Data Analyst. The questions follow the skills measured as of April 2026 and come with full explanations.</p>
 </div>
@@ -1002,7 +1041,7 @@ def build_exam(mods):
 
 def build_cert():
     main = """<main id="main" tabindex="-1" class="page-narrow">
-<div class="lesson-head" style="max-width:none">
+<div class="lesson-head lesson-head-wide">
 <h1>Certificate of completion</h1>
 <p class="lede">Complete every module (all lessons marked done and the module quiz passed at 70% or more) and pass the mock exam at 70% or more. Your certificate is then generated right here in your browser.</p>
 </div>
@@ -1016,14 +1055,14 @@ def build_cert():
 <div class="field"><label for="cert-name">Your full name, as it should appear</label><input id="cert-name" name="name" type="text" autocomplete="name" placeholder="e.g. Priya Sharma…" spellcheck="false" aria-describedby="cert-error" maxlength="60"></div>
 <button type="submit" class="btn btn-primary">Create certificate</button>
 </form>
-<p id="cert-error" role="alert" style="color:var(--bad);font-weight:600"></p>
+<p id="cert-error" class="form-error" role="alert"></p>
 <div id="cert-preview" hidden>
 <div class="cert-canvas-wrap"><canvas id="cert-canvas" width="1600" height="1130" role="img" aria-label="Certificate preview"></canvas></div>
-<div class="btn-row" style="margin-top:14px"><button type="button" class="btn btn-primary" id="cert-download">Download PNG</button><button type="button" class="btn btn-secondary" id="cert-print">Print or save as PDF</button></div>
+<div class="btn-row cert-actions"><button type="button" class="btn btn-primary" id="cert-download">Download PNG</button><button type="button" class="btn btn-secondary" id="cert-print">Print or save as PDF</button></div>
 </div>
 </div>
 </div>
-<p class="muted" style="margin-top:28px">This certificate shows you completed this free course. It is not a Microsoft credential; to become a Microsoft Certified: Power BI Data Analyst Associate you need to pass the PL-300 exam.</p>
+<p class="muted cert-note">This certificate shows you completed this free course. It is not a Microsoft credential; to become a Microsoft Certified: Power BI Data Analyst Associate you need to pass the PL-300 exam.</p>
 </main>"""
     page("certificate/index.html", "Certificate of completion", "Unlock a printable certificate after completing every module and passing the PL-300 mock exam.", main, "", extra_js=("certificate.js",))
 
@@ -1088,7 +1127,14 @@ def check_links():
                 bad.append((p, "unresolved @/ near: " + m.group(0)))
     return bad
 
+def build_css():
+    """assets/css/site.css is generated from _fonts.css and _main.css, the same split the SQL course uses."""
+    css = "".join(open(os.path.join(ROOT, "assets/css", n), encoding="utf-8").read().rstrip("\n") + "\n" for n in ("_fonts.css", "_main.css"))
+    with open(os.path.join(ROOT, "assets/css/site.css"), "w", encoding="utf-8") as f:
+        f.write("/* Generated by tools/build.py from _fonts.css and _main.css */\n" + css)
+
 def main():
+    build_css()
     mods = load_modules()
     course_data_js(mods)
     n_checks = checks_data_js(mods)
@@ -1107,7 +1153,7 @@ def main():
     projs = build_projects()
     n_exam = build_exam(mods)
     build_pages(tokens)
-    build_home(mods, flat, projs, {"exam": n_exam, "interview": n_iq, "dax": n_dax, "m": n_m, "glossary": n_gl})
+    build_home(mods, flat, projs, {"exam": n_exam, "interview": n_iq, "dax": n_dax, "m": n_m, "glossary": n_gl, "checks": n_checks})
     build_cert()
     build_search()
     build_404()

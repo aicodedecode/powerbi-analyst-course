@@ -256,7 +256,7 @@ def run():
         check("unknown URL returns 404 status", r.status == 404, str(r.status))
         check("404 page renders its heading", "not in the report" in page2.inner_text("h1"))
         font = page2.evaluate("getComputedStyle(document.querySelector('h1')).fontFamily")
-        check("404 page loads site CSS from any depth", "Bricolage" in font, font)
+        check("404 page loads site CSS from any depth", "Fraunces" in font, font)
         browser.close()
 
     check("no console errors or warnings during interactions", not console_problems, "; ".join(console_problems[:5]))

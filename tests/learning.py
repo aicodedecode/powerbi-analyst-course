@@ -68,7 +68,8 @@ def run():
         check("stuck box links to Fabric Community and r/PowerBI",
               page.locator('.stuck a[href*="community.fabric.microsoft.com"]').count() == 1 and page.locator('.stuck a[href*="reddit.com/r/PowerBI"]').count() == 1)
         check("table of contents links to the checks and the help box", page.locator('.toc a[href="#check-yourself"]').count() == 1 and page.locator('.toc a[href="#stuck"]').count() == 1)
-        check("lesson shows estimated time", "min" in page.inner_text(".lesson-meta"))
+        # the meta line is a kicker shown in capitals (CSS text-transform), which inner_text reports
+        check("lesson shows estimated time", re.search(r"\b\d+ min\b", page.inner_text(".lesson-meta"), re.I) is not None, page.inner_text(".lesson-meta"))
 
         # ---------------- Check yourself
         data = json.loads(page.inner_text(".checks-data"))

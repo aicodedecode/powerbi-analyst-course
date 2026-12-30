@@ -6,7 +6,7 @@
 <title>Contact Centre Operations Dashboard | Power BI Analyst Course</title>
 <meta name="description" content="Monitor service level, abandonment, handle time, first-contact resolution and customer satisfaction across agents, hours and call reasons.">
 <link rel="canonical" href="https://aicodedecode.github.io/powerbi-analyst-course/projects/call-center.html">
-<meta name="theme-color" content="#1f2430">
+<meta name="theme-color" content="#11161c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Power BI Analyst Course">
 <meta property="og:title" content="Contact Centre Operations Dashboard | Power BI Analyst Course">
@@ -19,8 +19,8 @@
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-<link rel="preload" href="../assets/fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
 <script>(function(){var d=document.documentElement;try{var t=localStorage.getItem("pbi-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}d.setAttribute("data-theme",t);}catch(e){d.setAttribute("data-theme","dark");}var r=false;try{var p=JSON.parse(localStorage.getItem("pbi-course-v1")||"{}"),l=JSON.parse(localStorage.getItem("pbi-learn-v1")||"{}");r=!!((p.done&&Object.keys(p.done).length)||(p.quiz&&Object.keys(p.quiz).length)||l.plan||(l.review&&Object.keys(l.review).length));}catch(e){}d.setAttribute("data-learner",r?"returning":"new");})();</script>
 </head>
@@ -28,15 +28,16 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="header-inner">
-<a class="brand" href="../"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="17" width="6" height="12" rx="1.2" fill="#f2f3f6"/><rect x="12" y="10" width="6" height="19" rx="1.2" fill="#f2f3f6"/><rect x="21" y="3" width="6" height="26" rx="1.2" fill="#f2c811"/></svg><span class="brand-name">Power BI Analyst<span>Beginner to job-ready</span></span></a>
+<a class="brand" href="../"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="2" y="11" width="4" height="7" rx="1" fill="#e8e3d7"/><rect x="8" y="7" width="4" height="11" rx="1" fill="#e8e3d7"/><rect x="14" y="2" width="4" height="16" rx="1" fill="#f2c811"/></svg></span><span class="brand-name">Power BI Analyst</span></a>
 <nav class="main-nav" aria-label="Main"><ul><li><a href="../course/">Course</a></li><li><a href="../projects/" aria-current="true">Projects</a></li><li><a href="../exam/">Mock exam</a></li><li><a href="../course/11-job-readiness/">Career</a></li><li><a href="../reference/">Reference</a></li></ul></nav>
 <div class="header-tools">
 <form class="search-form" role="search" aria-label="Site search" action="../search.html" method="get">
 <label class="sr-only" for="site-search">Search the course</label>
-<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="site-search" type="search" name="q" placeholder="Search…" autocomplete="off" spellcheck="false">
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="site-search" type="search" name="q" placeholder="Search…" autocomplete="off" spellcheck="false">
 </form>
-<button type="button" class="icon-btn theme-toggle" aria-label="Dark theme" aria-pressed="false"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
-<button type="button" class="icon-btn nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="icon-btn search-link" href="../search.html" aria-label="Search the course"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+<button type="button" class="icon-btn theme-toggle" aria-label="Dark theme" aria-pressed="false"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+<button type="button" class="icon-btn nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div>
 </div>
 </header>
@@ -48,15 +49,15 @@
 </form>
 <ul><li><a href="../course/">Course</a></li><li><a href="../projects/">Projects</a></li><li><a href="../exam/">Mock exam</a></li><li><a href="../course/11-job-readiness/">Career</a></li><li><a href="../reference/">Reference</a></li><li><a href="../certificate/">Certificate</a></li><li><a href="../reference/study-plan.html">12-week study plan</a></li></ul>
 </nav>
-<main id="main" tabindex="-1" class="page-narrow" style="max-width:1040px">
+<main id="main" tabindex="-1" class="page-narrow page-project">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../projects/">Projects</a></li><li><span aria-current="page">Contact Centre Operations Dashboard</span></li></ol></nav>
-<div class="lesson-head" style="max-width:none">
-<span class="level level-intermediate">Intermediate</span>
-<h1 style="margin-top:10px">Contact Centre Operations Dashboard</h1>
+<div class="lesson-head lesson-head-wide">
+<p class="kicker">Portfolio project</p>
+<h1>Contact Centre Operations Dashboard</h1>
 <p class="lede">Monitor service level, abandonment, handle time, first-contact resolution and customer satisfaction across agents, hours and call reasons.</p>
-<div class="lesson-meta"><span>About 8–10 hours</span><span>Skills: Date/time splitting, operational KPIs, percentiles, heatmaps, agent ranking, drill-through</span></div>
+<dl class="facts"><div><dt>Level</dt><dd>Intermediate</dd></div><div><dt>Time</dt><dd>About 8–10 hours</dd></div><div class="facts-wide"><dt>Skills</dt><dd>Date/time splitting, operational KPIs, percentiles, heatmaps, agent ranking, drill-through</dd></div></dl>
 </div>
-<article class="prose" style="max-width:none">
+<article class="prose prose-wide">
 <h2 id="business-problem">Business problem</h2>
 <p>A subscription company&rsquo;s contact centre (40 agents, three sites) has slipping satisfaction scores. The operations head wants a dashboard for the daily stand-up and the monthly review:</p>
 <ol>
@@ -211,7 +212,7 @@ Contacts per Agent Day =
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
-<div><strong>Power BI Analyst Course</strong><br>A free, self-paced path from first click to job-ready Power BI analyst. Code under MIT, lessons under CC BY 4.0. Not affiliated with or endorsed by Microsoft; Power BI and Microsoft Fabric are Microsoft trademarks.</div>
+<div class="foot-about"><p><strong>Power BI Analyst Course</strong>, a free, self-paced path from first click to job-ready Power BI analyst. Code under the MIT License, lessons under CC BY 4.0.</p><p>Not affiliated with or endorsed by Microsoft; Power BI and Microsoft Fabric are Microsoft trademarks. Your progress is stored only in this browser.</p></div>
 <nav aria-label="Footer"><ul>
 <li><a href="../course/">Curriculum</a></li><li><a href="../projects/">Portfolio projects</a></li><li><a href="../exam/">PL-300 mock exam</a></li>
 <li><a href="../certificate/">Certificate</a></li><li><a href="../reference/study-plan.html">Study plan</a></li><li><a href="../reference/glossary.html">Glossary</a></li>

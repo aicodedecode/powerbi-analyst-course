@@ -14,7 +14,7 @@ Code (HTML templates, CSS, JavaScript, Python tools and tests) is licensed under
 licence in `LICENSE`.
 
 Third-party components keep their own licences:
-- Bricolage Grotesque font: SIL Open Font License 1.1 (`assets/fonts/OFL.txt`)
+- Source Sans 3, Fraunces and JetBrains Mono fonts: SIL Open Font License 1.1 (`assets/fonts/OFL-source-sans-3.txt`, `assets/fonts/OFL-fraunces.txt`, `assets/fonts/OFL-jetbrains-mono.txt`)
 - axe-core (test-only, `tests/vendor/axe.min.js`): Mozilla Public License 2.0 (`tests/vendor/axe-LICENSE.txt`)
 
 Power BI, Microsoft Fabric and related names are trademarks of Microsoft. This course is

@@ -120,7 +120,7 @@
     doc.setAttribute("data-theme", t);
     try { localStorage.setItem("pbi-theme", t); } catch (e) { /* ignore */ }
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", t === "dark" ? "#0f1218" : "#1f2430");
+    if (meta) meta.setAttribute("content", t === "dark" ? "#11161c" : "#f6f3ec");
     document.querySelectorAll(".theme-toggle").forEach(function (b) {
       b.setAttribute("aria-label", "Dark theme");
       b.setAttribute("aria-pressed", t === "dark" ? "true" : "false");

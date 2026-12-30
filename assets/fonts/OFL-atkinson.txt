@@ -1,7 +1,0 @@
-Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono
-Copyright 2020-2024 Braille Institute of America, Inc. (https://www.brailleinstitute.org/freefont/)
-Files: atkinson-next-latin.woff2, atkinson-next-latin-ext.woff2, atkinson-next-italic-latin.woff2, atkinson-mono-latin.woff2
-(subsets served by Google Fonts, self-hosted here unchanged).
-
-This Font Software is licensed under the SIL Open Font License, Version 1.1.
-The full license text is in OFL.txt in this folder and at https://openfontlicense.org

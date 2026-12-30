@@ -44,7 +44,7 @@ exam/                       PL-300 mock exam
 certificate/                certificate page
 reference/                  cheat sheets, glossary, shortcuts, resources, study plan
 data/                       sample datasets (CSV)
-assets/css, js, fonts, img  styles, scripts, self-hosted fonts (Bricolage Grotesque, Atkinson Hyperlegible Next and Mono), icons
+assets/css, js, fonts, img  styles (_fonts.css + _main.css, built into site.css), scripts, self-hosted fonts (Source Sans 3, Fraunces, JetBrains Mono), icons
 tools/                      generators: gen_data.py (datasets), build.py (HTML), make_icons.py
 tools/content/              Markdown sources for every module, project and reference page
 tests/                      quality gate (Playwright, axe-core, Nu HTML Checker, link checks)

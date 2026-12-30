@@ -14,54 +14,54 @@
     var W = 1600, H = 1130;
     canvas.width = W; canvas.height = H;
     var c = canvas.getContext("2d");
-    c.fillStyle = "#ffffff"; c.fillRect(0, 0, W, H);
-    c.fillStyle = "#1f2430"; c.fillRect(0, 0, W, 150);
-    c.fillStyle = "#f2c811"; c.fillRect(0, 150, W, 10);
+    c.fillStyle = "#fffdf8"; c.fillRect(0, 0, W, H);
+    c.fillStyle = "#172029"; c.fillRect(0, 0, W, 150);
+    c.fillStyle = "#0b5d57"; c.fillRect(0, 150, W, 8);
     // brand mark: three rising bars
     var bx = 90, by = 112;
-    [[0, 34], [26, 54], [52, 78]].forEach(function (b, i) { c.fillStyle = i === 2 ? "#f2c811" : "#ffffff"; c.fillRect(bx + b[0], by - b[1], 18, b[1]); });
-    c.fillStyle = "#ffffff"; c.font = "700 40px 'Bricolage Grotesque', system-ui, sans-serif"; c.textBaseline = "alphabetic";
+    [[0, 34], [26, 54], [52, 78]].forEach(function (b, i) { c.fillStyle = i === 2 ? "#f2c811" : "#e8e3d7"; c.fillRect(bx + b[0], by - b[1], 18, b[1]); });
+    c.fillStyle = "#e8e3d7"; c.font = "700 40px Fraunces, Georgia, serif"; c.textBaseline = "alphabetic";
     c.fillText("Power BI Analyst Course", 190, 92);
-    c.font = "400 22px system-ui, sans-serif"; c.fillStyle = "#c9ced8";
+    c.font = "400 22px 'Source Sans 3', system-ui, sans-serif"; c.fillStyle = "#95a1ad";
     c.fillText("aicodedecode.github.io/powerbi-analyst-course", 190, 124);
 
     c.textAlign = "center";
-    c.fillStyle = "#505869"; c.font = "500 30px system-ui, sans-serif";
+    c.fillStyle = "#9c4510"; c.font = "600 28px 'Source Sans 3', system-ui, sans-serif";
     c.fillText("Certificate of completion", W / 2, 290);
-    c.fillStyle = "#1c2130"; c.font = "750 92px 'Bricolage Grotesque', system-ui, sans-serif";
+    c.fillStyle = "#1d232b"; c.font = "700 92px Fraunces, Georgia, serif";
     var nm = name;
     while (c.measureText(nm).width > W - 240 && nm.length > 3) { nm = nm.slice(0, -1); }
     if (nm !== name) nm = nm.slice(0, -1) + "…";
     c.fillText(nm, W / 2, 420);
-    c.fillStyle = "#f2c811"; c.fillRect(W / 2 - 220, 452, 440, 6);
-    c.fillStyle = "#1c2130"; c.font = "400 32px system-ui, sans-serif";
+    c.fillStyle = "#0b5d57"; c.fillRect(W / 2 - 220, 452, 440, 4);
+    c.fillStyle = "#1d232b"; c.font = "400 32px 'Source Sans 3', system-ui, sans-serif";
     c.fillText("completed all " + st.modules + " modules and " + st.total + " lessons of the", W / 2, 540);
     c.fillText("Power BI Data Analyst course, and passed the PL-300 style mock exam", W / 2, 586);
-    c.font = "700 34px system-ui, sans-serif";
+    c.font = "700 34px 'Source Sans 3', system-ui, sans-serif";
     c.fillText("with a score of " + st.examBest + "%", W / 2, 640);
 
     // skills row
     var skills = ["Power Query (M)", "Data modeling", "DAX", "Visualization", "Power BI Service & Fabric", "SQL for analysts"];
-    c.font = "600 22px system-ui, sans-serif";
+    c.font = "600 22px 'Source Sans 3', system-ui, sans-serif";
     var widths = skills.map(function (s) { return c.measureText(s).width + 40; });
     var total = widths.reduce(function (a, b) { return a + b; }, 0) + (skills.length - 1) * 14;
     var x = (W - total) / 2, y = 720;
     c.textAlign = "left";
     skills.forEach(function (s, i) {
-      c.strokeStyle = "#b9c0cc"; c.lineWidth = 2;
+      c.strokeStyle = "#b9ae98"; c.lineWidth = 2;
       roundRect(c, x, y, widths[i], 46, 23); c.stroke();
-      c.fillStyle = "#1c2130"; c.fillText(s, x + 20, y + 31);
+      c.fillStyle = "#1d232b"; c.fillText(s, x + 20, y + 31);
       x += widths[i] + 14;
     });
 
     var date = new Intl.DateTimeFormat(undefined, { year: "numeric", month: "long", day: "numeric" }).format(new Date());
     var id = "PBI-" + hash(name + "|" + st.examBest + "|" + new Date().toISOString().slice(0, 10));
-    c.textAlign = "left"; c.fillStyle = "#505869"; c.font = "400 24px system-ui, sans-serif";
+    c.textAlign = "left"; c.fillStyle = "#535c67"; c.font = "400 24px 'Source Sans 3', system-ui, sans-serif";
     c.fillText("Date issued", 140, 930); c.fillText("Certificate ID", W - 520, 930);
-    c.fillStyle = "#1c2130"; c.font = "700 30px system-ui, sans-serif";
+    c.fillStyle = "#1d232b"; c.font = "700 30px 'Source Sans 3', system-ui, sans-serif";
     c.fillText(date, 140, 972); c.fillText(id, W - 520, 972);
-    c.fillStyle = "#d9dde5"; c.fillRect(140, 1010, W - 280, 2);
-    c.fillStyle = "#505869"; c.font = "400 20px system-ui, sans-serif"; c.textAlign = "center";
+    c.fillStyle = "#d8d0bf"; c.fillRect(140, 1010, W - 280, 2);
+    c.fillStyle = "#535c67"; c.font = "400 20px 'Source Sans 3', system-ui, sans-serif"; c.textAlign = "center";
     c.fillText("Self-paced course certificate, issued in the learner's browser. Not a Microsoft certification.", W / 2, 1052);
     return id;
   }

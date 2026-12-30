@@ -19,15 +19,35 @@ jobs:
       - name: Check out
         uses: actions/checkout@v4
 
-      - name: Pull zip from Drive and unpack into repo root
+      - name: Download zip from Drive
         run: |
           set -e
-          curl -fsSL "https://drive.google.com/uc?export=download&id=1rgUEa-IMe40zfL6x4_cxMgm5koO8oacE" -o /tmp/site.zip
-          mkdir -p /tmp/un
+          pip install --quiet gdown
+          gdown "1rgUEa-IMe40zfL6x4_cxMgm5koO8oacE" -O /tmp/site.zip || {
+            echo "gdown failed, falling back to curl"
+            curl -fsSL "https://drive.google.com/uc?export=download&id=1rgUEa-IMe40zfL6x4_cxMgm5koO8oacE" -o /tmp/site.zip
+          }
+          ls -la /tmp/site.zip
+          python3 -c "print('magic bytes:', open('/tmp/site.zip','rb').read(8))"
+
+      - name: Extract into repo root
+        run: |
+          set -e
+          rm -rf /tmp/un && mkdir -p /tmp/un
           python3 -m zipfile -e /tmp/site.zip /tmp/un
-          cd /tmp/un/powerbi-analyst-course
-          tar cf /tmp/payload.tar .
-          tar xf /tmp/payload.tar -C "$GITHUB_WORKSPACE"
+          TOP=$(python3 - <<'PY'
+import zipfile
+z = zipfile.ZipFile('/tmp/site.zip')
+tops = sorted({n.split('/')[0] for n in z.namelist() if '/' in n})
+print(tops[0])
+PY
+)
+          echo "top dir: $TOP"
+          cp -a "/tmp/un/$TOP/." "$GITHUB_WORKSPACE/"
+
+      - name: Commit and push
+        run: |
+          set -e
           rm -f "$GITHUB_WORKSPACE/.github/workflows/import-drive-zip.yml"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

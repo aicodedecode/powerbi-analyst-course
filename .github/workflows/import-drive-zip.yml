@@ -38,7 +38,7 @@ jobs:
           else
             cp -a /tmp/un/. "$GITHUB_WORKSPACE/"
           fi
-          rm -f "$ZIP" "$GITHUB_WORKSPACE/.github/workflows/import-drive-zip.yml"
+          rm -f "$ZIP"
 
       - name: Commit and push
         run: |

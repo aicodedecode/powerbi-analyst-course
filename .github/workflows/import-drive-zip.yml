@@ -1,0 +1,40 @@
+name: Import site from Drive
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-drive-zip
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Pull zip from Drive and unpack into repo root
+        run: |
+          set -e
+          curl -fsSL "https://drive.google.com/uc?export=download&id=1rgUEa-IMe40zfL6x4_cxMgm5koO8oacE" -o /tmp/site.zip
+          mkdir -p /tmp/un
+          python3 -m zipfile -e /tmp/site.zip /tmp/un
+          cd /tmp/un/powerbi-analyst-course
+          tar cf /tmp/payload.tar .
+          tar xf /tmp/payload.tar -C "$GITHUB_WORKSPACE"
+          rm -f "$GITHUB_WORKSPACE/.github/workflows/import-drive-zip.yml"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to import"
+            exit 0
+          fi
+          git commit -m "Import Power BI Analyst Course site from Drive zip"
+          git push

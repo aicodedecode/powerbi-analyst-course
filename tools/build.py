@@ -418,7 +418,7 @@ def head(title, desc, path, root, extra=""):
 <link rel="preload" href="{root}assets/fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{root}assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}assets/css/site.css">
-<script>(function(){{var d=document.documentElement;try{{var t=localStorage.getItem("pbi-theme");if(t!=="dark"&&t!=="light"){{t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}}d.setAttribute("data-theme",t);}}catch(e){{d.setAttribute("data-theme","light");}}var r=false;try{{var p=JSON.parse(localStorage.getItem("pbi-course-v1")||"{{}}"),l=JSON.parse(localStorage.getItem("pbi-learn-v1")||"{{}}");r=!!((p.done&&Object.keys(p.done).length)||(p.quiz&&Object.keys(p.quiz).length)||l.plan||(l.review&&Object.keys(l.review).length));}}catch(e){{}}d.setAttribute("data-learner",r?"returning":"new");}})();</script>
+<script>(function(){{var d=document.documentElement;try{{var t=localStorage.getItem("pbi-theme");if(t!=="dark"&&t!=="light"){{t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}}d.setAttribute("data-theme",t);}}catch(e){{d.setAttribute("data-theme","dark");}}var r=false;try{{var p=JSON.parse(localStorage.getItem("pbi-course-v1")||"{{}}"),l=JSON.parse(localStorage.getItem("pbi-learn-v1")||"{{}}");r=!!((p.done&&Object.keys(p.done).length)||(p.quiz&&Object.keys(p.quiz).length)||l.plan||(l.review&&Object.keys(l.review).length));}}catch(e){{}}d.setAttribute("data-learner",r?"returning":"new");}})();</script>
 {extra}</head>"""
 
 def header(root, active):
@@ -1098,6 +1098,11 @@ def main():
     iq, n_iq, iq_cats = interview_block()
     tokens = {"glossary": glossary, "dax_cheatsheet": dax, "m_cheatsheet": mcs, "interview": iq,
               "interview_count": str(n_iq), "dax_count": str(n_dax), "m_count": str(n_m)}
+    # hand-drawn SVG figures (annotated Power BI window recreations), referenced from lessons as {{name}}
+    ddir = os.path.join(CONTENT, "diagrams")
+    for fn in sorted(os.listdir(ddir)):
+        if fn.endswith(".html"):
+            tokens[fn[:-5]] = open(os.path.join(ddir, fn), encoding="utf-8").read().strip()
     flat = build_course(mods, tokens)
     projs = build_projects()
     n_exam = build_exam(mods)

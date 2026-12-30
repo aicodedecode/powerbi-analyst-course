@@ -8,6 +8,8 @@ summary: The ribbon, the four views, the Data, Visualizations and Filters panes,
 
 Open Power BI Desktop and start a blank report. Here is what you see and what each part does.
 
+{{pbi_shell_interface}}
+
 ## The views
 
 On the left edge are the view icons. In current versions there are up to five:
@@ -65,6 +67,8 @@ summary: Load the course CSVs, preview data, and decide between Load and Transfo
 **Load** sends the data straight into the model with Power Query's automatic steps. **Transform Data** opens the Power Query editor first. In real work, almost always choose Transform: it lets you fix types, remove columns you do not need and give queries good names before they become tables.
 :::
 
+{{pbi_csv_get_data}}
+
 ## What Power BI did automatically
 
 Look at **Applied steps** in Power Query for the Sales query. You will see:
@@ -110,6 +114,8 @@ Load `sales_targets.csv` as a query named `Targets`. What type should `MonthStar
 summary: Step by step: KPI cards, a bar chart, a line chart, a matrix and slicers, then format it into something presentable.
 
 With Sales, Product, Customer and Store loaded, go to **Model view**. Power BI has probably detected relationships automatically (lines between tables) because the key columns share names. Check that `Sales[ProductKey]` connects to `Product[ProductKey]`, `Sales[CustomerKey]` to `Customer[CustomerKey]` and `Sales[StoreKey]` to `Store[StoreKey]`. If one is missing, drag the key from Sales onto the matching key in the dimension.
+
+{{pbi_shell_first_report}}
 
 ## Step 1: your first measure
 

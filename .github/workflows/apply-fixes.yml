@@ -1,0 +1,40 @@
+name: Apply audited fixes
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apply-audit-fixes
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+      - name: Run patch when present
+        run: |
+          if [ ! -f .bparts/patch.py ]; then
+            echo "No patch staged"
+            exit 0
+          fi
+          python3 .bparts/patch.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Apply audit fixes: dark default, text floor, accent contrast"
+            git push
+          fi
+          rm -rf .bparts
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Clear patch workspace"
+            git push
+          fi

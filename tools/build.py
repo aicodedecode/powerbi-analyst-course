@@ -408,6 +408,7 @@ def head(title, desc, path, root, extra=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(full)}</title>
 <meta name="description" content="{esc(desc)}">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
 <link rel="canonical" href="{canon}">
 <meta name="theme-color" content="#11161c">
 <meta property="og:type" content="website">
@@ -447,6 +448,7 @@ def header(root, active):
 </div>
 </div>
 </header>
+<p class="new-course">New: this course is now part of the free <a href="https://aicodedecode.github.io/data-analyst-course/">Data Analyst Course</a>, with SQL, Power BI and more in one learning path.</p>
 <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>
 <form class="mobile-search" role="search" aria-label="Mobile site search" action="{root}search.html" method="get">
 <label class="sr-only" for="mobile-search-input">Search the course</label>
@@ -459,7 +461,7 @@ def header(root, active):
 def footer(root):
     return f"""<footer class="site-footer">
 <div class="footer-inner">
-<div class="foot-about"><p><strong>{SITE_NAME}</strong>, a free, self-paced path from first click to job-ready Power BI analyst. Code under the MIT License, lessons under CC BY 4.0.</p><p>Not affiliated with or endorsed by Microsoft; Power BI and Microsoft Fabric are Microsoft trademarks. Your progress is stored only in this browser.</p></div>
+<div class="foot-about"><p><strong>{SITE_NAME}</strong>, a free, self-paced path from first click to job-ready Power BI analyst. Code under the MIT License, lessons under CC BY 4.0.</p><p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>.</p><p>Not affiliated with or endorsed by Microsoft; Power BI and Microsoft Fabric are Microsoft trademarks. Your progress is stored only in this browser.</p></div>
 <nav aria-label="Footer"><ul>
 <li><a href="{root}course/">Curriculum</a></li><li><a href="{root}projects/">Portfolio projects</a></li><li><a href="{root}exam/">PL-300 mock exam</a></li>
 <li><a href="{root}certificate/">Certificate</a></li><li><a href="{root}reference/study-plan.html">Study plan</a></li><li><a href="{root}reference/glossary.html">Glossary</a></li>

@@ -103,3 +103,9 @@ The site deploys with GitHub Actions (`.github/workflows/pages.yml`). In the rep
 - Course content and datasets: [CC BY 4.0](LICENSE-CONTENT.md)
 
 The sample data is synthetic. Power BI and Microsoft Fabric are trademarks of Microsoft; this course is independent and not affiliated with Microsoft.
+
+## Creators
+
+Created by **Harsh Vardhan Singh** (Paytm) and **Abhit Tomar**.
+
+This course is now also part of the combined [Data Analyst Course](https://aicodedecode.github.io/data-analyst-course/) (Excel, SQL, Power BI and career prep in one path).
